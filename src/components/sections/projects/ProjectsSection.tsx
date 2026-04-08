@@ -117,6 +117,23 @@ export function ProjectsSection() {
 
       <div className="h-100 relative flex items-center justify-center -gap-2">
         <ProjectCube onPinChange={handlePinChange} isDesignMode={isDesignMode} />
+        <motion.div 
+          initial={{ opacity: 0 }}
+          animate={{ opacity: isPinned ? 0 : 1 }}
+          transition={{ duration: 0.5 }}
+          className="absolute top-[120%] left-1/2 -translate-x-1/2 pointer-events-none z-10 bg-black"
+        >
+          <div className="flex items-center gap-4 font-mono text-[15px] uppercase tracking-widest text-white">
+            <span className="flex items-center gap-1.5">
+              <span className="w-4 h-4 border border-white flex items-center justify-center">1</span>
+              Drag to rotate
+            </span>
+            <span className="flex items-center gap-1.5">
+              <span className="w-4 h-4 border border-white flex items-center justify-center">2</span>
+              Hold to reveal
+            </span>
+          </div>
+        </motion.div>
         <span
           className={`absolute top-1/2 -translate-y-1/2 transition-all duration-1000 ease-[cubic-bezier(0.23,1,0.32,1)] ${isPinned ? 'opacity-100 left-[calc(15%+140px)]' : 'opacity-0 left-[calc(50%+140px)] pointer-events-none'
             }`}
