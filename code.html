@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Daniel Aguilera | Software Engineer &amp; Digital Products Designer</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=Hanken+Grotesk:wght@100..900&amp;family=JetBrains+Mono:wght@100..800&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            screens: {
+              xs: "375px"
+            },
+            colors: {
+              "primary-container": "#8083ff",
+              "surface-bright": "#363a3b",
+              "on-secondary-fixed-variant": "#3f465c",
+              "tertiary-fixed-dim": "#b9c8de",
+              "outline": "#908fa0",
+              "on-secondary": "#283044",
+              "tertiary-fixed": "#d4e4fa",
+              "secondary-fixed-dim": "#bec6e0",
+              "on-error-container": "#ffdad6",
+              "surface-container-high": "#272a2c",
+              "on-primary": "#1000a9",
+              "tertiary-container": "#8392a6",
+              "error-container": "#93000a",
+              "secondary-container": "#3f465c",
+              "surface-container-low": "#191c1e",
+              "primary-fixed": "#e1e0ff",
+              "inverse-primary": "#494bd6",
+              "on-surface-variant": "#c7c4d7",
+              "on-tertiary-fixed-variant": "#39485a",
+              "surface-container-highest": "#323537",
+              "on-primary-fixed": "#07006c",
+              "outline-variant": "#464554",
+              "inverse-surface": "#e0e3e5",
+              "inverse-on-surface": "#2d3133",
+              "on-surface": "#e0e3e5",
+              "error": "#ffb4ab",
+              "primary-fixed-dim": "#c0c1ff",
+              "secondary-fixed": "#dae2fd",
+              "on-error": "#690005",
+              "on-background": "#e0e3e5",
+              "primary": "#c0c1ff",
+              "on-secondary-container": "#adb4ce",
+              "on-primary-fixed-variant": "#2f2ebe",
+              "surface-tint": "#c0c1ff",
+              "on-secondary-fixed": "#131b2e",
+              "on-tertiary-container": "#1c2b3c",
+              "surface-container": "#1d2022",
+              "on-tertiary": "#233143",
+              "surface-variant": "#323537",
+              "surface": "#101415",
+              "secondary": "#bec6e0",
+              "surface-container-lowest": "#0b0f10",
+              "on-primary-container": "#0d0096",
+              "tertiary": "#b9c8de",
+              "background": "#101415",
+              "on-tertiary-fixed": "#0d1c2d",
+              "surface-dim": "#101415"
+            },
+            borderRadius: {
+              "DEFAULT": "0.125rem",
+              "lg": "0.25rem",
+              "xl": "0.5rem",
+              "full": "0.75rem"
+            },
+            spacing: {
+              "md": "24px",
+              "xs": "8px",
+              "sm": "16px",
+              "gutter": "24px",
+              "container-max": "1200px",
+              "lg": "48px",
+              "base": "4px",
+              "xl": "80px",
+              "50": "200px"
+            },
+            fontFamily: {
+              "body-lg": ["Geist"],
+              "display-lg": ["Hanken Grotesk"],
+              "code-sm": ["JetBrains Mono"],
+              "headline-md": ["Hanken Grotesk"],
+              "label-caps": ["JetBrains Mono"],
+              "body-md": ["Geist"],
+              "display-lg-mobile": ["Hanken Grotesk"]
+            },
+            fontSize: {
+              "display-lg": ["clamp(36px, 2.25rem + 1.5vw, 64px)", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+              "display-lg-mobile": ["clamp(32px, 2rem + 1vw, 40px)", { "lineHeight": "1.2", "fontWeight": "800" }],
+              "headline-md": ["clamp(24px, 1.5rem + 0.75vw, 32px)", { "lineHeight": "1.3", "fontWeight": "700" }],
+              "body-lg": ["clamp(16px, 1rem + 0.25vw, 18px)", { "lineHeight": "1.6", "fontWeight": "400" }],
+              "body-md": ["clamp(14px, 0.875rem + 0.25vw, 16px)", { "lineHeight": "1.6", "fontWeight": "400" }],
+              "code-sm": ["clamp(12px, 0.75rem + 0.25vw, 14px)", { "lineHeight": "1.5", "fontWeight": "400" }],
+              "label-caps": ["clamp(11px, 0.65rem + 0.15vw, 12px)", { "lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "600" }]
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      body {
+        background-color: #101415;
+        color: #e0e3e5;
+        scroll-behavior: smooth;
+      }
+
+      .safe-area-pt { padding-top: env(safe-area-inset-top); }
+      .safe-area-pb { padding-bottom: env(safe-area-inset-bottom); }
+      .safe-area-pl { padding-left: env(safe-area-inset-left); }
+      .safe-area-pr { padding-right: env(safe-area-inset-right); }
+
+      .content-auto { content-visibility: auto; contain-intrinsic-size: auto 500px; }
+
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        vertical-align: middle;
+      }
+
+      .glass-card {
+        background: rgba(15, 23, 42, 0.6);
+        backdrop-filter: blur(12px);
+        border: 1px solid #1E293B;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .glass-card:hover {
+        border-color: hwb(239 75% 0%);
+        box-shadow: 0px 0px 15px rgba(99, 102, 241, 0.15);
+        transform: translateY(-4px);
+      }
+
+      .timeline-line::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 1px;
+        background: #464554;
+      }
+
+      .timeline-dot {
+        position: absolute;
+        left: -4px;
+        top: 8px;
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: #c0c1ff;
+      }
+    </style>
+  </head>
+
+  <body class="font-body-md text-body-md antialiased selection:bg-primary-container selection:text-on-primary-container">
+    <!-- TopNavBar -->
+    <nav class="fixed top-0 w-full z-50 bg-background/80 dark:bg-background/80 backdrop-blur-md border-b border-outline-variant dark:border-outline-variant safe-area-pt">
+      <div class="max-w-container-max mx-auto px-gutter flex justify-between items-center h-16 md:h-[80px]">
+        <a class="font-headline-md text-headline-md font-bold tracking-tight text-primary dark:text-primary">@daniagsan</a>
+        <!-- Desktop Links -->
+        <div class="hidden md:flex gap-lg items-center">
+          <a class="text-on-surface-variant hover:text-primary transition-colors duration-200 font-body-md text-body-md min-h-11 flex items-center" href="#projects" data-i18n="nav.links.0">Projects</a>
+          <a class="text-on-surface-variant hover:text-primary transition-colors duration-200 font-body-md text-body-md min-h-11 flex items-center" href="#experience" data-i18n="nav.links.1">Experience</a>
+          <a class="text-on-surface-variant hover:text-primary transition-colors duration-200 font-body-md text-body-md min-h-11 flex items-center" href="#education" data-i18n="nav.links.2">Education</a>
+          <a class="text-on-surface-variant hover:text-primary transition-colors duration-200 font-body-md text-body-md min-h-11 flex items-center" href="#stack" data-i18n="nav.links.3">Tech Stack</a>
+          <a class="ml-sm min-h-11 px-md py-xs bg-primary text-on-primary font-label-caps text-label-caps rounded-lg hover:opacity-90 transition-opacity active:opacity-70 inline-block flex items-center" href="assets/pdf/CV_JesusDanielAguileraSanchez.pdf" target="_blank" data-i18n="nav.resumeButton">Resume</a>
+          <div class="flex items-center gap-xs ml-sm pl-sm border-l border-outline-variant">
+            <button class="lang-btn min-h-11 min-w-11 text-code-sm font-label-caps text-primary flex items-center justify-center" data-lang="en">EN</button>
+            <span class="text-outline-variant">/</span>
+            <button class="lang-btn min-h-11 min-w-11 text-code-sm font-label-caps text-on-surface-variant flex items-center justify-center" data-lang="es">ES</button>
+          </div>
+        </div>
+        <!-- Mobile Menu Icon (Simplified for Landing Page) -->
+        <div class="md:hidden">
+          <button id="menuToggle" class="min-h-11 min-w-11 flex items-center justify-center bg-transparent border-none cursor-pointer" aria-label="Toggle navigation menu" aria-expanded="false">
+            <span id="menuIcon" class="material-symbols-outlined text-primary text-[28px]">menu</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+    <!-- Mobile Navigation Drawer (outside nav to avoid stacking context issues) -->
+    <div id="mobileDrawer" class="fixed inset-0 z-[60] hidden" role="dialog" aria-modal="true">
+      <div id="drawerBackdrop" class="absolute inset-0 bg-black/80"></div>
+      <div class="absolute top-0 right-0 w-72 max-w-[85vw] h-full overflow-y-auto bg-surface-container-high border-l border-outline-variant shadow-2xl p-md transform translate-x-0 transition-transform duration-300">
+        <div class="flex justify-end mb-md">
+          <button id="drawerClose" class="min-h-11 min-w-11 flex items-center justify-center bg-transparent border-none cursor-pointer" aria-label="Close navigation menu">
+            <span class="material-symbols-outlined text-on-surface text-[24px]">close</span>
+          </button>
+        </div>
+        <nav class="flex flex-col gap-sm">
+          <a class="block px-sm py-3 min-h-11 text-body-md text-on-surface-variant hover:text-primary hover:bg-surface-container rounded-lg transition-colors" href="#projects" data-i18n="nav.links.0">Projects</a>
+          <a class="block px-sm py-3 min-h-11 text-body-md text-on-surface-variant hover:text-primary hover:bg-surface-container rounded-lg transition-colors" href="#experience" data-i18n="nav.links.1">Experience</a>
+          <a class="block px-sm py-3 min-h-11 text-body-md text-on-surface-variant hover:text-primary hover:bg-surface-container rounded-lg transition-colors" href="#education" data-i18n="nav.links.2">Education</a>
+          <a class="block px-sm py-3 min-h-11 text-body-md text-on-surface-variant hover:text-primary hover:bg-surface-container rounded-lg transition-colors" href="#stack" data-i18n="nav.links.3">Tech Stack</a>
+          <a class="block px-sm py-3 min-h-11 mt-sm bg-primary text-on-primary text-center font-label-caps text-label-caps rounded-lg" href="assets/pdf/CV_JesusDanielAguileraSanchez.pdf" target="_blank" data-i18n="nav.resumeButton">Resume</a>
+          <div class="flex items-center gap-xs mt-sm pt-sm border-t border-outline-variant">
+            <button class="lang-btn flex-1 min-h-11 text-code-sm font-label-caps rounded-lg bg-surface-container text-on-surface-variant" data-lang="en">EN</button>
+            <button class="lang-btn flex-1 min-h-11 text-code-sm font-label-caps rounded-lg bg-surface-container text-on-surface-variant" data-lang="es">ES</button>
+          </div>
+        </nav>
+      </div>
+    </div>
+
+    <main>
+      <!-- Hero Section -->
+      <section class="pt-24 md:pt-[160px] pb-xl max-w-container-max mx-auto px-gutter grid grid-cols-1 md:grid-cols-12 gap-lg items-center" id="hero">
+        <div class="md:col-span-7 flex flex-col items-start gap-md">
+          <div class="inline-block px-xs py-[4px] bg-secondary-container text-on-secondary-container font-code-sm text-code-sm rounded" data-i18n="hero.badge">
+            SOFTWARE ENGINEER // DIGITAL PRODUCTS DESIGNER
+          </div>
+          <h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface" data-i18n-html="hero.title">
+            Daniel <span class="text-primary">Aguilera</span>
+          </h1>
+          <p class="font-body-lg text-body-lg text-on-surface-variant max-w-[540px]" data-i18n="hero.description">
+            Software Architect designing digital platforms and distributed systems for Finance and Retail. I build scalable, resilient architectures for real-time transaction processing and large-scale data systems.
+          </p>
+          <div class="flex flex-wrap items-center gap-x-sm gap-y-xs text-on-surface-variant font-code-sm text-code-sm mb-sm">
+            <span class="flex items-center gap-xs"><span class="material-symbols-outlined text-[16px]">location_on</span> <span data-i18n="hero.location">La Paz, BCS, M&eacute;xico</span></span>
+            <span class="flex items-center gap-xs"><span class="material-symbols-outlined text-[16px]">mail</span> <span data-i18n="hero.email">jesusdanielaguilerasanchez@gmail.com</span></span>
+          </div>
+          <div class="flex flex-wrap gap-sm mt-sm">
+            <a class="px-md py-sm min-h-12 flex items-center bg-primary text-on-primary font-bold rounded-lg transition-all hover:shadow-[0_0_20px_rgba(192,193,255,0.4)]" href="#experience" data-i18n="hero.buttons.0.label">
+              View Experience
+            </a>
+            <a class="px-md py-sm min-h-12 flex items-center border border-outline-variant text-primary font-bold rounded-lg hover:bg-surface-container transition-colors" href="https://www.linkedin.com/in/daniagsan/" target="_blank" data-i18n="hero.buttons.1.label">
+              LinkedIn
+            </a>
+          </div>
+        </div>
+        <div class="md:col-span-5 relative group">
+          <div class="absolute -inset-1 bg-gradient-to-r from-primary to-primary-container rounded-xl blur opacity-25 group-hover:opacity-40 transition duration-1000 group-hover:duration-200"></div>
+          <div class="relative w-full aspect-square bg-surface-container rounded-xl overflow-hidden border border-outline-variant">
+            <img alt="Professional Portrait" class="w-full object-cover" src="./assets/pic.png" data-i18n-alt="hero.profileImage.alt" loading="lazy">
+          </div>
+          <!-- Decorative Code Widget -->
+          <div class="absolute -bottom-xs -left-xs bg-surface-container-highest p-sm rounded-lg border border-outline-variant shadow-xl block">
+            <div class="flex gap-xs mb-xs">
+              <div class="w-2 h-2 rounded-full bg-error"></div>
+              <div class="w-2 h-2 rounded-full bg-primary"></div>
+              <div class="w-2 h-2 rounded-full bg-tertiary"></div>
+            </div>
+            <code class="font-code-sm text-code-sm text-primary">
+              <span data-i18n="hero.widget.command">$ deploy --env prod</span>
+              <br><span class="text-on-surface-variant" data-i18n="hero.widget.output">&gt; system healthy</span>
+            </code>
+          </div>
+        </div>
+      </section>
+
+      <!-- Projects Section (Bento Grid Style) -->
+      <section class="py-lg md:py-xl bg-surface-container-lowest content-auto" id="projects">
+        <div class="max-w-container-max mx-auto px-gutter">
+          <div class="flex flex-col md:flex-row justify-between items-end mb-lg gap-sm">
+            <div>
+              <h2 class="font-headline-md text-headline-md text-on-surface mb-xs" data-i18n="projects.title">Projects</h2>
+              <p class="text-on-surface-variant font-body-md text-body-md" data-i18n="projects.description">Key contributions and systems built across government and enterprise.</p>
+            </div>
+            <a class="text-primary font-label-caps text-label-caps flex items-center gap-xs group" href="https://www.linkedin.com/in/daniagsan/" target="_blank" data-i18n="projects.profileLink">
+              VIEW FULL PROFILE
+              <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+            </a>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-md">
+            <!-- Project 1 -->
+            <div class="md:col-span-4 glass-card rounded-xl overflow-hidden flex flex-col @container">
+              <div class="h-50 bg-surface-container-high overflow-hidden">
+                <img src="/assets/crmLeadsAndSells.png" alt="CRM Leads &amp; Sells" class="w-full h-full object-cover" data-i18n-alt="projects.items.0.imageAlt" loading="lazy" />
+              </div>
+              <div class="p-md flex flex-col flex-grow">
+                <div class="flex flex-wrap gap-xs mb-xs">
+                  <span class="font-label-caps text-[10px] text-primary">PYTHON</span>
+                  <span class="font-label-caps text-[10px] text-primary">DJANGO</span>
+                  <span class="font-label-caps text-[10px] text-primary">REACT NATIVE</span>
+                  <span class="font-label-caps text-[10px] text-primary">REDIS</span>
+                </div>
+                <h3 class="font-body-lg font-bold text-on-surface mb-xs" data-i18n="projects.items.0.title">CRM Leads &amp; Sells</h3>
+                <p class="text-on-surface-variant font-body-md text-body-md mb-md" data-i18n="projects.items.0.description">
+                  Qualify real estate leads automatically through WhatsApp. Agents manage leads on a mobile CRM with AI-powered scoring via Google Gemini, real-time Redis caching, and instant WhatsApp messaging through a Node.js gateway. Built with Django REST API, Celery workers, and React Native (Expo).
+                </p>
+                <div class="mt-auto flex gap-sm">
+                  <span class="flex items-center gap-xs font-label-caps text-label-caps text-primary">
+                    <span class="material-symbols-outlined text-[18px]">check_circle</span> <span data-i18n="projects.items.0.status">MVP &mdash; Adaptable to any vertical</span>
+                  </span>
+                  <a class="flex items-center gap-xs font-label-caps text-label-caps text-primary hover:underline" href="https://github.com/daniagsan/crmobile-LeadsAndSells" target="_blank">
+                    <span class="material-symbols-outlined text-[18px]">open_in_new</span> <span data-i18n="projects.items.0.linkLabel">VIEW PROJECT</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <!-- Project GIF -->
+            <div class="md:col-span-4 rounded-xl overflow-hidden flex flex-col" style="background: transparent !important;">
+              <div class="flex-1 flex items-center justify-center">
+                <div class="w-full max-w-[240px] md:max-w-none aspect-[9/19.5] bg-black rounded-[2.5rem] border-[3px] overflow-hidden relative shadow-xl flex flex-col">
+                  <div class="absolute top-0 left-1/2 -translate-x-1/2 w-1/3 h-6 bg-black rounded-b-2xl z-10 flex items-center justify-center gap-2">
+                    <div class="w-2 h-2 rounded-full bg-gray-700"></div>
+                  </div>
+                  <img src="/assets/demoLeads.gif" alt="CRM Leads Demo" class="w-full h-full object-cover" data-i18n-alt="projects.items.1.imageAlt" loading="lazy" />
+                </div>
+              </div>
+            </div>
+            <!-- Project 2 -->
+             <div class="md:col-span-4 glass-card rounded-xl overflow-hidden flex flex-col @container">
+              <div class="h-48 bg-surface-container-high flex items-center justify-center content-auto">
+                <img src="/assets/metodosnumericos.png" alt="Métodos Numéricos" class="w-full h-full object-cover" data-i18n-alt="projects.items.2.imageAlt" loading="lazy" />
+              </div>
+              <div class="p-md flex flex-col flex-grow">
+                <div class="flex flex-wrap gap-xs mb-xs">
+                  <span class="font-label-caps text-[10px] text-primary">JAVA</span>
+                  <span class="font-label-caps text-[10px] text-primary">SWING</span>
+                  <span class="font-label-caps text-[10px] text-primary">FLATLAF</span>
+                </div>
+                <h3 class="font-body-lg font-bold text-on-surface mb-xs" data-i18n="projects.items.2.title">Métodos Numéricos</h3>
+                <p class="text-on-surface-variant font-body-md text-body-md mb-md" data-i18n="projects.items.2.description">Solve non-linear equations interactively using numerical methods (Bisection, False Position, Newton-Raphson). Desktop app built with Java Swing + FlatLaf, MVC architecture, and a custom math expression parser.</p>
+                <div class="mt-auto">
+                  <a class="flex items-center gap-xs font-label-caps text-label-caps text-primary hover:underline" href="https://github.com/daniagsan/metodosNumericos" target="_blank">
+                    <span class="material-symbols-outlined text-[18px]">open_in_new</span> <span data-i18n="projects.items.2.linkLabel">VIEW PROJECT</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <!-- Project 3 -->
+            <div class="md:col-span-4 glass-card rounded-xl overflow-hidden flex flex-col @container">
+              <div class="h-50 bg-surface-container-high flex items-center justify-center">
+                <img src="/assets/bicispa.png" alt="BiciSpa Landing Page" class="w-full h-full object-cover" data-i18n-alt="projects.items.3.imageAlt" loading="lazy" />
+              </div>
+              <div class="p-md flex flex-col flex-grow">
+                <div class="flex flex-wrap gap-xs mb-xs">
+                  <span class="font-label-caps text-[10px] text-primary">HTML</span>
+                  <span class="font-label-caps text-[10px] text-primary">CSS</span>
+                  <span class="font-label-caps text-[10px] text-primary">JS</span>
+                </div>
+                <h3 class="font-body-lg font-bold text-on-surface mb-xs" data-i18n="projects.items.3.title">BiciSpa Landing Page</h3>
+                <p class="text-on-surface-variant font-body-md text-body-md mb-md" data-i18n="projects.items.3.description">
+                  Book bicycle spa and repair services online. A clean, responsive landing page showcasing services, diagnostic booking, and brand story.
+                </p>
+                <div class="mt-auto">
+                  <a class="flex items-center gap-xs font-label-caps text-label-caps text-primary hover:underline" href="https://daniagsan.github.io/biciSpa_lp/" target="_blank">
+                    <span class="material-symbols-outlined text-[18px]">open_in_new</span> <span data-i18n="projects.items.3.linkLabel">VIEW PROJECT</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <!-- Project 4 -->
+            <div class="md:col-span-8 glass-card rounded-xl overflow-hidden flex flex-col md:flex-row @container">
+              <div class="md:w-2/3 bg-surface-container-high flex items-center justify-center overflow-hidden">
+                 <img src="/assets/scrapulpo.png" alt="scraPulpo" class="w-full h-full object-contain" data-i18n-alt="projects.items.4.imageAlt" loading="lazy" />
+              </div>
+              <div class="md:w-1/3 p-md flex flex-col justify-center">
+                <div class="flex flex-wrap gap-xs mb-xs">
+                  <span class="font-label-caps text-[10px] text-primary">PYTHON</span>
+                  <span class="font-label-caps text-[10px] text-primary">APPIUM</span>
+                  <span class="font-label-caps text-[10px] text-primary">SCRAPING</span>
+                </div>
+                <h3 class="font-headline-md text-headline-md text-on-surface mb-xs" data-i18n="projects.items.4.title">scraPulpo</h3>
+                <p class="text-on-surface-variant font-body-md text-body-md mb-md" data-i18n="projects.items.4.description">Extract Facebook data by automating mobile browser navigation through Appium on Android. Simulates human behavior (scroll, click "See more"), captures UI structure in XML, and exports metadata, timestamped posts, and social links as structured JSON.</p>
+                <div class="mt-auto">
+                  <a class="flex items-center gap-xs font-label-caps text-label-caps text-primary hover:underline" href="https://github.com/daniagsan/scraPulpo" target="_blank">
+                    <span class="material-symbols-outlined text-[18px]">open_in_new</span> <span data-i18n="projects.items.4.linkLabel">VIEW PROJECT</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Experience Section -->
+      <section class="py-lg md:py-xl content-auto" id="experience">
+        <div class="max-w-container-max mx-auto px-gutter grid grid-cols-1 md:grid-cols-12 gap-lg">
+          <div class="md:col-span-4">
+            <h2 class="font-headline-md text-headline-md text-on-surface mb-sm" data-i18n="experience.title">Experience</h2>
+            <p class="text-on-surface-variant font-body-md text-body-md mb-md" data-i18n="experience.description">
+              I build high-volume transactional systems for the finance sector using Java, Spring Boot, RESTful APIs, and PostgreSQL.
+            </p>
+            <div class="p-md bg-surface-container rounded-lg border border-outline-variant">
+              <span class="font-code-sm text-code-sm text-primary" data-i18n="experience.roleCard.label">ROLE</span>
+              <div class="text-body-lg font-bold text-on-surface" data-i18n="experience.roleCard.title">Java/Web Developer</div>
+            </div>
+          </div>
+          <div class="md:col-span-8 flex flex-col gap-lg pl-4 md:pl-md border-l border-outline-variant relative">
+            <div class="flex flex-col gap-lg">
+              <!-- Role 1 -->
+              <div class="relative pl-4 md:pl-lg">
+                <div class="timeline-dot"></div>
+                <div class="flex flex-col md:flex-row md:justify-between items-start md:items-center mb-xs">
+                  <h3 class="font-body-lg font-bold text-on-surface" data-i18n="experience.roles.0.title">Java/Web Developer &ndash; JSP-Servlet Architecture</h3>
+                  <span class="font-code-sm text-code-sm text-on-surface-variant" data-i18n="experience.roles.0.orgPeriod">Govt. of BCS &middot; Feb 2025 &mdash; Present</span>
+                </div>
+                <span class="block text-code-sm text-primary mb-xs" data-i18n="experience.roles.0.department">General Directorate of Information Technology &ndash; Department of Revenue</span>
+                <ul class="space-y-xs text-on-surface-variant font-body-md text-body-md list-disc list-inside marker:text-primary">
+                  <li data-i18n="experience.roles.0.highlights.0">Led migration of core revenue processing modules from Oracle to PostgreSQL within a Spring Boot ecosystem, modernizing data pipelines that handle thousands of daily tax and financial transactions.</li>
+                  <li data-i18n="experience.roles.0.highlights.1">Modernized legacy Java Servlet architecture by integrating RESTful APIs and PostgreSQL, streamlining high-volume transactional data flow across revenue and financial record systems.</li>
+                  <li data-i18n="experience.roles.0.highlights.2">Built dynamic decision-support dashboards with real-time data visualizations, geospatial mapping, and advanced filtering, modernizing financial reporting for government stakeholders across multiple departments.</li>
+                  <li data-i18n="experience.roles.0.highlights.3">Established data integrity and validation standards during the Oracle-to-PostgreSQL transition, implementing client/server validation protocols that reduced transactional processing errors.</li>
+                </ul>
+              </div>
+              <!-- Role 2 -->
+              <div class="relative pl-4 md:pl-lg">
+                <div class="timeline-dot"></div>
+                <div class="flex flex-col md:flex-row md:justify-between items-start md:items-center mb-xs">
+                  <h3 class="font-body-lg font-bold text-on-surface" data-i18n="experience.roles.1.title">System Operations &amp; QA Supervisor</h3>
+                  <span class="font-code-sm text-code-sm text-on-surface-variant" data-i18n="experience.roles.1.orgPeriod">Electoral State Institute (IEE) &middot; May 2024 &mdash; June 2024</span>
+                </div>
+                <ul class="space-y-xs text-on-surface-variant font-body-md text-body-md list-disc list-inside marker:text-primary">
+                  <li data-i18n="experience.roles.1.highlights.0">Supervised end-to-end QA and stress-testing for electronic voting infrastructure, ensuring 100% platform availability during high-concurrency election cycles.</li>
+                  <li data-i18n="experience.roles.1.highlights.1">Led technical onboarding and training for 30+ operational staff, establishing standardized procedures that eliminated system data-entry errors under tight deadlines.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Education Section -->
+      <section class="py-lg md:py-xl bg-surface-container-low content-auto" id="education">
+        <div class="max-w-container-max mx-auto px-gutter">
+          <div class="grid grid-cols-1">
+            <div class="space-y-md">
+              <h2 class="font-headline-md text-headline-md text-on-surface" data-i18n="education.title">Education</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+                <div class="p-md bg-surface-container-highest border border-outline-variant rounded-xl flex items-start gap-md">
+              <div class="w-12 h-12 rounded bg-primary/10 flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-primary">school</span>
+              </div>
+              <div>
+                <h3 class="font-body-lg font-bold text-on-surface" data-i18n="education.degrees.0.degree">Bachelor's Degree in Software Development Engineering</h3>
+                <p class="text-on-surface-variant font-body-md text-body-md" data-i18n="education.degrees.0.institution">Universidad Aut&oacute;noma de Baja California Sur</p>
+                <p class="mt-xs text-on-surface-variant text-code-sm" data-i18n="education.degrees.0.location">La Paz, Baja California Sur, M&eacute;xico &middot; 2021 &mdash; 2026</p>
+              </div>
+            </div>
+            <div class="p-md bg-surface-container-highest border border-outline-variant rounded-xl flex items-start gap-md">
+              <div class="w-12 h-12 rounded bg-primary/10 flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-primary">school</span>
+              </div>
+              <div>
+                <h3 class="font-body-lg font-bold text-on-surface" data-i18n="education.degrees.1.degree">Bachelor of Communication Science</h3>
+                <p class="text-on-surface-variant font-body-md text-body-md" data-i18n="education.degrees.1.institution">Universidad Aut&oacute;noma de Baja California Sur</p>
+                <p class="mt-xs text-on-surface-variant text-code-sm" data-i18n="education.degrees.1.location">La Paz, Baja California Sur, M&eacute;xico &middot; 2019 &mdash; 2022</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Technical Stack / Tooling -->
+      <section class="py-lg md:py-xl content-auto" id="stack">
+        <div class="max-w-container-max mx-auto px-gutter">
+          <div class="text-center mb-lg">
+            <h2 class="font-headline-md text-headline-md text-on-surface mb-xs" data-i18n="skills.title">Technical Skills</h2>
+            <p class="text-on-surface-variant font-body-md text-body-md" data-i18n="skills.description">Languages, frameworks, and tools I work with.</p>
+          </div>
+
+          <div class="max-w-[800px] mx-auto space-y-md">
+            <div>
+              <h3 class="font-label-caps text-label-caps text-primary mb-sm" data-i18n="skills.categories.0.name">Programming Languages</h3>
+              <div class="flex flex-wrap gap-sm">
+                <span class="px-md py-xs bg-surface-container-highest text-on-surface font-code-sm text-code-sm rounded-full border border-outline-variant">Java</span>
+                <span class="px-md py-xs bg-surface-container-highest text-on-surface font-code-sm text-code-sm rounded-full border border-outline-variant">Kotlin</span>
+                <span class="px-md py-xs bg-surface-container-highest text-on-surface font-code-sm text-code-sm rounded-full border border-outline-variant">JavaScript</span>
+                <span class="px-md py-xs bg-surface-container-highest text-on-surface font-code-sm text-code-sm rounded-full border border-outline-variant">Python</span>
+                <span class="px-md py-xs bg-surface-container-highest text-on-surface font-code-sm text-code-sm rounded-full border border-outline-variant">C++</span>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="font-label-caps text-label-caps text-primary mb-sm" data-i18n="skills.categories.1.name">Frontend &amp; Mobile</h3>
+              <div class="flex flex-wrap gap-sm">
+                <span class="px-md py-xs bg-surface-container-highest text-on-surface font-code-sm text-code-sm rounded-full border border-outline-variant">HTML</span>
+                <span class="px-md py-xs bg-surface-container-highest text-on-surface font-code-sm text-code-sm rounded-full border border-outline-variant">JavaScript</span>
+                <span class="px-md py-xs bg-surface-container-highest text-on-surface font-code-sm text-code-sm rounded-full border border-outline-variant">CSS</span>
+                <span class="px-md py-xs bg-surface-container-highest text-on-surface font-code-sm text-code-sm rounded-full border border-outline-variant">Bootstrap</span>
+                <span class="px-md py-xs bg-surface-container-highest text-on-surface font-code-sm text-code-sm rounded-full border border-outline-variant">Jetpack Compose</span>
+                <span class="px-md py-xs bg-surface-container-highest text-on-surface font-code-sm text-code-sm rounded-full border border-outline-variant">jQuery</span>
+                <span class="px-md py-xs bg-surface-container-highest text-on-surface font-code-sm text-code-sm rounded-full border border-outline-variant">Ajax</span>
+                <span class="px-md py-xs bg-surface-container-highest text-on-surface font-code-sm text-code-sm rounded-full border border-outline-variant">JSP</span>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="font-label-caps text-label-caps text-primary mb-sm" data-i18n="skills.categories.2.name">Backend &amp; Data</h3>
+              <div class="flex flex-wrap gap-sm">
+                <span class="px-md py-xs bg-surface-container-highest text-on-surface font-code-sm text-code-sm rounded-full border border-outline-variant">Spring Boot</span>
+                <span class="px-md py-xs bg-surface-container-highest text-on-surface font-code-sm text-code-sm rounded-full border border-outline-variant">REST</span>
+                <span class="px-md py-xs bg-surface-container-highest text-on-surface font-code-sm text-code-sm rounded-full border border-outline-variant">PostgreSQL</span>
+                <span class="px-md py-xs bg-surface-container-highest text-on-surface font-code-sm text-code-sm rounded-full border border-outline-variant">Supabase enviroment</span>
+                <span class="px-md py-xs bg-surface-container-highest text-on-surface font-code-sm text-code-sm rounded-full border border-outline-variant">Docker</span>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="font-label-caps text-label-caps text-primary mb-sm" data-i18n="skills.categories.3.name">QA / DevOps &amp; Tools</h3>
+              <div class="flex flex-wrap gap-sm">
+                <span class="px-md py-xs bg-surface-container-highest text-on-surface font-code-sm text-code-sm rounded-full border border-outline-variant">Linux CLI</span>
+                <span class="px-md py-xs bg-surface-container-highest text-on-surface font-code-sm text-code-sm rounded-full border border-outline-variant">Git</span>
+                <span class="px-md py-xs bg-surface-container-highest text-on-surface font-code-sm text-code-sm rounded-full border border-outline-variant">Sourcetree</span>
+                <span class="px-md py-xs bg-surface-container-highest text-on-surface font-code-sm text-code-sm rounded-full border border-outline-variant">Postman</span>
+                <span class="px-md py-xs bg-surface-container-highest text-on-surface font-code-sm text-code-sm rounded-full border border-outline-variant">Appium</span>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="font-label-caps text-label-caps text-primary mb-sm" data-i18n="skills.categories.4.name">Architecture &amp; Soft Skills</h3>
+              <div class="flex flex-wrap gap-sm">
+                <span class="px-md py-xs bg-surface-container-highest text-on-surface font-code-sm text-code-sm rounded-full border border-outline-variant">SOLID Principles</span>
+                <span class="px-md py-xs bg-surface-container-highest text-on-surface font-code-sm text-code-sm rounded-full border border-outline-variant">Clean Code</span>
+                <span class="px-md py-xs bg-surface-container-highest text-on-surface font-code-sm text-code-sm rounded-full border border-outline-variant">Technical Documentation</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+      <footer class="bg-surface-container-lowest border-t border-outline-variant dark:border-outline-variant w-full py-lg safe-area-pb">
+      <div class="max-w-container-max mx-auto px-gutter flex justify-center items-center">
+        <span class="font-code-sm text-code-sm text-on-surface-variant">&copy; 2026 Daniel Aguilera</span>
+      </div>
+    </footer>
+
+    <script>
+      let translations = {};
+
+      function getValue(obj, path) {
+        return path.split('.').reduce((cur, key) => cur && cur[key], obj);
+      }
+
+      function applyLanguage(lang) {
+        const t = translations[lang];
+        if (!t) return;
+
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const val = getValue(t, el.dataset.i18n);
+          if (val !== undefined && val !== null) el.textContent = val;
+        });
+
+        document.querySelectorAll('[data-i18n-html]').forEach(el => {
+          const val = getValue(t, el.dataset.i18nHtml);
+          if (val !== undefined && val !== null) el.innerHTML = val;
+        });
+
+        document.querySelectorAll('[data-i18n-alt]').forEach(el => {
+          const val = getValue(t, el.dataset.i18nAlt);
+          if (val !== undefined && val !== null) el.alt = val;
+        });
+
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+          const isActive = btn.dataset.lang === lang;
+          btn.classList.toggle('text-primary', isActive);
+          btn.classList.toggle('text-on-surface-variant', !isActive);
+        });
+
+        localStorage.setItem('lang', lang);
+        document.documentElement.lang = lang === 'es' ? 'es' : 'en';
+      }
+
+      async function initI18n() {
+        try {
+          const res = await fetch('content.json');
+          translations = await res.json();
+          const savedLang = localStorage.getItem('lang') || 'en';
+          applyLanguage(savedLang);
+        } catch (e) {
+          console.warn('Failed to load translations:', e);
+        }
+
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+          btn.addEventListener('click', () => applyLanguage(btn.dataset.lang));
+        });
+      }
+
+      document.addEventListener('DOMContentLoaded', initI18n);
+
+      // Smooth scroll
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+          e.preventDefault();
+          document.querySelector(this.getAttribute('href')).scrollIntoView({
+            behavior: 'smooth'
+          });
+        });
+      });
+
+      // Mobile navigation toggle
+      const menuToggle = document.getElementById('menuToggle');
+      const mobileDrawer = document.getElementById('mobileDrawer');
+      const drawerBackdrop = document.getElementById('drawerBackdrop');
+      const drawerClose = document.getElementById('drawerClose');
+      const menuIcon = document.getElementById('menuIcon');
+
+      function openDrawer() {
+        mobileDrawer.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        menuToggle.setAttribute('aria-expanded', 'true');
+        menuIcon.textContent = 'close';
+      }
+
+      function closeDrawer() {
+        mobileDrawer.classList.add('hidden');
+        document.body.style.removeProperty('overflow');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuIcon.textContent = 'menu';
+      }
+
+      if (menuToggle) {
+        menuToggle.addEventListener('click', openDrawer);
+      }
+      if (drawerBackdrop) {
+        drawerBackdrop.addEventListener('click', closeDrawer);
+      }
+      if (drawerClose) {
+        drawerClose.addEventListener('click', closeDrawer);
+      }
+      // Close drawer on link click
+      if (mobileDrawer) {
+        mobileDrawer.querySelectorAll('a[href^="#"]').forEach(function(link) {
+          link.addEventListener('click', closeDrawer);
+        });
+      }
+      // Close drawer on Escape key
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && mobileDrawer && !mobileDrawer.classList.contains('hidden')) {
+          closeDrawer();
+        }
+      });
+
+      // Hover effect for hero widget
+      const widget = document.querySelector('.absolute.-bottom-xs');
+      if (widget) {
+        window.addEventListener('mousemove', (e) => {
+          const moveX = (e.clientX - window.innerWidth / 2) / 50;
+          const moveY = (e.clientY - window.innerHeight / 2) / 50;
+          widget.style.transform = `translate(${moveX}px, ${moveY}px)`;
+        });
+      }
+
+      // PDF manual page viewers
+      const manuals = {
+        cead: { page: 1, total: 14, prefix: 'CEaD_ManualdeIdentidad/CEaD_ManualdeIdentidad_page-' },
+        ddie: { page: 1, total: 20, prefix: 'DDIE_ManualdeIDentidad/DDIE_ManualdeIDentidad_page-' }
+      };
+
+      function pad(n) { return String(n).padStart(4, '0'); }
+
+      function updateViewer(id) {
+        const m = manuals[id];
+        const img = document.getElementById(id + '-viewer');
+        const counter = document.getElementById(id + '-counter');
+        img.src = '/assets/pdf/' + m.prefix + pad(m.page) + '.webp';
+        counter.textContent = m.page + ' / ' + m.total;
+      }
+
+      function prevPage(id) {
+        const m = manuals[id];
+        if (m.page > 1) { m.page--; updateViewer(id); }
+      }
+
+      function nextPage(id) {
+        const m = manuals[id];
+        if (m.page < m.total) { m.page++; updateViewer(id); }
+      }
+    </script>
+  </body>
+</html>

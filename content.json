@@ -1,0 +1,348 @@
+{
+  "en": {
+    "nav": {
+      "brand": "DANIEL A.",
+      "links": [
+        "Projects",
+        "Experience",
+        "Education",
+        "Tech Stack"
+      ],
+      "resumeButton": "Resume"
+    },
+    "hero": {
+      "badge": "SOFTWARE ENGINEER // DIGITAL PRODUCTS DESIGNER",
+      "title": "Daniel <span class=\"text-primary\">Aguilera</span>",
+      "description": "Software Architect designing digital platforms and distributed systems for Finance and Retail. I build scalable, resilient architectures for real-time transaction processing and large-scale data systems.",
+      "location": "La Paz, BCS, M\u00e9xico",
+      "email": "jesusdanielaguilerasanchez@gmail.com",
+      "buttons": [
+        {
+          "label": "View Experience"
+        },
+        {
+          "label": "LinkedIn"
+        }
+      ],
+      "profileImage": {
+        "alt": "Professional Portrait"
+      },
+      "widget": {
+        "command": "$ deploy --env prod",
+        "output": "> system healthy"
+      }
+    },
+    "projects": {
+      "title": "Projects",
+      "description": "Key contributions and systems built across government and enterprise.",
+      "profileLink": "VIEW FULL PROFILE",
+      "items": [
+        {
+          "tags": [
+            "PYTHON",
+            "DJANGO",
+            "REACT NATIVE",
+            "REDIS"
+          ],
+          "title": "CRM Leads & Sells",
+          "description": "Qualify real estate leads automatically through WhatsApp. Agents manage leads on a mobile CRM with AI-powered scoring via Google Gemini, real-time Redis caching, and instant WhatsApp messaging through a Node.js gateway. Built with Django REST API, Celery workers, and React Native (Expo).",
+          "status": "MVP \u2014 Adaptable to any vertical",
+          "linkLabel": "VIEW PROJECT",
+          "imageAlt": "CRM Leads & Sells"
+        },
+        {
+          "imageAlt": "CRM Leads Demo"
+        },
+        {
+          "tags": [
+            "JAVA",
+            "SWING",
+            "FLATLAF"
+          ],
+          "title": "M\u00e9todos Num\u00e9ricos",
+          "description": "Solve non-linear equations interactively using numerical methods (Bisection, False Position, Newton-Raphson). Desktop app built with Java Swing + FlatLaf, MVC architecture, and a custom math expression parser.",
+          "linkLabel": "VIEW PROJECT",
+          "imageAlt": "M\u00e9todos Num\u00e9ricos"
+        },
+        {
+          "tags": [
+            "HTML",
+            "CSS",
+            "JS"
+          ],
+          "title": "BiciSpa Landing Page",
+          "description": "Book bicycle spa and repair services online. A clean, responsive landing page showcasing services, diagnostic booking, and brand story.",
+          "linkLabel": "VIEW PROJECT",
+          "imageAlt": "BiciSpa Landing Page"
+        },
+        {
+          "tags": [
+            "PYTHON",
+            "APPIUM",
+            "SCRAPING"
+          ],
+          "title": "scraPulpo",
+          "description": "Extract Facebook data by automating mobile browser navigation through Appium on Android. Simulates human behavior (scroll, click \"See more\"), captures UI structure in XML, and exports metadata, timestamped posts, and social links as structured JSON.",
+          "linkLabel": "VIEW PROJECT",
+          "imageAlt": "scraPulpo"
+        }
+      ]
+    },
+    "experience": {
+      "title": "Experience",
+      "description": "I build high-volume transactional systems for the finance sector using Java, Spring Boot, RESTful APIs, and PostgreSQL.",
+      "roleCard": {
+        "label": "ROLE",
+        "title": "Java/Web Developer",
+        "skillName": "Backend Architecture",
+        "skillPercent": "95%"
+      },
+      "roles": [
+        {
+          "title": "Java/Web Developer \u2013 JSP-Servlet Architecture",
+          "orgPeriod": "Govt. of BCS \u00b7 Feb 2025 \u2014 Present",
+          "department": "General Directorate of Information Technology \u2013 Department of Revenue",
+          "highlights": [
+            "Led migration of core revenue processing modules from Oracle to PostgreSQL within a Spring Boot ecosystem, modernizing data pipelines that handle thousands of daily tax and financial transactions.",
+            "Modernized legacy Java Servlet architecture by integrating RESTful APIs and PostgreSQL, streamlining high-volume transactional data flow across revenue and financial record systems.",
+            "Built dynamic decision-support dashboards with real-time data visualizations, geospatial mapping, and advanced filtering, modernizing financial reporting for government stakeholders across multiple departments.",
+            "Established data integrity and validation standards during the Oracle-to-PostgreSQL transition, implementing client/server validation protocols that reduced transactional processing errors."
+          ]
+        },
+        {
+          "title": "System Operations & QA Supervisor",
+          "orgPeriod": "Electoral State Institute (IEE) \u00b7 May 2024 \u2014 June 2024",
+          "highlights": [
+            "Supervised end-to-end QA and stress-testing for electronic voting infrastructure, ensuring 100% platform availability during high-concurrency election cycles.",
+            "Led technical onboarding and training for 30+ operational staff, establishing standardized procedures that eliminated system data-entry errors under tight deadlines."
+          ]
+        }
+      ]
+    },
+    "education": {
+      "title": "Education",
+      "degrees": [
+        {
+          "degree": "Bachelor\u2019s Degree in Software Development Engineering",
+          "institution": "Universidad Aut\u00f3noma de Baja California Sur",
+          "location": "La Paz, Baja California Sur, M\u00e9xico \u00b7 2021 \u2014 2026"
+        },
+        {
+          "degree": "Bachelor of Communication Science",
+          "institution": "Universidad Aut\u00f3noma de Baja California Sur",
+          "location": "La Paz, Baja California Sur, M\u00e9xico \u00b7 2019 \u2014 2022"
+        }
+      ]
+    },
+    "skills": {
+      "title": "Technical Skills",
+      "description": "Languages, frameworks, and tools I work with.",
+      "categories": [
+        {
+          "name": "Programming Languages"
+        },
+        {
+          "name": "Frontend & Mobile"
+        },
+        {
+          "name": "Backend & Data"
+        },
+        {
+          "name": "QA, DevOps & Tools"
+        },
+        {
+          "name": "Architecture & Soft Skills"
+        }
+      ]
+    },
+    "footer": {
+      "name": "JESUS DANIEL AGUILERA SANCHEZ",
+      "location": "La Paz, Baja California Sur, M\u00e9xico",
+      "links": [
+        {
+          "label": "LinkedIn"
+        },
+        {
+          "label": "Email"
+        }
+      ]
+    },
+    "pdfViewers": {
+      "cead": "CEaD \u2014 Manual de Identidad",
+      "ddie": "DDIE \u2014 Manual de Identidad"
+    }
+  },
+  "es": {
+    "nav": {
+      "brand": "DANIEL A.",
+      "links": [
+        "Proyectos",
+        "Experiencia",
+        "Educaci\u00f3n",
+        "Tech Stack"
+      ],
+      "resumeButton": "Curr\u00edculum"
+    },
+    "hero": {
+      "badge": "INGENIERO DE SOFTWARE // DISE\u00d1ADOR DE PRODUCTOS DIGITALES",
+      "title": "Daniel <span class=\"text-primary\">Aguilera</span>",
+      "description": "Arquitecto de Software especializado en el dise\u00f1o de plataformas digitales y sistemas distribuidos para los sectores Financiero y Retail. Amplia experiencia definiendo arquitecturas escalables, resilientes y de alto rendimiento para procesamiento de transacciones en tiempo real y sistemas de datos a gran escala.",
+      "location": "La Paz, BCS, M\u00e9xico",
+      "email": "jesusdanielaguilerasanchez@gmail.com",
+      "buttons": [
+        {
+          "label": "Ver Experiencia"
+        },
+        {
+          "label": "LinkedIn"
+        }
+      ],
+      "profileImage": {
+        "alt": "Retrato Profesional"
+      },
+      "widget": {
+        "command": "$ deploy --env prod",
+        "output": "> system healthy"
+      }
+    },
+    "projects": {
+      "title": "Proyectos",
+      "description": "Contribuciones clave y sistemas desarrollados en el \u00e1mbito gubernamental y empresarial.",
+      "profileLink": "VER PERFIL COMPLETO",
+      "items": [
+        {
+          "tags": [
+            "PYTHON",
+            "DJANGO",
+            "REACT NATIVE",
+            "REDIS"
+          ],
+          "title": "CRM Leads & Sells",
+          "description": "Sistema automatizado de calificaci\u00f3n de leads de WhatsApp para el sector inmobiliario, con un CRM m\u00f3vil para agentes. Incluye API REST en Django con workers Celery para puntuaci\u00f3n con IA via Google Gemini, cach\u00e9 en tiempo real con Redis, gateway de mensajer\u00eda WhatsApp en Node.js y app m\u00f3vil en React Native (Expo).",
+          "status": "MVP \u2014 Adaptable a cualquier giro",
+          "imageAlt": "CRM Leads & Sells",
+          "linkLabel": "VER PROYECTO"
+        },
+        {
+          "imageAlt": "Demo CRM Leads"
+        },
+        {
+          "tags": [
+            "JAVA",
+            "SWING",
+            "FLATLAF"
+          ],
+          "title": "M\u00e9todos Num\u00e9ricos",
+          "description": "Aplicaci\u00f3n de escritorio en Java Swing + FlatLaf para la resoluci\u00f3n iterativa de ecuaciones no lineales mediante m\u00e9todos num\u00e9ricos cl\u00e1sicos (Bisecci\u00f3n, Falsa Posici\u00f3n, Newton-Raphson). Arquitectura MVC con parser de expresiones matem\u00e1ticas propio.",
+          "linkLabel": "VER PROYECTO",
+          "imageAlt": "M\u00e9todos Num\u00e9ricos"
+        },
+        {
+          "tags": [
+            "HTML",
+            "CSS",
+            "JS"
+          ],
+          "title": "Landing Page BiciSpa",
+          "description": "P\u00e1gina est\u00e1tica para un servicio de spa y reparaci\u00f3n de bicicletas. Muestra servicios, reserva de diagn\u00f3sticos y narrativa de marca con un dise\u00f1o limpio y responsivo.",
+          "linkLabel": "VER PROYECTO",
+          "imageAlt": "Landing Page BiciSpa"
+        },
+        {
+          "tags": [
+            "PYTHON",
+            "APPIUM",
+            "SCRAPING"
+          ],
+          "title": "scraPulpo",
+          "description": "Herramienta de scraping para Facebook que automatiza la navegaci\u00f3n a trav\u00e9s de Appium sobre un dispositivo Android. Simula interacci\u00f3n humana (scroll, clics en \u201cVer m\u00e1s\u201d), recolecta el XML de la interfaz, lo transforma a JSON estructurado y extrae metadatos, publicaciones con marca temporal y redes sociales.",
+          "linkLabel": "VER PROYECTO",
+          "imageAlt": "scraPulpo"
+        }
+      ]
+    },
+    "experience": {
+      "title": "Experiencia",
+      "description": "Especializado en ecosistemas Java/Spring Boot, APIs RESTful y PostgreSQL para sistemas transaccionales de alto volumen en el sector p\u00fablico.",
+      "roleCard": {
+        "label": "ROL",
+        "title": "Desarrollador Java/Web",
+        "skillName": "Arquitectura Backend",
+        "skillPercent": "95%"
+      },
+      "roles": [
+        {
+          "title": "Desarrollador Java/Web \u2013 Arquitectura JSP-Servlet",
+          "orgPeriod": "Gob. de BCS \u00b7 Feb 2025 \u2014 Presente",
+          "department": "Direcci\u00f3n General de Tecnolog\u00edas de la Informaci\u00f3n \u2013 Departamento de Recaudaci\u00f3n",
+          "highlights": [
+            "Arquitectur\u00e9 y modernic\u00e9 m\u00f3dulos web centrales en un ecosistema Spring Boot, optimizando pipelines de datos para procesamiento de ingresos y reduciendo la latencia de respuesta del sistema.",
+            "Optimic\u00e9 el flujo de datos transaccionales de alto volumen usando Java Servlets, APIs RESTful y PostgreSQL, mejorando la eficiencia de consultas a bases de datos y manejando miles de registros financieros diarios sin inconvenientes.",
+            "Desarroll\u00e9 paneles de soporte de decisiones din\u00e1micos con visualizaciones de datos en tiempo real, mapeo geoespacial y filtrado avanzado para acelerar la generaci\u00f3n de informes financieros para los interesados.",
+            "Implement\u00e9 est\u00e1ndares t\u00e9cnicos de integridad y seguridad de datos, implementando validaci\u00f3n robusta de formularios cliente/servidor que redujo los errores de procesamiento transaccional."
+          ]
+        },
+        {
+          "title": "Supervisor de Operaciones de Sistema y QA",
+          "orgPeriod": "Instituto Estatal Electoral (IEE) \u00b7 Mayo 2024 \u2014 Junio 2024",
+          "highlights": [
+            "Supervis\u00e9 el aseguramiento de calidad integral y protocolos de pruebas de estr\u00e9s para infraestructura cr\u00edtica de votaci\u00f3n electr\u00f3nica, garantizando 100% de disponibilidad de la plataforma y precisi\u00f3n de datos durante ciclos electorales de alta concurrencia.",
+            "Lider\u00e9 la capacitaci\u00f3n t\u00e9cnica y onboarding del personal operativo, estableciendo procedimientos operativos estandarizados que eliminaron errores de ingreso de datos del sistema bajo plazos ajustados."
+          ]
+        }
+      ]
+    },
+    "education": {
+      "title": "Educaci\u00f3n",
+      "degrees": [
+        {
+          "degree": "Ingenier\u00eda en Desarrollo de Software",
+          "institution": "Universidad Aut\u00f3noma de Baja California Sur",
+          "location": "La Paz, Baja California Sur, M\u00e9xico \u00b7 2021 \u2014 2026"
+        },
+        {
+          "degree": "Licenciatura en Ciencias de la Comunicaci\u00f3n",
+          "institution": "Universidad Aut\u00f3noma de Baja California Sur",
+          "location": "La Paz, Baja California Sur, M\u00e9xico \u00b7 2019 \u2014 2022"
+        }
+      ]
+    },
+    "skills": {
+      "title": "Habilidades T\u00e9cnicas",
+      "description": "Lenguajes, frameworks y herramientas con las que trabajo.",
+      "categories": [
+        {
+          "name": "Lenguajes de Programaci\u00f3n"
+        },
+        {
+          "name": "Frontend y M\u00f3vil"
+        },
+        {
+          "name": "Backend y Datos"
+        },
+        {
+          "name": "QA / DevOps y Herramientas"
+        },
+        {
+          "name": "Arquitectura y Habilidades Blandas"
+        }
+      ]
+    },
+    "footer": {
+      "name": "JESUS DANIEL AGUILERA SANCHEZ",
+      "location": "La Paz, Baja California Sur, M\u00e9xico",
+      "links": [
+        {
+          "label": "LinkedIn"
+        },
+        {
+          "label": "Correo"
+        }
+      ]
+    },
+    "pdfViewers": {
+      "cead": "CEaD \u2014 Manual de Identidad",
+      "ddie": "DDIE \u2014 Manual de Identidad"
+    }
+  }
+}
