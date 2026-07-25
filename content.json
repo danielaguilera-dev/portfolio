@@ -112,9 +112,30 @@
         {
           "title": "System Operations & QA Supervisor",
           "orgPeriod": "Electoral State Institute (IEE) \u00b7 May 2024 \u2014 June 2024",
+          "department": "Information Technology Department",
           "highlights": [
             "Supervised end-to-end QA and stress-testing for electronic voting infrastructure, ensuring 100% platform availability during high-concurrency election cycles.",
             "Led technical onboarding and training for 30+ operational staff, establishing standardized procedures that eliminated system data-entry errors under tight deadlines."
+          ]
+        },
+        {
+          "title": "Translator Assistant \u2013 Overseas Practical Education Program 2023",
+          "orgPeriod": "Universidad Aut\u00f3noma de Baja California Sur \u00b7 Aug 2023 \u2014 Nov 2023",
+          "department": "La Paz, Baja California Sur \u00b7 English, Spanish, Japanese",
+          "highlights": [
+            "Facilitated cross-cultural communication.",
+            "Translation of educational materials.",
+            "Support for visiting delegates."
+          ]
+        },
+        {
+          "title": "Corporate Image Administrator",
+          "orgPeriod": "Universidad Aut\u00f3noma de Baja California Sur \u00b7 Feb 2019 \u2014 2020",
+          "department": "La Paz, Baja California Sur",
+          "highlights": [
+            "Developed comprehensive brand manuals.",
+            "Authored detailed guidelines.",
+            "Standardized visual identity."
           ]
         }
       ]
@@ -168,6 +189,7 @@
       ]
     },
     "pdfViewers": {
+      "title": "Brand Manuals",
       "cead": "CEaD \u2014 Manual de Identidad",
       "ddie": "DDIE \u2014 Manual de Identidad"
     }
@@ -285,9 +307,30 @@
         {
           "title": "Supervisor de Operaciones de Sistema y QA",
           "orgPeriod": "Instituto Estatal Electoral (IEE) \u00b7 Mayo 2024 \u2014 Junio 2024",
+          "department": "Departamento de Tecnolog\u00edas de la Informaci\u00f3n",
           "highlights": [
             "Supervis\u00e9 el aseguramiento de calidad integral y protocolos de pruebas de estr\u00e9s para infraestructura cr\u00edtica de votaci\u00f3n electr\u00f3nica, garantizando 100% de disponibilidad de la plataforma y precisi\u00f3n de datos durante ciclos electorales de alta concurrencia.",
             "Lider\u00e9 la capacitaci\u00f3n t\u00e9cnica y onboarding del personal operativo, estableciendo procedimientos operativos estandarizados que eliminaron errores de ingreso de datos del sistema bajo plazos ajustados."
+          ]
+        },
+        {
+          "title": "Asistente de Traducci\u00f3n \u2013 Programa de Pr\u00e1cticas Educativas en el Extranjero 2023",
+          "orgPeriod": "Universidad Aut\u00f3noma de Baja California Sur \u00b7 Ago 2023 \u2014 Nov 2023",
+          "department": "La Paz, Baja California Sur \u00b7 Ingl\u00e9s, Espa\u00f1ol, Japon\u00e9s",
+          "highlights": [
+            "Facilit\u00e9 la comunicaci\u00f3n intercultural.",
+            "Traducci\u00f3n de materiales educativos.",
+            "Apoyo a delegados visitantes."
+          ]
+        },
+        {
+          "title": "Administrador de Imagen Corporativa",
+          "orgPeriod": "Universidad Aut\u00f3noma de Baja California Sur \u00b7 Feb 2019 \u2014 2020",
+          "department": "La Paz, Baja California Sur",
+          "highlights": [
+            "Desarroll\u00e9 manuales de marca integrales.",
+            "Redact\u00e9 gu\u00edas detalladas.",
+            "Estandaric\u00e9 la identidad visual."
           ]
         }
       ]
@@ -341,6 +384,7 @@
       ]
     },
     "pdfViewers": {
+      "title": "Manuales de Marca",
       "cead": "CEaD \u2014 Manual de Identidad",
       "ddie": "DDIE \u2014 Manual de Identidad"
     }
