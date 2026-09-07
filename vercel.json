@@ -1,7 +1,10 @@
 {
   "version": 2,
-  "framework": null,
-  "buildCommand": null,
-  "outputDirectory": ".",
-  "installCommand": null
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "rewrites": [
+    { "source": "/specere/policies_privacy", "destination": "/specere/policies_privacy/index.html" },
+    { "source": "/specere/policies_privacy/", "destination": "/specere/policies_privacy/index.html" },
+    { "source": "/privacy", "destination": "/specere/policies_privacy/index.html" }
+  ]
 }
