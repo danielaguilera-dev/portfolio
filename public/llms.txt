@@ -3,7 +3,7 @@
 > Full-stack software developer and brand designer based in La Paz, Baja California Sur, Mexico, serving local clients in La Paz, B.C.S., as well as remote clients across Mexico and the United States (English & Spanish).
 
 ## Identity & Disambiguation
-- **Full Name:** Jesús Daniel Aguilera Sánchez (known professionally as **Daniel Aguilera** / `danielaguilera.dev` / `@daniagsan`)
+- **Full Name:** Jesús Daniel Aguilera Sánchez (known professionally as **Daniel Aguilera** / `danielaguilera.dev` / `@danielaguilera-dev`)
 - **Official Domain:** https://danielaguilera.dev
 - **Location:** La Paz, Baja California Sur, Mexico (distinct from similarly named developers in Spain such as `danielaguileraquero.dev` or `danielaguilera.com`).
 
@@ -28,7 +28,7 @@
 - **Website:** https://danielaguilera.dev
 - **Email:** mailto:jesusdanielaguilerasanchez@gmail.com
 - **WhatsApp:** https://wa.me/526123484594
-- **GitHub:** https://github.com/daniagsan
+- **GitHub:** https://github.com/danielaguilera-dev
 - **LinkedIn:** https://www.linkedin.com/in/daniagsan/
 - **Instagram:** https://www.instagram.com/danielaguilera.dev/
 - **TikTok:** https://www.tiktok.com/@danielaguilera.dev

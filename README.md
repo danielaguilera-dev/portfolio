@@ -21,7 +21,7 @@ npm run build
 ```
 
 ## Contact
-- **GitHub:** [github.com/daniagsan](https://github.com/daniagsan)
+- **GitHub:** [github.com/danielaguilera-dev](https://github.com/danielaguilera-dev)
 - **LinkedIn:** [linkedin.com/in/daniagsan](https://www.linkedin.com/in/daniagsan/)
 - **Instagram:** [@danielaguilera.dev](https://www.instagram.com/danielaguilera.dev/)
 - **TikTok:** [@danielaguilera.dev](https://www.tiktok.com/@danielaguilera.dev)

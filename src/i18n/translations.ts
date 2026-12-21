@@ -212,7 +212,7 @@ export const translations = {
 					description:
 						'Interactive application to solve and visualize numerical analysis algorithms step by step for engineering.',
 					stack: ['Algorithms', 'Visualization', 'Web'],
-					repoUrl: 'https://github.com/daniagsan/metodosNumericos',
+					repoUrl: 'https://github.com/danielaguilera-dev/metodosNumericos',
 					previewImg: '/assets/metodosnumericos.webp',
 				},
 				{
@@ -221,7 +221,7 @@ export const translations = {
 					description:
 						'Automated web data extraction and structuring tool for price monitoring and dynamic product catalogs.',
 					stack: ['Python', 'Automation', 'Data Extraction'],
-					repoUrl: 'https://github.com/daniagsan/scraPulpo',
+					repoUrl: 'https://github.com/danielaguilera-dev/scraPulpo',
 					previewImg: '/assets/scrapulpo.webp',
 				},
 				{
@@ -230,7 +230,7 @@ export const translations = {
 					description:
 						'Management and booking platform for a specialized bicycle maintenance and repair shop with service history and real-time inventory.',
 					stack: ['Web', 'Booking', 'Inventory'],
-					repoUrl: 'https://github.com/daniagsan/biciSpa_lp',
+					repoUrl: 'https://github.com/danielaguilera-dev/biciSpa_lp',
 					previewImg: '/assets/bicispa.webp',
 				},
 				{
@@ -412,7 +412,7 @@ export const translations = {
 					description:
 						'Aplicación interactiva para resolver y visualizar algoritmos de análisis numérico paso a paso en ingeniería.',
 					stack: ['Algorithms', 'Visualization', 'Web'],
-					repoUrl: 'https://github.com/daniagsan/metodosNumericos',
+					repoUrl: 'https://github.com/danielaguilera-dev/metodosNumericos',
 					previewImg: '/assets/metodosnumericos.webp',
 				},
 				{
@@ -421,7 +421,7 @@ export const translations = {
 					description:
 						'Herramienta automatizada de extracción y estructuración de datos web para monitoreo de precios y catálogos dinámicos.',
 					stack: ['Python', 'Automation', 'Data Extraction'],
-					repoUrl: 'https://github.com/daniagsan/scraPulpo',
+					repoUrl: 'https://github.com/danielaguilera-dev/scraPulpo',
 					previewImg: '/assets/scrapulpo.webp',
 				},
 				{
@@ -430,7 +430,7 @@ export const translations = {
 					description:
 						'Plataforma de gestión y reservas para taller especializado en mantenimiento y reparación de bicicletas con historial de servicio e inventario en tiempo real.',
 					stack: ['Web', 'Booking', 'Inventory'],
-					repoUrl: 'https://github.com/daniagsan/biciSpa_lp',
+					repoUrl: 'https://github.com/danielaguilera-dev/biciSpa_lp',
 					previewImg: '/assets/bicispa.webp',
 				},
 				{
