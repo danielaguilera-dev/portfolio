@@ -30,9 +30,6 @@ export default defineConfig({
     defaultStrategy: 'viewport'
   },
   vite: {
-    plugins: [tailwindcss()],
-    server: {
-      allowedHosts: ['.trycloudflare.com']
-    }
+    plugins: [tailwindcss()]
   }
 });
