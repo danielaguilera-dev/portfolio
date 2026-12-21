@@ -1,0 +1,338 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+interface ProjectItem {
+	title: string;
+	category: string;
+	description: string;
+	stack: string[];
+	repoUrl?: string;
+	previewImg?: string;
+	featured?: boolean;
+}
+
+const projects: ProjectItem[] = [
+	{
+		title: 'Specere',
+		category: 'Android App & Web Platform',
+		description:
+			'Aplicación móvil nativa para buscar productos de supermercado y farmacia, comparar precios en tiempo real entre cadenas locales y consultar ofertas cercanas.',
+		stack: ['Kotlin', 'Jetpack Compose', 'Supabase', 'Cloudflare'],
+		featured: true,
+	},
+	{
+		title: 'Sorbo',
+		category: 'Branding & Merch Design',
+		description: 'Logo, colorimetría e imagen de marca de bebidas local.',
+		stack: ['Branding', 'Merch Design', 'Identity'],
+		previewImg: '/assets/sorbo-branding.webp',
+	},
+	{
+		title: 'Métodos Numéricos',
+		category: 'Engineering Tool',
+		description:
+			'Aplicación interactiva para resolver y visualizar algoritmos de análisis numérico paso a paso en ingeniería.',
+		stack: ['Algorithms', 'Visualization', 'Web'],
+		repoUrl: 'https://github.com/daniagsan/metodosNumericos',
+		previewImg: '/assets/metodosnumericos.webp',
+	},
+	{
+		title: 'Scrapulpo',
+		category: 'Automation',
+		description:
+			'Herramienta automatizada de extracción y estructuración de datos web para monitoreo de precios y catálogos dinámicos.',
+		stack: ['Python', 'Automation', 'Data Extraction'],
+		repoUrl: 'https://github.com/daniagsan/scraPulpo',
+		previewImg: '/assets/scrapulpo.webp',
+	},
+	{
+		title: 'BiciSpa',
+		category: 'Web Platform',
+		description:
+			'Plataforma de gestión y reservas para taller especializado en mantenimiento y reparación de bicicletas con historial de servicio e inventario en tiempo real.',
+		stack: ['Web', 'Booking', 'Inventory'],
+		repoUrl: 'https://github.com/daniagsan/biciSpa_lp',
+		previewImg: '/assets/bicispa.webp',
+	},
+	{
+		title: 'Manuales de Identidad — UABCS (CEaD & DDIE)',
+		category: 'Brand Design',
+		description:
+			'Diseño de identidad visual, retículas, tipografía y manuales institucionales completos para dependencias de la Universidad Autónoma de Baja California Sur.',
+		stack: ['Brand Design', 'Identity Manual', 'Illustrator'],
+	},
+];
+---
+
+<Layout title="Proyectos — Daniel Aguilera" description="Lista completa de proyectos de Daniel Aguilera.">
+	<main class="mx-auto w-full max-w-5xl flex-1 px-[18px] py-8 sm:px-6 sm:py-12">
+		<div class="mb-6 flex items-center justify-between gap-4 sm:mb-8">
+			<h1 class="font-['Iosevka_Charon_Mono',monospace] text-[24px] leading-tight font-bold text-black sm:text-[30px]">
+				Todos los proyectos
+			</h1>
+			<a
+				href="/"
+				class="font-['Iosevka_Charon_Mono',monospace] text-[13px] font-bold text-[#142334] underline decoration-[#142334]/40 underline-offset-4 transition-opacity hover:opacity-70 sm:text-[14px]"
+			>
+				← Volver
+			</a>
+		</div>
+
+		<div class="grid grid-cols-1 items-start gap-4 sm:grid-cols-2 sm:gap-5">
+			{
+				projects.map((project, index) => {
+					const isSelected = index === 0;
+					return (
+					<article
+						data-project-card
+						data-selected={isSelected ? 'true' : 'false'}
+						tabindex={0}
+						aria-expanded={project.previewImg ? (isSelected ? 'true' : 'false') : undefined}
+						class:list={[
+							'flex cursor-pointer flex-col justify-between gap-4 rounded-[14px] p-4 transition-colors sm:p-5',
+							isSelected
+								? 'bg-[#142334] text-white'
+								: 'border-2 border-[#142334] bg-transparent text-black hover:bg-[#142334]/5',
+						]}
+					>
+						<div class="flex flex-col gap-2">
+							<span
+								data-card-category
+								class:list={[
+									"font-['Iosevka_Charon_Mono',monospace] text-[11px] font-bold tracking-[0.04em] uppercase",
+									isSelected ? 'text-white/75' : 'text-[#46494c]',
+								]}
+							>
+								{project.category}
+							</span>
+							<h2 class="font-['Iosevka_Charon_Mono',monospace] text-[17px] leading-tight font-bold sm:text-[19px]">
+								{project.title}
+							</h2>
+							<p
+								data-card-desc
+								class:list={[
+									"font-['Inter',sans-serif] text-[12px] leading-[1.45] sm:text-[13px]",
+									isSelected ? 'text-white/90' : 'text-[#46494c]',
+								]}
+							>
+								{project.description}
+							</p>
+						</div>
+
+						<div class="flex flex-col">
+							<div class="flex flex-wrap items-center justify-between gap-2">
+								<div class="flex flex-wrap gap-1.5">
+									{project.stack.map((tech) => (
+										<span
+											data-card-chip
+											class:list={[
+												"rounded-[5px] px-2 py-0.5 font-['Iosevka_Charon_Mono',monospace] text-[11px] font-bold",
+												isSelected
+													? 'bg-white/15 text-white'
+													: 'bg-[#d9d9d9] text-[#46494c]',
+											]}
+										>
+											{tech}
+										</span>
+									))}
+								</div>
+								{project.repoUrl && (
+									<a
+										href={project.repoUrl}
+										target="_blank"
+										rel="noopener noreferrer"
+										data-stop-preview
+										data-card-repo
+										class:list={[
+											"inline-flex items-center gap-1 font-['Iosevka_Charon_Mono',monospace] text-[12px] font-bold underline underline-offset-4 transition-opacity hover:opacity-70",
+											isSelected
+												? 'text-white decoration-white/40'
+												: 'text-[#142334] decoration-[#142334]/40',
+										]}
+									>
+										<img
+											src="/assets/github.svg"
+											alt=""
+											width="15"
+											height="15"
+											data-card-repo-icon
+											class:list={['block size-[15px]', isSelected && 'brightness-0 invert']}
+										/>
+										<span>GitHub</span>
+									</a>
+								)}
+							</div>
+							{project.previewImg && (
+								<div
+									data-inline-preview
+									class:list={[
+										'grid transition-[grid-template-rows] duration-300 ease-out',
+										isSelected ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]',
+									]}
+								>
+									<div class="overflow-hidden">
+										<img
+											src={project.previewImg}
+											alt={project.title}
+											data-expand-lightbox
+											data-lightbox-title={project.title}
+											loading="lazy"
+											decoding="async"
+											class="mt-3 block h-auto w-full cursor-zoom-in rounded-[10px]"
+										/>
+									</div>
+								</div>
+							)}
+						</div>
+					</article>
+					);
+				})
+			}
+		</div>
+	</main>
+
+	<!-- Lightbox modal when tapping expanded image -->
+	<div
+		id="project-preview-modal"
+		role="dialog"
+		aria-modal="true"
+		aria-labelledby="project-preview-title"
+		class="pointer-events-none fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 opacity-0 transition-opacity duration-200"
+	>
+		<div class="relative w-full max-w-4xl overflow-hidden rounded-[14px] bg-[#F9F6EE] p-3 shadow-2xl sm:p-4">
+			<div class="mb-2 flex items-center justify-between gap-3">
+				<h2
+					id="project-preview-title"
+					class="font-['Iosevka_Charon_Mono',monospace] text-[15px] font-bold text-[#142334] sm:text-[17px]"
+				></h2>
+				<button
+					id="project-preview-close"
+					type="button"
+					aria-label="Cerrar vista previa"
+					class="flex size-8 cursor-pointer items-center justify-center rounded font-['Iosevka_Charon_Mono',monospace] text-[20px] leading-none text-[#142334] transition-opacity hover:opacity-70"
+				>
+					×
+				</button>
+			</div>
+			<img
+				id="project-preview-img"
+				src=""
+				alt=""
+				class="block max-h-[80dvh] w-full rounded-[10px] object-contain"
+			/>
+		</div>
+	</div>
+</Layout>
+
+<script>
+	function initProjectsPage() {
+		const modal = document.getElementById('project-preview-modal');
+		if (!modal || modal.dataset.initialized === 'true') return;
+		modal.dataset.initialized = 'true';
+
+		const modalImg = document.getElementById('project-preview-img') as HTMLImageElement | null;
+	const modalTitle = document.getElementById('project-preview-title');
+	const closeBtn = document.getElementById('project-preview-close');
+
+	function openLightbox(src: string, title: string) {
+		if (!modal || !modalImg || !modalTitle) return;
+		modalImg.src = src;
+		modalImg.alt = title;
+		modalTitle.textContent = title;
+		modal.classList.remove('pointer-events-none', 'opacity-0');
+		modal.classList.add('opacity-100');
+	}
+
+	function closeLightbox() {
+		if (!modal) return;
+		modal.classList.add('pointer-events-none', 'opacity-0');
+		modal.classList.remove('opacity-100');
+	}
+
+	const projectCards = Array.from(document.querySelectorAll<HTMLElement>('[data-project-card]'));
+
+	function setCardSelected(card: HTMLElement, selected: boolean) {
+		card.setAttribute('data-selected', String(selected));
+		card.classList.toggle('bg-[#142334]', selected);
+		card.classList.toggle('text-white', selected);
+		card.classList.toggle('border-2', !selected);
+		card.classList.toggle('border-[#142334]', !selected);
+		card.classList.toggle('bg-transparent', !selected);
+		card.classList.toggle('text-black', !selected);
+		card.classList.toggle('hover:bg-[#142334]/5', !selected);
+
+		const category = card.querySelector<HTMLElement>('[data-card-category]');
+		category?.classList.toggle('text-white/75', selected);
+		category?.classList.toggle('text-[#46494c]', !selected);
+
+		const desc = card.querySelector<HTMLElement>('[data-card-desc]');
+		desc?.classList.toggle('text-white/90', selected);
+		desc?.classList.toggle('text-[#46494c]', !selected);
+
+		card.querySelectorAll<HTMLElement>('[data-card-chip]').forEach((chip) => {
+			chip.classList.toggle('bg-white/15', selected);
+			chip.classList.toggle('text-white', selected);
+			chip.classList.toggle('bg-[#d9d9d9]', !selected);
+			chip.classList.toggle('text-[#46494c]', !selected);
+		});
+
+		const repo = card.querySelector<HTMLElement>('[data-card-repo]');
+		if (repo) {
+			repo.classList.toggle('text-white', selected);
+			repo.classList.toggle('decoration-white/40', selected);
+			repo.classList.toggle('text-[#142334]', !selected);
+			repo.classList.toggle('decoration-[#142334]/40', !selected);
+		}
+		const repoIcon = card.querySelector<HTMLElement>('[data-card-repo-icon]');
+		repoIcon?.classList.toggle('brightness-0', selected);
+		repoIcon?.classList.toggle('invert', selected);
+
+		const preview = card.querySelector<HTMLElement>('[data-inline-preview]');
+		if (preview) {
+			card.setAttribute('aria-expanded', String(selected));
+			preview.classList.toggle('grid-rows-[0fr]', !selected);
+			preview.classList.toggle('grid-rows-[1fr]', selected);
+		}
+	}
+
+	function selectCard(targetCard: HTMLElement) {
+		const isAlreadySelected = targetCard.getAttribute('data-selected') === 'true';
+		projectCards.forEach((card) => {
+			setCardSelected(card, !isAlreadySelected && card === targetCard);
+		});
+	}
+
+	projectCards.forEach((card) => {
+		card.addEventListener('click', (e) => {
+			const target = e.target as HTMLElement;
+			if (target.closest('[data-stop-preview]') || target.closest('[data-expand-lightbox]')) return;
+			selectCard(card);
+		});
+
+		card.addEventListener('keydown', (e) => {
+			if (e.key === 'Enter' || e.key === ' ') {
+				e.preventDefault();
+				selectCard(card);
+			}
+		});
+	});
+
+	document.querySelectorAll<HTMLImageElement>('[data-expand-lightbox]').forEach((img) => {
+		img.addEventListener('click', (e) => {
+			e.stopPropagation();
+			openLightbox(img.src, img.getAttribute('data-lightbox-title') ?? img.alt);
+		});
+	});
+
+	closeBtn?.addEventListener('click', closeLightbox);
+	modal?.addEventListener('click', (e) => {
+		if (e.target === modal) closeLightbox();
+	});
+	document.addEventListener('keydown', (e) => {
+		if (e.key === 'Escape') closeLightbox();
+	});
+	document.addEventListener('astro:before-swap', closeLightbox);
+	}
+
+	document.addEventListener('astro:page-load', initProjectsPage);
+</script>

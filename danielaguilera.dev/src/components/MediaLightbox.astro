@@ -1,0 +1,218 @@
+---
+---
+
+<div
+	id="media-swal-modal"
+	role="dialog"
+	aria-modal="true"
+	aria-labelledby="media-swal-title"
+	class="pointer-events-none fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 opacity-0 transition-opacity duration-200"
+>
+	<div class="relative w-full max-w-4xl overflow-hidden rounded-[14px] bg-[#F9F6EE] p-3 shadow-2xl sm:p-4">
+		<div class="mb-2 flex items-center justify-between gap-4">
+			<h3
+				id="media-swal-title"
+				class="font-['Iosevka_Charon_Mono',monospace] text-[14px] font-bold text-[#142334] sm:text-[16px]"
+			></h3>
+			<button
+				id="media-swal-close"
+				type="button"
+				aria-label="Cerrar vista previa"
+				class="flex size-8 cursor-pointer items-center justify-center rounded-[8px] bg-[#142334] font-['Iosevka_Charon_Mono',monospace] text-[18px] leading-none text-white transition-opacity hover:opacity-80"
+			>
+				×
+			</button>
+		</div>
+		<div class="relative flex max-h-[78vh] items-center justify-center overflow-hidden rounded-[10px] bg-black/5">
+			<img
+				id="media-swal-img"
+				src=""
+				alt=""
+				class="hidden max-h-[78vh] w-auto object-contain transition-opacity duration-150"
+			/>
+			<video
+				id="media-swal-video"
+				src=""
+				controls
+				autoplay
+				loop
+				playsinline
+				class="hidden max-h-[78vh] w-auto object-contain"
+			></video>
+		</div>
+
+		<!-- Pagination bar for multi-page galleries (e.g. brand manuals) -->
+		<div
+			id="media-swal-pagination"
+			class="mt-3 hidden items-center justify-center"
+		>
+			<div class="flex items-center gap-4 rounded-full bg-[#142334] px-3 py-1.5 text-white">
+				<button
+					id="media-swal-prev"
+					type="button"
+					aria-label="Previous page"
+					class="flex size-7 cursor-pointer items-center justify-center rounded-full font-['Iosevka_Charon_Mono',monospace] text-[18px] leading-none transition-colors hover:bg-white/20"
+				>
+					‹
+				</button>
+				<span
+					id="media-swal-counter"
+					class="min-w-[4.5rem] text-center font-['Iosevka_Charon_Mono',monospace] text-[13px] font-bold"
+				>
+					1 / 1
+				</span>
+				<button
+					id="media-swal-next"
+					type="button"
+					aria-label="Next page"
+					class="flex size-7 cursor-pointer items-center justify-center rounded-full font-['Iosevka_Charon_Mono',monospace] text-[18px] leading-none transition-colors hover:bg-white/20"
+				>
+					›
+				</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+<script>
+	const modal = document.getElementById('media-swal-modal');
+	const modalImg = document.getElementById('media-swal-img') as HTMLImageElement | null;
+	const modalVideo = document.getElementById('media-swal-video') as HTMLVideoElement | null;
+	const modalTitle = document.getElementById('media-swal-title');
+	const closeBtn = document.getElementById('media-swal-close');
+	const paginationBar = document.getElementById('media-swal-pagination');
+	const prevBtn = document.getElementById('media-swal-prev');
+	const nextBtn = document.getElementById('media-swal-next');
+	const counterEl = document.getElementById('media-swal-counter');
+
+	let activePages: string[] = [];
+	let activePageIndex = 0;
+
+	function renderSwalPage(nextIndex: number) {
+		if (!modalImg || activePages.length === 0) return;
+		activePageIndex = (nextIndex + activePages.length) % activePages.length;
+		const targetSrc = activePages[activePageIndex];
+		if (counterEl) {
+			counterEl.textContent = `${activePageIndex + 1} / ${activePages.length}`;
+		}
+		modalImg.src = targetSrc;
+
+		// Preload adjacent pages
+		const nextUrl = activePages[(activePageIndex + 1) % activePages.length];
+		const prevUrl = activePages[(activePageIndex - 1 + activePages.length) % activePages.length];
+		[nextUrl, prevUrl].forEach((url) => {
+			const img = new Image();
+			img.src = url;
+		});
+	}
+
+	function openMediaSwal(
+		type: 'img' | 'video',
+		src: string,
+		title: string,
+		pages: string[] = [],
+		startIndex = 0,
+	) {
+		if (!modal || !modalImg || !modalVideo || !modalTitle) return;
+
+		modalTitle.textContent = title;
+		activePages = pages;
+		activePageIndex = startIndex;
+
+		if (type === 'video') {
+			modalImg.classList.add('hidden');
+			modalImg.src = '';
+			modalVideo.src = src;
+			modalVideo.classList.remove('hidden');
+			modalVideo.play().catch(() => {});
+			paginationBar?.classList.add('hidden');
+			paginationBar?.classList.remove('flex');
+		} else {
+			modalVideo.pause();
+			modalVideo.classList.add('hidden');
+			modalVideo.removeAttribute('src');
+			modalImg.src = src;
+			modalImg.alt = title;
+			modalImg.classList.remove('hidden');
+
+			if (pages.length > 1) {
+				paginationBar?.classList.remove('hidden');
+				paginationBar?.classList.add('flex');
+				renderSwalPage(startIndex);
+			} else {
+				paginationBar?.classList.add('hidden');
+				paginationBar?.classList.remove('flex');
+			}
+		}
+
+		modal.classList.remove('pointer-events-none', 'opacity-0');
+		modal.classList.add('opacity-100');
+		document.body.style.overflow = 'hidden';
+	}
+
+	function closeMediaSwal() {
+		if (!modal || !modalImg || !modalVideo) return;
+		modal.classList.add('pointer-events-none', 'opacity-0');
+		modal.classList.remove('opacity-100');
+		modalVideo.pause();
+		modalVideo.removeAttribute('src');
+		modalVideo.load();
+		activePages = [];
+		activePageIndex = 0;
+		paginationBar?.classList.add('hidden');
+		paginationBar?.classList.remove('flex');
+		document.body.style.overflow = '';
+	}
+
+	document.addEventListener('click', (e) => {
+		const target = e.target as HTMLElement | null;
+		const mediaEl = target?.closest<HTMLElement>('[data-swal-media]');
+		if (!mediaEl) return;
+
+		const title =
+			mediaEl.dataset.swalTitle ||
+			mediaEl.getAttribute('alt') ||
+			'Preview';
+
+		if (mediaEl instanceof HTMLVideoElement) {
+			const src = mediaEl.currentSrc || mediaEl.getAttribute('src') || '';
+			if (src) openMediaSwal('video', src, title);
+		} else if (mediaEl instanceof HTMLImageElement) {
+			const rawSrc = mediaEl.getAttribute('src') || '';
+			const src = mediaEl.currentSrc || rawSrc;
+			const viewer = mediaEl.closest<HTMLElement>('[data-page-viewer]');
+			let pages: string[] = [];
+			let startIndex = 0;
+
+			if (viewer?.dataset.pageViewer) {
+				try {
+					pages = JSON.parse(viewer.dataset.pageViewer) as string[];
+					const found = pages.indexOf(rawSrc);
+					startIndex = found >= 0 ? found : 0;
+				} catch {
+					pages = [];
+				}
+			}
+
+			if (src) openMediaSwal('img', src, title, pages, startIndex);
+		}
+	});
+
+	prevBtn?.addEventListener('click', () => renderSwalPage(activePageIndex - 1));
+	nextBtn?.addEventListener('click', () => renderSwalPage(activePageIndex + 1));
+
+	closeBtn?.addEventListener('click', closeMediaSwal);
+	modal?.addEventListener('click', (e) => {
+		if (e.target === modal) closeMediaSwal();
+	});
+	document.addEventListener('keydown', (e) => {
+		if (modal?.classList.contains('opacity-0')) return;
+		if (e.key === 'Escape') closeMediaSwal();
+		if (activePages.length > 1) {
+			if (e.key === 'ArrowLeft') renderSwalPage(activePageIndex - 1);
+			if (e.key === 'ArrowRight') renderSwalPage(activePageIndex + 1);
+		}
+	});
+
+	document.addEventListener('astro:before-swap', closeMediaSwal);
+</script>

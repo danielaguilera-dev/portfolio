@@ -5,17 +5,24 @@ interface NavItem {
 }
 
 const navItems: NavItem[] = [
-	{ label: 'Projects', href: '#projects' },
-	{ label: 'Experience', href: '#experience' },
-	{ label: 'Who am I?', href: '#who-am-i' },
+	{ label: 'Projects', href: '/#projects' },
+	{ label: 'Experience', href: '/#experience' },
+	{ label: 'Who am I?', href: '/#who-am-i' },
+];
+
+const mobileNavItems: NavItem[] = [
+	{ label: 'Who am I?', href: '/#who-am-i' },
+	{ label: 'Last project', href: '/#projects' },
+	{ label: 'Experience', href: '/#experience' },
+	{ label: 'Education', href: '/#education' },
 ];
 ---
 
-<header class="w-full pt-[15px]" data-node-id="218:38" data-name="nav-bar">
-	<div class="mx-auto flex max-w-5xl items-center justify-between px-[18px] pb-3 sm:px-6">
+<header class="sticky top-0 z-30 w-full bg-[#142334] transform-gpu will-change-transform" data-node-id="218:38" data-name="nav-bar">
+	<div class="mx-auto flex max-w-5xl items-center justify-between px-[18px] py-3 sm:px-6">
 		<a
 			href="/"
-			class="font-['Iosevka_Charon_Mono',monospace] text-[24px] leading-[31px] font-normal text-black transition-opacity hover:opacity-70"
+			class="font-['Iosevka_Charon_Mono',monospace] text-[24px] leading-[31px] font-normal text-white transition-opacity hover:opacity-80"
 			data-node-id="145:78"
 		>
 			danielaguilera.dev
@@ -27,7 +34,7 @@ const navItems: NavItem[] = [
 				navItems.map((item) => (
 					<a
 						href={item.href}
-						class="font-['Iosevka_Charon_Mono',monospace] text-[18px] leading-normal font-normal whitespace-nowrap text-black transition-opacity hover:opacity-60"
+						class="font-['Iosevka_Charon_Mono',monospace] text-[18px] leading-normal font-normal whitespace-nowrap text-white transition-opacity hover:opacity-60"
 					>
 						{item.label}
 					</a>
@@ -51,29 +58,10 @@ const navItems: NavItem[] = [
 				alt=""
 				width="21"
 				height="14"
-				class="block h-[14px] w-[21px]"
+				class="block h-[14px] w-[21px] brightness-0 invert"
 			/>
 		</button>
 	</div>
-
-	<!-- Mobile dropdown menu -->
-	<nav
-		id="mobile-menu"
-		aria-label="Mobile navigation"
-		class="hidden flex-col gap-3 border-t border-black/10 px-[18px] py-4 md:hidden"
-	>
-		{
-			navItems.map((item) => (
-				<a
-					href={item.href}
-					data-mobile-nav-link
-					class="font-['Iosevka_Charon_Mono',monospace] text-[20px] leading-normal font-normal text-black transition-opacity hover:opacity-60"
-				>
-					{item.label}
-				</a>
-			))
-		}
-	</nav>
 
 	<div class="w-full overflow-hidden" data-node-id="145:76">
 		<img
@@ -86,25 +74,96 @@ const navItems: NavItem[] = [
 	</div>
 </header>
 
+<!-- Mobile slide-over backdrop -->
+<div
+	id="mobile-menu-backdrop"
+	aria-hidden="true"
+	class="pointer-events-none fixed inset-0 z-40 bg-black/40 opacity-0 transition-opacity duration-200 md:hidden"
+></div>
+
+<!-- Mobile right-side slide-over drawer (overlays without pushing content) -->
+<nav
+	id="mobile-menu"
+	aria-label="Mobile navigation"
+	aria-hidden="true"
+	class="fixed inset-y-0 right-0 z-50 flex w-64 translate-x-full flex-col gap-4 bg-[#142334] px-6 py-5 shadow-2xl transition-transform duration-200 ease-out md:hidden"
+>
+	<div class="flex items-center justify-end">
+		<button
+			id="mobile-menu-close"
+			type="button"
+			aria-label="Close navigation menu"
+			class="flex size-8 cursor-pointer items-center justify-center rounded font-['Iosevka_Charon_Mono',monospace] text-[22px] leading-none text-white transition-opacity hover:opacity-70"
+		>
+			×
+		</button>
+	</div>
+
+	<div class="flex flex-col gap-3 border-t border-white/10 pt-4">
+		{
+			mobileNavItems.map((item) => (
+				<a
+					href={item.href}
+					data-mobile-nav-link
+					class="font-['Iosevka_Charon_Mono',monospace] text-[20px] leading-normal font-normal text-white transition-opacity hover:opacity-60"
+				>
+					{item.label}
+				</a>
+			))
+		}
+	</div>
+
+	<div class="mt-auto flex items-center gap-2 border-t border-white/10 pt-4" data-name="mobile-location">
+		<img
+			src="/assets/location-pin.svg"
+			alt=""
+			width="14"
+			height="20"
+			class="block h-[14px] w-[10px] shrink-0 brightness-0 invert"
+		/>
+		<span class="font-['Iosevka_Charon_Mono',monospace] text-[13px] leading-normal font-normal text-white/85">
+			La Paz, B.C.S, México
+		</span>
+	</div>
+</nav>
+
 <script>
 	const menuBtn = document.getElementById('mobile-menu-btn');
+	const closeBtn = document.getElementById('mobile-menu-close');
 	const mobileMenu = document.getElementById('mobile-menu');
+	const backdrop = document.getElementById('mobile-menu-backdrop');
 	const mobileLinks = document.querySelectorAll('[data-mobile-nav-link]');
 
-	if (menuBtn && mobileMenu) {
+	function setMenuOpen(open: boolean) {
+		if (!menuBtn || !mobileMenu || !backdrop) return;
+		menuBtn.setAttribute('aria-expanded', String(open));
+		mobileMenu.setAttribute('aria-hidden', String(!open));
+		mobileMenu.classList.toggle('translate-x-full', !open);
+		mobileMenu.classList.toggle('translate-x-0', open);
+		backdrop.classList.toggle('opacity-0', !open);
+		backdrop.classList.toggle('opacity-100', open);
+		backdrop.classList.toggle('pointer-events-none', !open);
+	}
+
+	if (menuBtn && mobileMenu && backdrop) {
 		menuBtn.addEventListener('click', () => {
 			const isOpen = menuBtn.getAttribute('aria-expanded') === 'true';
-			menuBtn.setAttribute('aria-expanded', String(!isOpen));
-			mobileMenu.classList.toggle('hidden', isOpen);
-			mobileMenu.classList.toggle('flex', !isOpen);
+			setMenuOpen(!isOpen);
 		});
 
+		closeBtn?.addEventListener('click', () => setMenuOpen(false));
+		backdrop.addEventListener('click', () => setMenuOpen(false));
+
 		mobileLinks.forEach((link) => {
-			link.addEventListener('click', () => {
-				menuBtn.setAttribute('aria-expanded', 'false');
-				mobileMenu.classList.add('hidden');
-				mobileMenu.classList.remove('flex');
-			});
+			link.addEventListener('click', () => setMenuOpen(false));
 		});
+
+		document.addEventListener('keydown', (e) => {
+			if (e.key === 'Escape' && menuBtn.getAttribute('aria-expanded') === 'true') {
+				setMenuOpen(false);
+			}
+		});
+
+		document.addEventListener('astro:before-swap', () => setMenuOpen(false));
 	}
 </script>

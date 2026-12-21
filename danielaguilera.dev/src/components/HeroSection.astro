@@ -1,20 +1,19 @@
 ---
-const CONTACT_EMAIL = 'hello@danielaguilera.dev';
+const CONTACT_EMAIL = 'jesusdanielaguilerasanchez@gmail.com';
 const WHATSAPP_URL =
-	'https://wa.me/526120000000?text=Hi%20Daniel%2C%20I%20saw%20your%20portfolio%20and%20wanted%20to%20connect.';
-const RESUME_URL = '/cv.pdf';
+	'https://wa.me/526123484594?text=Hi%20Daniel%2C%20I%20saw%20your%20portfolio%20and%20wanted%20to%20connect.';
 ---
 
 <section
 	id="who-am-i"
-	class="mx-auto flex w-full max-w-5xl items-start gap-[6px] px-[18px] pt-[35px] pb-3 sm:gap-6 sm:px-6 sm:pt-10 sm:pb-4"
+	class="mx-auto flex w-full max-w-5xl items-start gap-[6px] px-[18px] pt-10 pb-1 sm:gap-6 sm:px-6 sm:pt-12 sm:pb-2"
 	data-node-id="218:39"
 	data-name="profile-area"
 >
 	<!-- Left column: Profile card + Location -->
 	<div class="flex shrink-0 flex-col">
 		<div
-			class="relative h-[227px] w-[229px] rounded-[10px] bg-[#d9d9d9]"
+			class="relative h-[227px] w-[229px] rounded-[10px] bg-[#145484]"
 			data-node-id="145:61"
 			data-name="pic-area"
 		>
@@ -24,143 +23,98 @@ const RESUME_URL = '/cv.pdf';
 				data-name="profilepic"
 			>
 				<img
-					src="/assets/profilepic.png"
+					src="/assets/profilepic.webp"
 					alt="Daniel Aguilera"
-					class="size-full -scale-x-100 rounded-[10px] object-bottom"
+					width="768"
+					height="1024"
+					fetchpriority="high"
+					decoding="async"
+					class="pointer-events-auto size-full -scale-x-100 cursor-pointer rounded-[10px] object-bottom"
+					data-swal-media
+					data-swal-title="Daniel Aguilera"
 				/>
 			</div>
 
 			<div
-				class="absolute right-[10px] bottom-[9px] z-10 flex h-[20px] items-center gap-[7px]"
+				class="absolute right-[10px] bottom-[10px] z-10 flex flex-col items-center gap-[8px]"
 				data-node-id="218:40"
 				data-name="social"
 			>
 				<a
-					href="https://instagram.com"
-					target="_blank"
-					rel="noopener noreferrer"
-					aria-label="Instagram"
-					class="block size-[19px] transition-opacity hover:opacity-70"
-					data-node-id="216:33"
-					data-name="ig"
-				>
-					<img src="/assets/ig.svg" alt="" width="19" height="19" class="block size-full" />
-				</a>
-				<a
-					href="https://github.com"
+					href="https://github.com/daniagsan"
 					target="_blank"
 					rel="noopener noreferrer"
 					aria-label="GitHub"
+					title="GitHub"
 					class="block size-[20px] transition-opacity hover:opacity-70"
 					data-node-id="161:138"
 					data-name="github"
 				>
-					<img src="/assets/github.svg" alt="" width="20" height="20" class="block size-full" />
+					<img src="/assets/github.svg" alt="" width="20" height="20" class="block size-full brightness-0 invert" />
 				</a>
 				<a
-					href="https://linkedin.com"
+					href="https://www.linkedin.com/in/daniagsan/"
 					target="_blank"
 					rel="noopener noreferrer"
 					aria-label="LinkedIn"
+					title="LinkedIn"
 					class="block size-[20px] transition-opacity hover:opacity-70"
 					data-node-id="161:140"
 					data-name="linked-n"
 				>
-					<img src="/assets/linkedin.svg" alt="" width="20" height="20" class="block size-full" />
+					<img src="/assets/linkedin.svg" alt="" width="20" height="20" class="block size-full brightness-0 invert" />
+				</a>
+				<a
+					href={WHATSAPP_URL}
+					target="_blank"
+					rel="noopener noreferrer"
+					aria-label="WhatsApp"
+					title="WhatsApp"
+					class="block size-[20px] text-white transition-opacity hover:opacity-70"
+					data-name="whatsapp"
+				>
+					<svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" class="block size-full">
+						<path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.08c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.02-2.42.27-.29.59-.36.79-.36.2 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.83 2.02.9 2.17.07.15.12.32.02.51-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.15.48.22.55.34.07.12.07.7-.17 1.38z" />
+					</svg>
+				</a>
+				<a
+					href={`mailto:${CONTACT_EMAIL}?subject=Project%20inquiry%20%E2%80%94%20danielaguilera.dev`}
+					aria-label="Email"
+					title="Email"
+					class="block size-[20px] text-white transition-opacity hover:opacity-70"
+					data-name="email"
+				>
+					<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="block size-full">
+						<rect width="20" height="16" x="2" y="4" rx="2" />
+						<path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+					</svg>
 				</a>
 			</div>
 		</div>
 	</div>
 
 	<!-- Right column: Role & Bio aligned with profile card -->
-	<div class="flex min-w-0 flex-1 flex-col gap-[6px] sm:gap-3">
+	<div class="flex min-h-[227px] min-w-0 flex-1 flex-col justify-between gap-2 sm:gap-3">
 		<h1
-			class="mt-[1px] font-['Iosevka_Charon_Mono',monospace] text-[20px] leading-[26px] font-bold text-[#46494c] sm:mt-0 sm:text-[24px] sm:leading-[1.25] md:text-[26px]"
+			class="mt-[1px] font-['Iosevka_Charon_Mono',monospace] text-[clamp(19px,5.2vw,24px)] leading-[1.35] font-bold text-white sm:mt-0 sm:text-[28px] sm:leading-[1.4] md:text-[34px] lg:text-[38px]"
 			data-node-id="145:74"
 		>
-			<span class="block w-fit bg-[linear-gradient(to_bottom,transparent_22%,#d9d9d9_22%,#d9d9d9_80%,transparent_80%)] sm:inline">
+			<span class="mb-[3px] block w-fit bg-[#142334] px-1 sm:mb-0 sm:inline">
 				SOFTWARE
 			</span>
-			<span class="block w-fit bg-[linear-gradient(to_bottom,transparent_22%,#d9d9d9_22%,#d9d9d9_80%,transparent_80%)] sm:inline">
-				DEVELOPER <span class="text-black">AND</span>
+			<span class="mb-[3px] block w-fit sm:mb-0 sm:inline">
+				<span class="bg-[#142334] px-1">DEVELOPER</span><span class="text-[#142334]"> AND</span>
 			</span>
-			<span class="block w-fit bg-[linear-gradient(to_bottom,transparent_22%,#d9d9d9_22%,#d9d9d9_80%,transparent_80%)]">
+			<span class="block w-fit bg-[#142334] px-1">
 				DESIGNER
 			</span>
 		</h1>
 
 		<p
-			class="w-full font-['Inter',sans-serif] text-[11px] leading-[13px] font-normal tracking-[0.04em] text-black sm:text-[14px] sm:leading-normal"
+			class="w-full font-['Inter',sans-serif] text-[14px] leading-[1.45] font-normal tracking-[0.01em] text-black sm:text-[16px] sm:leading-normal md:text-[17px]"
 			data-node-id="145:88"
 		>
-			Software Architect designing digital platforms and distributed systems for Finance and Retail mostly. I build scalable, resilient architectures for real-time transaction processing and large-scale data systems.
+			Full-stack developer &amp; designer crafting reliable financial systems, brand identities, and user-centered digital products.
 		</p>
-
-		<!-- Contact actions: WhatsApp, Email, CV expanded in one row -->
-		<div class="mt-1 flex w-full flex-nowrap items-center gap-1.5 sm:mt-2 sm:gap-2" data-name="contact-actions">
-			<a
-				href={WHATSAPP_URL}
-				target="_blank"
-				rel="noopener noreferrer"
-				aria-label="WhatsApp"
-				title="WhatsApp"
-				class="inline-flex h-[30px] min-w-0 flex-1 items-center justify-center rounded-[6px] bg-[#46494c] text-white transition-all hover:bg-black active:scale-[0.98] sm:h-[34px]"
-			>
-				<svg
-					aria-hidden="true"
-					viewBox="0 0 24 24"
-					fill="currentColor"
-					class="size-[15px] sm:size-[16px]"
-				>
-					<path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.08c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.02-2.42.27-.29.59-.36.79-.36.2 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.83 2.02.9 2.17.07.15.12.32.02.51-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.15.48.22.55.34.07.12.07.7-.17 1.38z" />
-				</svg>
-			</a>
-
-			<a
-				href={`mailto:${CONTACT_EMAIL}?subject=Project%20inquiry%20%E2%80%94%20danielaguilera.dev`}
-				aria-label="Email"
-				title="Email"
-				class="inline-flex h-[30px] min-w-0 flex-1 items-center justify-center rounded-[6px] border border-[#46494c] text-[#46494c] transition-all hover:bg-[#d9d9d9]/60 active:scale-[0.98] sm:h-[34px]"
-			>
-				<svg
-					aria-hidden="true"
-					viewBox="0 0 24 24"
-					fill="none"
-					stroke="currentColor"
-					stroke-width="2"
-					stroke-linecap="round"
-					stroke-linejoin="round"
-					class="size-[15px] sm:size-[16px]"
-				>
-					<rect width="20" height="16" x="2" y="4" rx="2" />
-					<path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-				</svg>
-			</a>
-
-			<a
-				href={RESUME_URL}
-				target="_blank"
-				rel="noopener noreferrer"
-				class="inline-flex h-[30px] min-w-0 flex-1 items-center justify-center gap-1.5 rounded-[6px] bg-[#d9d9d9] px-2.5 font-['Iosevka_Charon_Mono',monospace] text-[11px] font-bold tracking-[0.01em] text-[#46494c] transition-all hover:bg-[#c8c8c8] active:scale-[0.98] sm:h-[34px] sm:px-3 sm:text-[12px]"
-			>
-				<svg
-					aria-hidden="true"
-					viewBox="0 0 24 24"
-					fill="none"
-					stroke="currentColor"
-					stroke-width="2"
-					stroke-linecap="round"
-					stroke-linejoin="round"
-					class="size-[13px] shrink-0 sm:size-[14px]"
-				>
-					<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-					<path d="M14 2v6h6" />
-					<path d="M16 13H8" />
-					<path d="M16 17H8" />
-					<path d="M10 9H8" />
-				</svg>
-				<span>CV</span>
-			</a>
-		</div>
 	</div>
 </section>

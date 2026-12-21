@@ -1,0 +1,527 @@
+---
+interface GalleryPhoto {
+	src: string;
+	alt: string;
+	pages?: string[];
+}
+
+interface ExperienceItem {
+	id: string;
+	year: string;
+	title: string;
+	role: string;
+	period: string;
+	description: string;
+	highlightLabel: string;
+	highlights: string[];
+	stack: string[];
+	gallery?: {
+		row1?: GalleryPhoto;
+		row2?: GalleryPhoto[];
+	};
+}
+
+const ceadPages = Array.from(
+	{ length: 14 },
+	(_, i) => `/assets/CEaD_ManualdeIdentidad/CEaD_ManualdeIdentidad_page-${String(i + 1).padStart(4, '0')}.webp`,
+);
+
+const ddiePages = Array.from(
+	{ length: 20 },
+	(_, i) => `/assets/DDIE_ManualdeIDentidad/DDIE_ManualdeIDentidad_page-${String(i + 1).padStart(4, '0')}.webp`,
+);
+
+const experiences: ExperienceItem[] = [
+	{
+		id: 'exp-1',
+		year: '2022',
+		title: 'Diseñador de marca — Universidad Autónoma de Baja California Sur',
+		role: 'Diseñador de Marca',
+		period: '2022 · UABCS',
+		description:
+			'Diseño de identidad visual y manuales de marca institucionales para dependencias de la Universidad Autónoma de Baja California Sur.',
+		highlightLabel: 'Activities',
+		highlights: [
+			'Diseño de identidad visual y manual de identidad para CEaD (UABCS).',
+			'Desarrollo de sistema gráfico y manual de identidad para DDIE (UABCS).',
+		],
+		stack: ['Brand Design', 'Identity Manual', 'Illustrator', 'UABCS'],
+		gallery: {
+			row2: [
+				{
+					src: ceadPages[0],
+					alt: 'Manual de Identidad CEaD UABCS',
+					pages: ceadPages,
+				},
+				{
+					src: ddiePages[0],
+					alt: 'Manual de Identidad DDIE UABCS',
+					pages: ddiePages,
+				},
+			],
+		},
+	},
+	{
+		id: 'exp-2',
+		year: '2023',
+		title: 'Asistente y traductor personal — Programa de intercambio UABCS × Tottori',
+		role: 'Asistente y Traductor Personal',
+		period: 'Ago 2023 – Sept 2023 · 2 meses',
+		description:
+			'Brindar a los y las estudiantes de UABCS y la Universidad de Tottori herramientas para forjar la colaboración y trabajo en equipo.',
+		highlightLabel: 'Activities',
+		highlights: [
+			'Asistencia y traducción personal para estudiantes de UABCS y la Universidad de Tottori.',
+			'Herramientas para fortalecer la colaboración y el trabajo en equipo intercultural.',
+		],
+		stack: ['Translation', 'Collaboration', 'Teamwork', 'UABCS × Tottori'],
+		gallery: {
+			row1: { src: '/assets/lapaz.webp', alt: 'La Paz, BCS' },
+			row2: [
+				{ src: '/assets/certified.webp', alt: 'Program certificate' },
+				{ src: '/assets/final.webp', alt: 'Program closing group photo' },
+			],
+		},
+	},
+	{
+		id: 'exp-3',
+		year: '2024',
+		title: 'Supervisor de operaciones y calidad — Instituto Estatal Electoral, La Paz, B.C.S',
+		role: 'System Operations & QA Supervisor',
+		period: 'May 2024 – June 2024',
+		description:
+			'Supervisión operativa y verificación del sistema de votación electrónica durante el proceso electoral.',
+		highlightLabel: 'Activities',
+		highlights: [
+			'Supervisión completa de pruebas y simulacros para el sistema de votación electrónica, asegurando funcionamiento continuo del 100% y datos exactos durante jornadas de alta demanda.',
+			'Capacitación y acompañamiento a más de 30 personas del equipo operativo, estableciendo pasos claros que eliminaron errores de captura bajo tiempos límite estrictos.',
+		],
+		stack: ['QA Testing', 'Stress Testing', 'Operations', 'Training'],
+	},
+	{
+		id: 'exp-4',
+		year: '2025 - present',
+		title: 'Desarrollador full stack en sistemas financieros - Dirección General de Informática de B.C.S',
+		role: 'Java Microservices/Web Developer – JSP-Servlet Architecture',
+		period: 'February 2025 – Present',
+		description:
+			'Modernización de sistemas financieros y de recaudación para el Gobierno de Baja California Sur.',
+		highlightLabel: 'Activities',
+		highlights: [
+			'Participación en la migración y modernización del sistema financiero en Baja California Sur.',
+			'Desarrollo integral de nuevos módulos, conectando la operación interna con una experiencia clara para el usuario.',
+			'Creación de tableros de control y mapas interactivos en tiempo real para agilizar reportes y decisiones entre departamentos.',
+			'Definición de reglas de validación y resguardo de datos para evitar errores en miles de trámites y movimientos diarios.',
+		],
+		stack: ['Java', 'Maven', 'PostgreSQL', 'Spring Boot', 'Oracle', 'Bootstrap', 'JavaScript'],
+	},
+];
+
+const defaultIndex = experiences.length - 1;
+---
+
+<section
+	id="experience"
+	class="mx-auto w-full max-w-5xl px-[18px] pt-4 pb-4 sm:px-6 sm:pt-6 sm:pb-6"
+	data-node-id="220:102"
+	data-name="experience-area"
+>
+	<h2
+		class="mb-2 font-['Iosevka_Charon_Mono',monospace] text-[20px] leading-[26px] font-normal text-black sm:mb-3 sm:text-[22px]"
+		data-node-id="216:21"
+	>
+		Experience
+	</h2>
+
+	<!-- Horizontal interactive timeline with year labels and progress track -->
+	<div
+		role="tablist"
+		aria-label="Experience timeline"
+		class="relative mb-3 pt-5 sm:mb-4 sm:pt-6"
+	>
+		<!-- Track container -->
+		<div class="relative flex w-full items-center justify-between">
+			<!-- Base track -->
+			<div
+				class="pointer-events-none absolute inset-x-0 top-1/2 h-[8px] -translate-y-1/2 rounded-full bg-[#142334]/25 sm:h-[10px]"
+				aria-hidden="true"
+				data-node-id="216:11"
+			>
+				<!-- Active progress fill -->
+				<div
+					data-exp-progress
+					class="h-full rounded-full bg-[#142334] transition-[width] duration-200 ease-out"
+					style="width: 100%;"
+				></div>
+			</div>
+
+			{
+				experiences.map((item, index) => {
+					const isSelected = index === defaultIndex;
+					return (
+						<button
+							type="button"
+							role="tab"
+							id={`tab-${item.id}`}
+							aria-selected={isSelected ? 'true' : 'false'}
+							aria-controls={`panel-${item.id}`}
+							tabindex={isSelected ? 0 : -1}
+							data-exp-tab
+							data-exp-index={index}
+							class="group relative z-10 flex cursor-pointer flex-col items-center focus-visible:outline-none"
+							aria-label={`${item.year} — ${item.title}`}
+						>
+							<span
+								data-exp-year
+								class:list={[
+									"pointer-events-none absolute -top-6 whitespace-nowrap font-['Iosevka_Charon_Mono',monospace] text-[12px] leading-none transition-colors sm:-top-7 sm:text-[13px]",
+									index === 0 ? 'left-0' : index === experiences.length - 1 ? 'right-0' : '',
+									isSelected ? 'font-bold text-[#142334]' : 'font-normal text-[#142334]/65 group-hover:text-[#142334]',
+								]}
+							>
+								{item.year}
+							</span>
+							<span
+								data-exp-dot
+								class:list={[
+									'block size-[18px] rounded-full transition-all duration-150 group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-[#142334]',
+									isSelected
+										? 'scale-125 border-2 border-white bg-[#142334] ring-2 ring-[#142334]'
+										: 'border-2 border-[#142334] bg-white group-hover:bg-[#142334]/20',
+								]}
+							/>
+						</button>
+					);
+				})
+			}
+		</div>
+	</div>
+
+	<!-- Timeline panels (animates height smoothly so sections below are pushed smoothly) -->
+	<div
+		data-exp-panels-wrapper
+		class="overflow-hidden transition-[height] duration-300 ease-out"
+	>
+		{
+			experiences.map((item, index) => {
+				const isSelected = index === defaultIndex;
+				return (
+					<div
+						role="tabpanel"
+						id={`panel-${item.id}`}
+						aria-labelledby={`tab-${item.id}`}
+						tabindex={0}
+						hidden={!isSelected}
+						data-exp-panel
+						class:list={[
+							'transition-all duration-300 ease-out',
+							isSelected ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-4',
+						]}
+					>
+						<h3
+							class="mb-3 line-clamp-2 min-h-[38px] font-['Iosevka_Charon_Mono',monospace] text-[15px] leading-[19px] font-bold text-black sm:mb-4 sm:min-h-[45px] sm:text-[18px] sm:leading-[22.5px]"
+							data-node-id="216:12"
+						>
+							{item.title}
+						</h3>
+
+						<!-- Full-width Activities card -->
+						<div
+							class="flex w-full flex-col justify-start gap-2 overflow-hidden rounded-[14px] bg-[#142334] p-4 sm:gap-2.5 sm:p-5"
+							data-node-id="216:9"
+							data-name="card"
+						>
+							<span class="font-['Iosevka_Charon_Mono',monospace] text-[12px] font-bold tracking-[0.04em] text-white/80 uppercase">
+								{item.highlightLabel}
+							</span>
+							<ul class="list-disc space-y-1.5 pl-4 font-['Iosevka_Charon_Mono',monospace] text-[12px] leading-[1.45] font-normal text-white sm:text-[14px]">
+								{item.highlights.map((point) => (
+									<li>{point}</li>
+								))}
+							</ul>
+						</div>
+
+						{item.gallery && (
+							<div class="mt-[14px] flex flex-col gap-[14px] sm:mt-5 sm:gap-5" data-name="experience-gallery">
+								{item.gallery.row1 && (
+									<div class="w-full overflow-hidden rounded-[14px] bg-[#d9d9d9]">
+										<img
+											src={item.gallery.row1.src}
+											alt={item.gallery.row1.alt}
+											loading="lazy"
+											decoding="async"
+											class="block h-auto w-full cursor-pointer"
+											data-swal-media
+											data-swal-title={item.gallery.row1.alt}
+										/>
+									</div>
+								)}
+								{item.gallery.row2 && (
+									<div class="grid grid-cols-2 items-start gap-[14px] sm:gap-5">
+										{item.gallery.row2.map((photo) => {
+											const hasPages = Boolean(photo.pages && photo.pages.length > 1);
+											return (
+												<div
+													class:list={[
+														'relative w-full overflow-hidden rounded-[14px] bg-[#d9d9d9]',
+														!hasPages && 'aspect-[4/3]',
+													]}
+													data-page-viewer={hasPages ? JSON.stringify(photo.pages) : undefined}
+												>
+													<img
+														src={photo.src}
+														alt={photo.alt}
+														loading="lazy"
+														decoding="async"
+														data-page-img
+														data-swal-media
+														data-swal-title={photo.alt}
+														class:list={[
+															'block cursor-pointer transition-opacity duration-150',
+															hasPages ? 'h-auto w-full' : 'size-full object-cover',
+														]}
+													/>
+													{hasPages && photo.pages && (
+														<div class="absolute inset-x-2 bottom-2 z-10 flex items-center justify-between rounded-full bg-black/70 px-2 py-1 text-white backdrop-blur-sm">
+															<button
+																type="button"
+																data-page-prev
+																aria-label="Previous page"
+																class="flex size-5 cursor-pointer items-center justify-center rounded-full font-['Iosevka_Charon_Mono',monospace] text-[13px] leading-none transition-colors hover:bg-white/20"
+															>
+																‹
+															</button>
+															<span
+																data-page-counter
+																class="font-['Iosevka_Charon_Mono',monospace] text-[12px] font-bold"
+															>
+																1 / {photo.pages.length}
+															</span>
+															<button
+																type="button"
+																data-page-next
+																aria-label="Next page"
+																class="flex size-5 cursor-pointer items-center justify-center rounded-full font-['Iosevka_Charon_Mono',monospace] text-[13px] leading-none transition-colors hover:bg-white/20"
+															>
+																›
+															</button>
+														</div>
+													)}
+												</div>
+											);
+										})}
+									</div>
+								)}
+							</div>
+						)}
+					</div>
+				);
+			})
+		}
+	</div>
+</section>
+
+<script>
+	function initExperienceSection() {
+		const expSection = document.getElementById('experience');
+		if (!expSection || expSection.dataset.initialized === 'true') return;
+		expSection.dataset.initialized = 'true';
+
+		const tablist = document.querySelector<HTMLElement>('[role="tablist"][aria-label="Experience timeline"]');
+	const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-exp-tab]'));
+	const panelsWrapper = document.querySelector<HTMLElement>('[data-exp-panels-wrapper]');
+	const panels = Array.from(document.querySelectorAll<HTMLElement>('[data-exp-panel]'));
+	const progressBar = document.querySelector<HTMLElement>('[data-exp-progress]');
+
+	let activeIndex = Number(
+		tabs.find((t) => t.getAttribute('aria-selected') === 'true')?.dataset.expIndex ?? 0,
+	);
+
+	function activateTab(targetTab: HTMLButtonElement, shouldFocus = false, updateHash = false) {
+		const prevTop = tablist?.getBoundingClientRect().top ?? 0;
+		const targetIndex = Number(targetTab.dataset.expIndex ?? 0);
+		const enterOffsetClass = targetIndex >= activeIndex ? 'translate-x-4' : '-translate-x-4';
+		activeIndex = targetIndex;
+		const totalSteps = Math.max(tabs.length - 1, 1);
+
+		if (progressBar) {
+			progressBar.style.width = `${(targetIndex / totalSteps) * 100}%`;
+		}
+
+		tabs.forEach((tab) => {
+			const isActive = tab === targetTab;
+			const dot = tab.querySelector<HTMLElement>('[data-exp-dot]');
+			const year = tab.querySelector<HTMLElement>('[data-exp-year]');
+
+			tab.setAttribute('aria-selected', String(isActive));
+			tab.setAttribute('tabindex', isActive ? '0' : '-1');
+
+			if (dot) {
+				dot.classList.toggle('scale-125', isActive);
+				dot.classList.toggle('border-white', isActive);
+				dot.classList.toggle('bg-[#142334]', isActive);
+				dot.classList.toggle('ring-2', isActive);
+				dot.classList.toggle('ring-[#142334]', isActive);
+				dot.classList.toggle('border-[#142334]', !isActive);
+				dot.classList.toggle('bg-white', !isActive);
+				dot.classList.toggle('group-hover:bg-[#142334]/20', !isActive);
+			}
+
+			if (year) {
+				year.classList.toggle('font-bold', isActive);
+				year.classList.toggle('text-[#142334]', isActive);
+				year.classList.toggle('font-normal', !isActive);
+				year.classList.toggle('text-[#142334]/65', !isActive);
+			}
+		});
+
+		const prevHeight = panelsWrapper?.getBoundingClientRect().height ?? 0;
+		if (panelsWrapper && prevHeight > 0) {
+			panelsWrapper.style.height = `${prevHeight}px`;
+		}
+
+		const panelId = targetTab.getAttribute('aria-controls');
+		let targetPanel: HTMLElement | null = null;
+		panels.forEach((panel) => {
+			if (panel.id === panelId) {
+				targetPanel = panel;
+				panel.classList.remove('opacity-100', 'translate-x-0', 'translate-x-4', '-translate-x-4');
+				panel.classList.add('opacity-0', enterOffsetClass);
+				panel.removeAttribute('hidden');
+				requestAnimationFrame(() => {
+					requestAnimationFrame(() => {
+						panel.classList.remove('opacity-0', 'translate-x-4', '-translate-x-4');
+						panel.classList.add('opacity-100', 'translate-x-0');
+					});
+				});
+			} else {
+				panel.setAttribute('hidden', '');
+				panel.classList.remove('opacity-100', 'translate-x-0', 'translate-x-4', '-translate-x-4');
+				panel.classList.add('opacity-0', 'translate-x-4');
+			}
+		});
+
+		if (panelsWrapper && targetPanel) {
+			const nextHeight = (targetPanel as HTMLElement).getBoundingClientRect().height;
+			requestAnimationFrame(() => {
+				panelsWrapper.style.height = `${nextHeight}px`;
+			});
+			const onEnd = (e: TransitionEvent) => {
+				if (e.target === panelsWrapper && e.propertyName === 'height') {
+					panelsWrapper.style.height = '';
+					panelsWrapper.removeEventListener('transitionend', onEnd);
+				}
+			};
+			panelsWrapper.addEventListener('transitionend', onEnd);
+		}
+
+		if (tablist) {
+			const nextTop = tablist.getBoundingClientRect().top;
+			if (Math.abs(nextTop - prevTop) > 0.5) {
+				window.scrollBy({ top: nextTop - prevTop, behavior: 'instant' });
+			}
+		}
+
+		if (updateHash && panelId) {
+			const expId = panelId.replace('panel-', '');
+			window.history.replaceState(null, '', `#${expId}`);
+		}
+
+		if (shouldFocus) {
+			targetTab.focus({ preventScroll: true });
+		}
+	}
+
+	// Sync initial selection with URL hash if present (e.g. #exp-2)
+	const initialHash = window.location.hash.replace('#', '');
+	if (initialHash) {
+		const matchedTab = tabs.find((tab) => tab.getAttribute('aria-controls') === `panel-${initialHash}`);
+		if (matchedTab) {
+			activateTab(matchedTab);
+		}
+	}
+
+	tabs.forEach((tab, index) => {
+		tab.addEventListener('click', () => activateTab(tab, false, true));
+
+		tab.addEventListener('keydown', (e) => {
+			let nextIndex: number | null = null;
+			if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+				nextIndex = (index + 1) % tabs.length;
+			} else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+				nextIndex = (index - 1 + tabs.length) % tabs.length;
+			} else if (e.key === 'Home') {
+				nextIndex = 0;
+			} else if (e.key === 'End') {
+				nextIndex = tabs.length - 1;
+			}
+
+			if (nextIndex !== null) {
+				e.preventDefault();
+				activateTab(tabs[nextIndex], true, true);
+			}
+		});
+	});
+
+	// Multi-page image switchers inside 2022 manual cards
+	document.querySelectorAll<HTMLElement>('[data-page-viewer]').forEach((viewer) => {
+		const rawPages = viewer.getAttribute('data-page-viewer');
+		const img = viewer.querySelector<HTMLImageElement>('[data-page-img]');
+		const prevBtn = viewer.querySelector<HTMLButtonElement>('[data-page-prev]');
+		const nextBtn = viewer.querySelector<HTMLButtonElement>('[data-page-next]');
+		const counter = viewer.querySelector<HTMLElement>('[data-page-counter]');
+
+		if (!rawPages || !img || !prevBtn || !nextBtn || !counter) return;
+
+		const pages = JSON.parse(rawPages) as string[];
+		if (pages.length <= 1) return;
+
+		let current = 0;
+		const preloaded = new Set<string>([pages[0]]);
+
+		function preloadAdjacent(index: number) {
+			const neighbors = [
+				pages[(index + 1) % pages.length],
+				pages[(index - 1 + pages.length) % pages.length],
+			];
+			neighbors.forEach((url) => {
+				if (preloaded.has(url)) return;
+				preloaded.add(url);
+				const loader = new Image();
+				loader.src = url;
+			});
+		}
+
+		function renderPage(nextIndex: number) {
+			current = (nextIndex + pages.length) % pages.length;
+			const targetSrc = pages[current];
+			counter.textContent = `${current + 1} / ${pages.length}`;
+
+			img.classList.add('opacity-60');
+			const temp = new Image();
+			temp.src = targetSrc;
+			const commit = () => {
+				img.src = targetSrc;
+				img.classList.remove('opacity-60');
+				preloadAdjacent(current);
+			};
+
+			if (temp.complete) {
+				commit();
+			} else {
+				temp.onload = commit;
+				temp.onerror = commit;
+			}
+		}
+
+		// Preload page 2 & last page when the 2022 tab becomes visible
+		const exp1Tab = document.getElementById('tab-exp-1');
+		exp1Tab?.addEventListener('click', () => preloadAdjacent(current), { once: true });
+
+		prevBtn.addEventListener('click', () => renderPage(current - 1));
+		nextBtn.addEventListener('click', () => renderPage(current + 1));
+	});
+	}
+
+	document.addEventListener('astro:page-load', initExperienceSection);
+</script>
