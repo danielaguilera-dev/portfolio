@@ -33,12 +33,82 @@
 			<video
 				id="media-swal-video"
 				src=""
-				controls
+				muted
 				autoplay
 				loop
 				playsinline
-				class="hidden max-h-[78vh] w-auto object-contain"
+				class="hidden max-h-[70vh] w-auto cursor-pointer object-contain sm:max-h-[76vh]"
 			></video>
+		</div>
+
+		<!-- Custom video controls bar (visible on iPhone, Android, and Desktop without covering the video) -->
+		<div
+			id="media-swal-video-controls"
+			class="mt-3 hidden items-center gap-2 rounded-full bg-[#142334] px-3 py-1.5 text-white sm:gap-3 sm:px-4 sm:py-2"
+		>
+			<button
+				id="media-swal-play-pause"
+				type="button"
+				aria-label="Pause video"
+				class="flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full transition-colors hover:bg-white/20"
+			>
+				<svg id="media-swal-icon-play" viewBox="0 0 24 24" fill="currentColor" class="hidden size-4">
+					<path d="M8 5v14l11-7z" />
+				</svg>
+				<svg id="media-swal-icon-pause" viewBox="0 0 24 24" fill="currentColor" class="size-4">
+					<path d="M6 5h4v14H6zm8 0h4v14h-4z" />
+				</svg>
+			</button>
+
+			<span
+				id="media-swal-time"
+				class="shrink-0 font-['Iosevka_Charon_Mono',monospace] text-[11px] tabular-nums sm:text-[13px]"
+			>
+				0:00 / 0:00
+			</span>
+
+			<input
+				id="media-swal-seek"
+				type="range"
+				min="0"
+				max="100"
+				value="0"
+				step="0.1"
+				aria-label="Seek video"
+				class="h-1.5 min-w-0 flex-1 cursor-pointer accent-[#FDF0D5]"
+			/>
+
+			<button
+				id="media-swal-mute"
+				type="button"
+				aria-label="Unmute video"
+				class="flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full transition-colors hover:bg-white/20"
+			>
+				<svg id="media-swal-icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4">
+					<path d="M11 5 6 9H2v6h4l5 4V5Z" />
+					<line x1="22" y1="9" x2="16" y2="15" />
+					<line x1="16" y1="9" x2="22" y2="15" />
+				</svg>
+				<svg id="media-swal-icon-unmuted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="hidden size-4">
+					<path d="M11 5 6 9H2v6h4l5 4V5Z" />
+					<path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+					<path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+				</svg>
+			</button>
+
+			<button
+				id="media-swal-fullscreen"
+				type="button"
+				aria-label="Fullscreen video"
+				class="flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full transition-colors hover:bg-white/20"
+			>
+				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4">
+					<path d="M8 3H5a2 2 0 0 0-2 2v3" />
+					<path d="M21 8V5a2 2 0 0 0-2-2h-3" />
+					<path d="M3 16v3a2 2 0 0 0 2 2h3" />
+					<path d="M16 21h3a2 2 0 0 0 2-2v-3" />
+				</svg>
+			</button>
 		</div>
 
 		<!-- Pagination bar for multi-page galleries (e.g. brand manuals) -->
@@ -84,9 +154,63 @@
 	const prevBtn = document.getElementById('media-swal-prev');
 	const nextBtn = document.getElementById('media-swal-next');
 	const counterEl = document.getElementById('media-swal-counter');
+	const videoControls = document.getElementById('media-swal-video-controls');
+	const playPauseBtn = document.getElementById('media-swal-play-pause');
+	const iconPlay = document.getElementById('media-swal-icon-play');
+	const iconPause = document.getElementById('media-swal-icon-pause');
+	const timeDisplay = document.getElementById('media-swal-time');
+	const seekInput = document.getElementById('media-swal-seek') as HTMLInputElement | null;
+	const muteBtn = document.getElementById('media-swal-mute');
+	const iconMuted = document.getElementById('media-swal-icon-muted');
+	const iconUnmuted = document.getElementById('media-swal-icon-unmuted');
+	const fullscreenBtn = document.getElementById('media-swal-fullscreen');
 
 	let activePages: string[] = [];
 	let activePageIndex = 0;
+
+	function formatVideoTime(seconds: number): string {
+		if (!Number.isFinite(seconds) || seconds < 0) return '0:00';
+		const mins = Math.floor(seconds / 60);
+		const secs = Math.floor(seconds % 60);
+		return `${mins}:${secs.toString().padStart(2, '0')}`;
+	}
+
+	function syncPlayPauseUI() {
+		if (!modalVideo) return;
+		const isPaused = modalVideo.paused;
+		iconPlay?.classList.toggle('hidden', !isPaused);
+		iconPause?.classList.toggle('hidden', isPaused);
+		playPauseBtn?.setAttribute('aria-label', isPaused ? 'Play video' : 'Pause video');
+	}
+
+	function syncMuteUI() {
+		if (!modalVideo) return;
+		const isMuted = modalVideo.muted;
+		iconMuted?.classList.toggle('hidden', !isMuted);
+		iconUnmuted?.classList.toggle('hidden', isMuted);
+		muteBtn?.setAttribute('aria-label', isMuted ? 'Unmute video' : 'Mute video');
+	}
+
+	function syncTimeUI() {
+		if (!modalVideo) return;
+		const duration = Number.isFinite(modalVideo.duration) ? modalVideo.duration : 0;
+		const current = modalVideo.currentTime || 0;
+		if (timeDisplay) {
+			timeDisplay.textContent = `${formatVideoTime(current)} / ${formatVideoTime(duration)}`;
+		}
+		if (seekInput) {
+			seekInput.value = duration > 0 ? String((current / duration) * 100) : '0';
+		}
+	}
+
+	function togglePlayPause() {
+		if (!modalVideo) return;
+		if (modalVideo.paused) {
+			modalVideo.play().catch(() => {});
+		} else {
+			modalVideo.pause();
+		}
+	}
 
 	function renderSwalPage(nextIndex: number) {
 		if (!modalImg || activePages.length === 0) return;
@@ -122,15 +246,24 @@
 		if (type === 'video') {
 			modalImg.classList.add('hidden');
 			modalImg.src = '';
+			modalVideo.muted = true;
 			modalVideo.src = src;
+			modalVideo.playbackRate = 1.5;
 			modalVideo.classList.remove('hidden');
+			videoControls?.classList.remove('hidden');
+			videoControls?.classList.add('flex');
+			syncMuteUI();
+			syncTimeUI();
 			modalVideo.play().catch(() => {});
+			syncPlayPauseUI();
 			paginationBar?.classList.add('hidden');
 			paginationBar?.classList.remove('flex');
 		} else {
 			modalVideo.pause();
 			modalVideo.classList.add('hidden');
 			modalVideo.removeAttribute('src');
+			videoControls?.classList.add('hidden');
+			videoControls?.classList.remove('flex');
 			modalImg.src = src;
 			modalImg.alt = title;
 			modalImg.classList.remove('hidden');
@@ -157,6 +290,8 @@
 		modalVideo.pause();
 		modalVideo.removeAttribute('src');
 		modalVideo.load();
+		videoControls?.classList.add('hidden');
+		videoControls?.classList.remove('flex');
 		activePages = [];
 		activePageIndex = 0;
 		paginationBar?.classList.add('hidden');
@@ -195,6 +330,37 @@
 			}
 
 			if (src) openMediaSwal('img', src, title, pages, startIndex);
+		}
+	});
+
+	modalVideo?.addEventListener('click', togglePlayPause);
+	modalVideo?.addEventListener('play', syncPlayPauseUI);
+	modalVideo?.addEventListener('pause', syncPlayPauseUI);
+	modalVideo?.addEventListener('timeupdate', syncTimeUI);
+	modalVideo?.addEventListener('loadedmetadata', syncTimeUI);
+	modalVideo?.addEventListener('volumechange', syncMuteUI);
+
+	playPauseBtn?.addEventListener('click', togglePlayPause);
+
+	seekInput?.addEventListener('input', () => {
+		if (!modalVideo || !Number.isFinite(modalVideo.duration) || modalVideo.duration <= 0) return;
+		modalVideo.currentTime = (Number(seekInput.value) / 100) * modalVideo.duration;
+		syncTimeUI();
+	});
+
+	muteBtn?.addEventListener('click', () => {
+		if (!modalVideo) return;
+		modalVideo.muted = !modalVideo.muted;
+		syncMuteUI();
+	});
+
+	fullscreenBtn?.addEventListener('click', () => {
+		if (!modalVideo) return;
+		const iosVideo = modalVideo as HTMLVideoElement & { webkitEnterFullscreen?: () => void };
+		if (modalVideo.requestFullscreen) {
+			modalVideo.requestFullscreen().catch(() => {});
+		} else if (typeof iosVideo.webkitEnterFullscreen === 'function') {
+			iosVideo.webkitEnterFullscreen();
 		}
 	});
 
