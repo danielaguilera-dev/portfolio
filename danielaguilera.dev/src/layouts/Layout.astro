@@ -19,7 +19,7 @@ const {
 ---
 
 <!doctype html>
-<html lang={lang} class="scroll-smooth">
+<html lang={lang} class="scroll-pt-16">
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -37,9 +37,83 @@ const {
 		<ClientRouter />
 	</head>
 	<body class="flex min-h-dvh flex-col bg-[#F9F6EE] text-black antialiased selection:bg-neutral-200 selection:text-black">
+		<div
+			id="route-progress"
+			aria-hidden="true"
+			class="pointer-events-none fixed top-0 left-0 z-50 h-[3px] w-0 bg-[#F68516] opacity-0 transition-[width,opacity] duration-200 ease-out"
+		></div>
 		<Navbar transition:persist />
 		<slot />
 		<Footer transition:persist />
 		<MediaLightbox transition:persist />
+
+		<script>
+			function waitForBoxMedia(box: HTMLElement): Promise<void> {
+				const media = box.querySelector<HTMLImageElement | HTMLVideoElement>('img, video');
+				if (!media) return Promise.resolve();
+
+				if (media instanceof HTMLImageElement) {
+					if (media.complete && media.naturalWidth > 0) return Promise.resolve();
+					return new Promise((resolve) => {
+						media.addEventListener('load', () => resolve(), { once: true });
+						media.addEventListener('error', () => resolve(), { once: true });
+					});
+				}
+
+				if (media.readyState >= 2) return Promise.resolve();
+				return new Promise((resolve) => {
+					media.addEventListener('loadeddata', () => resolve(), { once: true });
+					media.addEventListener('canplay', () => resolve(), { once: true });
+					media.addEventListener('error', () => resolve(), { once: true });
+				});
+			}
+
+			function initSkeletonMedia() {
+				const allBoxes = Array.from(document.querySelectorAll<HTMLElement>('[data-skeleton-box]'));
+				const visibleBoxes = allBoxes.filter((box) => !box.closest('[hidden]'));
+				const hiddenBoxes = allBoxes.filter((box) => Boolean(box.closest('[hidden]')));
+
+				// Reveal all visible skeleton boxes together once all visible media is ready (or after 2.5s max)
+				const timeout = new Promise<void>((resolve) => setTimeout(resolve, 2500));
+				Promise.race([
+					Promise.all(visibleBoxes.map(waitForBoxMedia)),
+					timeout,
+				]).then(() => {
+					visibleBoxes.forEach((box) => box.setAttribute('data-loaded', 'true'));
+				});
+
+				// Keep hidden tab boxes synchronized per-panel when loaded
+				hiddenBoxes.forEach((box) => {
+					waitForBoxMedia(box).then(() => box.setAttribute('data-loaded', 'true'));
+				});
+			}
+
+			const progressBar = document.getElementById('route-progress');
+
+			document.addEventListener('astro:before-preparation', () => {
+				if (!progressBar) return;
+				progressBar.style.width = '35%';
+				progressBar.classList.remove('opacity-0');
+				progressBar.classList.add('opacity-100');
+			});
+
+			document.addEventListener('astro:after-preparation', () => {
+				if (!progressBar) return;
+				progressBar.style.width = '85%';
+			});
+
+			document.addEventListener('astro:page-load', () => {
+				initSkeletonMedia();
+				if (!progressBar) return;
+				progressBar.style.width = '100%';
+				setTimeout(() => {
+					progressBar.classList.remove('opacity-100');
+					progressBar.classList.add('opacity-0');
+					setTimeout(() => {
+						progressBar.style.width = '0%';
+					}, 200);
+				}, 120);
+			});
+		</script>
 	</body>
 </html>

@@ -5,9 +5,10 @@ interface NavItem {
 }
 
 const navItems: NavItem[] = [
-	{ label: 'Projects', href: '/#projects' },
-	{ label: 'Experience', href: '/#experience' },
 	{ label: 'Who am I?', href: '/#who-am-i' },
+	{ label: 'Last project', href: '/#projects' },
+	{ label: 'Experience', href: '/#experience' },
+	{ label: 'Education', href: '/#education' },
 ];
 
 const mobileNavItems: NavItem[] = [
@@ -22,7 +23,7 @@ const mobileNavItems: NavItem[] = [
 	<div class="mx-auto flex max-w-5xl items-center justify-between px-[18px] py-3 sm:px-6">
 		<a
 			href="/"
-			class="font-['Iosevka_Charon_Mono',monospace] text-[24px] leading-[31px] font-normal text-white transition-opacity hover:opacity-80"
+			class="font-['Iosevka_Charon_Mono',monospace] text-xl leading-[1.3] font-normal text-white transition-opacity hover:opacity-80 min-[400px]:text-2xl lg:text-[1.75rem]"
 			data-node-id="145:78"
 		>
 			danielaguilera.dev
@@ -34,7 +35,7 @@ const mobileNavItems: NavItem[] = [
 				navItems.map((item) => (
 					<a
 						href={item.href}
-						class="font-['Iosevka_Charon_Mono',monospace] text-[18px] leading-normal font-normal whitespace-nowrap text-white transition-opacity hover:opacity-60"
+						class="font-['Iosevka_Charon_Mono',monospace] text-lg leading-normal font-normal whitespace-nowrap text-white transition-opacity hover:opacity-60 lg:text-xl"
 					>
 						{item.label}
 					</a>
@@ -105,7 +106,7 @@ const mobileNavItems: NavItem[] = [
 				<a
 					href={item.href}
 					data-mobile-nav-link
-					class="font-['Iosevka_Charon_Mono',monospace] text-[20px] leading-normal font-normal text-white transition-opacity hover:opacity-60"
+					class="font-['Iosevka_Charon_Mono',monospace] text-xl leading-normal font-normal text-white transition-opacity hover:opacity-60"
 				>
 					{item.label}
 				</a>

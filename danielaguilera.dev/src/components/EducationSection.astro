@@ -33,14 +33,14 @@ const educationItems: EducationItem[] = [
 			educationItems.map((item) => (
 				<article class="flex flex-col justify-between gap-2.5 rounded-[14px] border-2 border-[#142334] p-3 sm:gap-3.5 sm:p-4">
 					<div class="flex flex-col gap-1.5">
-						<h3 class="font-['Iosevka_Charon_Mono',monospace] text-[14px] leading-[1.35] font-bold text-black sm:text-[16px]">
+						<h3 class="font-['Iosevka_Charon_Mono',monospace] text-base leading-[1.35] font-bold text-black sm:text-lg md:text-xl">
 							{item.degree}
 						</h3>
-						<p class="font-['Inter',sans-serif] text-[12px] leading-[1.4] font-normal text-[#46494c] sm:text-[13px]">
+						<p class="font-['Inter',sans-serif] text-[0.875rem] leading-normal font-normal text-[#46494c] sm:text-base">
 							{item.school}
 						</p>
 					</div>
-					<span class="font-['Iosevka_Charon_Mono',monospace] text-[11px] leading-snug font-normal text-[#46494c] min-[400px]:text-[12px] sm:text-[13px]">
+					<span class="font-['Iosevka_Charon_Mono',monospace] text-[0.8125rem] leading-snug font-normal text-[#46494c] min-[400px]:text-xs sm:text-sm md:text-[0.9375rem]">
 						{item.period}
 					</span>
 				</article>

@@ -137,7 +137,7 @@ const defaultIndex = experiences.length - 1;
 	<div
 		role="tablist"
 		aria-label="Experience timeline"
-		class="relative mb-3 pt-5 sm:mb-4 sm:pt-6"
+		class="relative mb-3 pt-8 sm:mb-4 sm:pt-10 md:pt-11"
 	>
 		<!-- Track container -->
 		<div class="relative flex w-full items-center justify-between">
@@ -174,9 +174,9 @@ const defaultIndex = experiences.length - 1;
 							<span
 								data-exp-year
 								class:list={[
-									"pointer-events-none absolute -top-6 whitespace-nowrap font-['Iosevka_Charon_Mono',monospace] text-[12px] leading-none transition-colors sm:-top-7 sm:text-[13px]",
-									index === 0 ? 'left-0' : index === experiences.length - 1 ? 'right-0' : '',
-									isSelected ? 'font-bold text-[#142334]' : 'font-normal text-[#142334]/65 group-hover:text-[#142334]',
+									"pointer-events-none absolute -top-6 origin-bottom whitespace-nowrap font-['Iosevka_Charon_Mono',monospace] text-xs leading-none transition-all duration-150 min-[400px]:text-sm sm:-top-7 md:-top-8 md:text-base",
+									index === 0 ? 'left-0 origin-bottom-left' : index === experiences.length - 1 ? 'right-0 origin-bottom-right' : '',
+									isSelected ? 'scale-[1.35] font-bold text-[#142334]' : 'font-normal text-[#142334]/80 group-hover:text-[#142334]',
 								]}
 							>
 								{item.year}
@@ -219,7 +219,7 @@ const defaultIndex = experiences.length - 1;
 						]}
 					>
 						<h3
-							class="mb-3 line-clamp-2 min-h-[38px] font-['Iosevka_Charon_Mono',monospace] text-[15px] leading-[19px] font-bold text-black sm:mb-4 sm:min-h-[45px] sm:text-[18px] sm:leading-[22.5px]"
+							class="mb-3 line-clamp-2 min-h-[38px] font-['Iosevka_Charon_Mono',monospace] text-[15px] leading-[19px] font-bold text-black sm:mb-4 sm:min-h-[45px] sm:text-[18px] sm:leading-[22.5px] md:line-clamp-none md:min-h-0 md:text-[22px] md:leading-[27.5px] lg:text-[24px] lg:leading-[30px]"
 							data-node-id="216:12"
 						>
 							{item.title}
@@ -231,10 +231,10 @@ const defaultIndex = experiences.length - 1;
 							data-node-id="216:9"
 							data-name="card"
 						>
-							<span class="font-['Iosevka_Charon_Mono',monospace] text-[12px] font-bold tracking-[0.04em] text-white/80 uppercase">
+							<span class="font-['Iosevka_Charon_Mono',monospace] text-xs font-bold tracking-[0.04em] text-white/85 uppercase sm:text-sm md:text-base">
 								{item.highlightLabel}
 							</span>
-							<ul class="list-disc space-y-1.5 pl-4 font-['Iosevka_Charon_Mono',monospace] text-[12px] leading-[1.45] font-normal text-white sm:text-[14px]">
+							<ul class="list-disc space-y-1.5 pl-4 font-['Iosevka_Charon_Mono',monospace] text-[0.875rem] leading-normal font-normal text-white sm:text-base md:text-[1.0625rem] md:leading-relaxed">
 								{item.highlights.map((point) => (
 									<li>{point}</li>
 								))}
@@ -244,7 +244,7 @@ const defaultIndex = experiences.length - 1;
 						{item.gallery && (
 							<div class="mt-[14px] flex flex-col gap-[14px] sm:mt-5 sm:gap-5" data-name="experience-gallery">
 								{item.gallery.row1 && (
-									<div class="w-full overflow-hidden rounded-[14px] bg-[#d9d9d9]">
+									<div class="w-full overflow-hidden rounded-[14px] bg-[#d9d9d9]" data-skeleton-box>
 										<img
 											src={item.gallery.row1.src}
 											alt={item.gallery.row1.alt}
@@ -266,6 +266,7 @@ const defaultIndex = experiences.length - 1;
 														'relative w-full overflow-hidden rounded-[14px] bg-[#d9d9d9]',
 														!hasPages && 'aspect-[4/3]',
 													]}
+													data-skeleton-box
 													data-page-viewer={hasPages ? JSON.stringify(photo.pages) : undefined}
 												>
 													<img
@@ -282,18 +283,18 @@ const defaultIndex = experiences.length - 1;
 														]}
 													/>
 													{hasPages && photo.pages && (
-														<div class="absolute inset-x-2 bottom-2 z-10 flex items-center justify-between rounded-full bg-black/70 px-2 py-1 text-white backdrop-blur-sm">
+														<div class="absolute bottom-2 left-1/2 z-10 flex w-fit -translate-x-1/2 items-center gap-2.5 rounded-full bg-black/75 px-2.5 py-1 text-white backdrop-blur-sm sm:gap-3.5">
 															<button
 																type="button"
 																data-page-prev
 																aria-label="Previous page"
-																class="flex size-5 cursor-pointer items-center justify-center rounded-full font-['Iosevka_Charon_Mono',monospace] text-[13px] leading-none transition-colors hover:bg-white/20"
+																class="flex size-6 cursor-pointer items-center justify-center rounded-full font-['Iosevka_Charon_Mono',monospace] text-sm leading-none transition-colors hover:bg-white/20 sm:size-7 sm:text-base md:size-8 md:text-lg"
 															>
 																‹
 															</button>
 															<span
 																data-page-counter
-																class="font-['Iosevka_Charon_Mono',monospace] text-[12px] font-bold"
+																class="font-['Iosevka_Charon_Mono',monospace] text-xs font-bold sm:text-sm md:text-base"
 															>
 																1 / {photo.pages.length}
 															</span>
@@ -301,7 +302,7 @@ const defaultIndex = experiences.length - 1;
 																type="button"
 																data-page-next
 																aria-label="Next page"
-																class="flex size-5 cursor-pointer items-center justify-center rounded-full font-['Iosevka_Charon_Mono',monospace] text-[13px] leading-none transition-colors hover:bg-white/20"
+																class="flex size-6 cursor-pointer items-center justify-center rounded-full font-['Iosevka_Charon_Mono',monospace] text-sm leading-none transition-colors hover:bg-white/20 sm:size-7 sm:text-base md:size-8 md:text-lg"
 															>
 																›
 															</button>
@@ -368,10 +369,11 @@ const defaultIndex = experiences.length - 1;
 			}
 
 			if (year) {
+				year.classList.toggle('scale-[1.35]', isActive);
 				year.classList.toggle('font-bold', isActive);
 				year.classList.toggle('text-[#142334]', isActive);
 				year.classList.toggle('font-normal', !isActive);
-				year.classList.toggle('text-[#142334]/65', !isActive);
+				year.classList.toggle('text-[#142334]/80', !isActive);
 			}
 		});
 
@@ -498,11 +500,13 @@ const defaultIndex = experiences.length - 1;
 			counter.textContent = `${current + 1} / ${pages.length}`;
 
 			img.classList.add('opacity-60');
+			viewer.removeAttribute('data-loaded');
 			const temp = new Image();
 			temp.src = targetSrc;
 			const commit = () => {
 				img.src = targetSrc;
 				img.classList.remove('opacity-60');
+				viewer.setAttribute('data-loaded', 'true');
 				preloadAdjacent(current);
 			};
 

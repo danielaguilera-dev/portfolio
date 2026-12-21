@@ -6,19 +6,19 @@ const WHATSAPP_URL =
 
 <section
 	id="who-am-i"
-	class="mx-auto flex w-full max-w-5xl flex-col items-start gap-4 px-[18px] pt-14 pb-1 min-[400px]:flex-row min-[400px]:gap-[6px] min-[400px]:pt-10 sm:gap-6 sm:px-6 sm:pt-12 sm:pb-2"
+	class="mx-auto flex w-full max-w-5xl flex-col items-start gap-4 px-[18px] pt-14 pb-1 min-[400px]:max-md:flex-row min-[400px]:max-md:gap-[6px] min-[400px]:max-md:pt-10 md:gap-8 md:px-6 md:pt-16 md:pb-4 lg:pt-[68px]"
 	data-node-id="218:39"
 	data-name="profile-area"
 >
-	<!-- Left column: Profile card + Location -->
-	<div class="flex w-full shrink-0 flex-col min-[400px]:w-auto">
+	<!-- Left / Banner column: Profile card -->
+	<div class="flex w-full shrink-0 flex-col min-[400px]:max-md:w-auto">
 		<div
-			class="relative aspect-[229/227] w-full rounded-[10px] bg-[#145484] min-[400px]:aspect-auto min-[400px]:h-[227px] min-[400px]:w-[229px]"
+			class="relative aspect-[229/227] w-full rounded-[10px] bg-[#145484] min-[400px]:max-md:aspect-auto min-[400px]:max-md:h-[227px] min-[400px]:max-md:w-[229px] md:aspect-auto md:h-[330px] md:w-full lg:h-[380px]"
 			data-node-id="145:61"
 			data-name="pic-area"
 		>
 			<div
-				class="pointer-events-none absolute bottom-0 left-0 h-[115.42%] w-[68.12%] overflow-hidden rounded-[10px] min-[400px]:h-[262px] min-[400px]:w-[156px]"
+				class="pointer-events-none absolute bottom-0 left-0 h-[115.42%] w-[68.12%] overflow-hidden rounded-[10px] min-[400px]:max-md:h-[262px] min-[400px]:max-md:w-[156px] md:h-[381px] md:w-[227px] lg:h-[439px] lg:w-[261px]"
 				data-node-id="216:4"
 				data-name="profilepic"
 			>
@@ -35,36 +35,36 @@ const WHATSAPP_URL =
 				/>
 			</div>
 
-			<!-- Mobile (<400px) Role title inside pic-area at right side of picture -->
+			<!-- Mobile (<400px) & Desktop (md+) Role title inside pic-area at right side of picture -->
 			<h1
-				class="absolute top-3 right-[10px] z-10 flex flex-col items-end text-right font-['Iosevka_Charon_Mono',monospace] text-[clamp(18px,5.4vw,22px)] leading-[1.35] font-bold text-white min-[400px]:hidden"
+				class="absolute top-3 right-[10px] z-10 flex flex-col items-end text-right font-['Iosevka_Charon_Mono',monospace] text-[clamp(18px,5.4vw,22px)] leading-[1.35] font-bold text-white min-[400px]:max-md:hidden md:top-6 md:right-6 md:text-[38px] lg:text-[48px]"
 			>
-				<span class="mb-[3px] block w-fit bg-[#142334] px-1">
+				<span class="mb-[3px] block w-fit bg-[#142334] px-1 md:mb-1 md:px-2">
 					SOFTWARE
 				</span>
-				<span class="mb-[3px] block w-fit bg-[#142334] px-1">
+				<span class="mb-[3px] block w-fit bg-[#142334] px-1 md:mb-1 md:px-2">
 					DEVELOPER
 				</span>
 				<span class="block w-fit">
-					<span class="text-white">AND </span><span class="bg-[#142334] px-1">DESIGNER</span>
+					<span class="text-white">AND </span><span class="bg-[#142334] px-1 md:px-2">DESIGNER</span>
 				</span>
 			</h1>
 
 			<div
-				class="absolute right-[10px] bottom-[10px] z-10 flex flex-col items-stretch gap-2.5 min-[400px]:items-center min-[400px]:gap-[8px]"
+				class="absolute right-[10px] bottom-[10px] z-10 flex flex-col items-stretch gap-2.5 min-[400px]:max-md:items-center min-[400px]:max-md:gap-[8px] md:right-6 md:bottom-5 md:flex-row-reverse md:items-center md:gap-6"
 			>
 				<a
 					href={WHATSAPP_URL}
 					target="_blank"
 					rel="noopener noreferrer"
-					class="inline-flex w-full items-center justify-center rounded-[8px] bg-[#142334] px-2 py-2 font-['Iosevka_Charon_Mono',monospace] text-[12px] font-bold whitespace-nowrap text-white transition-opacity hover:opacity-90 min-[400px]:hidden"
+					class="inline-flex w-full items-center justify-center rounded-[8px] bg-[#FDF0D5] px-2 py-2 font-['Iosevka_Charon_Mono',monospace] text-[0.875rem] font-semibold whitespace-nowrap text-[#142334] transition-opacity hover:opacity-90 min-[400px]:max-md:hidden md:min-h-[44px] md:w-auto md:rounded-[10px] md:px-6 md:py-2.5 md:text-lg lg:text-xl"
 					data-name="mobile-contact-me-cta"
 				>
 					Contact me
 				</a>
 
 				<div
-					class="flex flex-row items-center gap-[10px] min-[400px]:flex-col min-[400px]:gap-[8px]"
+					class="flex flex-row items-center gap-[10px] min-[400px]:max-md:flex-col min-[400px]:max-md:gap-[8px] md:gap-5 lg:gap-6"
 					data-node-id="218:40"
 					data-name="social"
 				>
@@ -74,7 +74,7 @@ const WHATSAPP_URL =
 					rel="noopener noreferrer"
 					aria-label="GitHub"
 					title="GitHub"
-					class="block size-[20px] transition-opacity hover:opacity-70"
+					class="block size-[20px] transition-opacity hover:opacity-70 md:size-[38px] lg:size-[44px]"
 					data-node-id="161:138"
 					data-name="github"
 				>
@@ -86,7 +86,7 @@ const WHATSAPP_URL =
 					rel="noopener noreferrer"
 					aria-label="LinkedIn"
 					title="LinkedIn"
-					class="block size-[20px] transition-opacity hover:opacity-70"
+					class="block size-[20px] transition-opacity hover:opacity-70 md:size-[38px] lg:size-[44px]"
 					data-node-id="161:140"
 					data-name="linked-n"
 				>
@@ -98,7 +98,7 @@ const WHATSAPP_URL =
 					rel="noopener noreferrer"
 					aria-label="WhatsApp"
 					title="WhatsApp"
-					class="block size-[20px] text-white transition-opacity hover:opacity-70"
+					class="block size-[20px] text-white transition-opacity hover:opacity-70 md:size-[38px] lg:size-[44px]"
 					data-name="whatsapp"
 				>
 					<svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" class="block size-full">
@@ -109,7 +109,7 @@ const WHATSAPP_URL =
 					href={`mailto:${CONTACT_EMAIL}?subject=Project%20inquiry%20%E2%80%94%20danielaguilera.dev`}
 					aria-label="Email"
 					title="Email"
-					class="block size-[20px] text-white transition-opacity hover:opacity-70"
+					class="block size-[20px] text-white transition-opacity hover:opacity-70 md:size-[38px] lg:size-[44px]"
 					data-name="email"
 				>
 					<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="block size-full">
@@ -122,10 +122,10 @@ const WHATSAPP_URL =
 		</div>
 	</div>
 
-	<!-- Right column: Role & Bio aligned with profile card -->
-	<div class="flex w-full min-w-0 flex-1 flex-col justify-between gap-3 min-[400px]:min-h-[227px] min-[400px]:w-auto min-[400px]:gap-2 sm:gap-3">
+	<!-- Right / Bottom column: Role (400px–767px) & Bio (+ Verified Google developer on md+) -->
+	<div class="flex w-full min-w-0 flex-1 flex-col justify-between gap-3 min-[400px]:max-md:min-h-[227px] min-[400px]:max-md:w-auto min-[400px]:max-md:gap-2 md:flex-row md:items-center md:gap-5">
 		<h1
-			class="mt-[1px] hidden font-['Iosevka_Charon_Mono',monospace] text-[clamp(19px,5.2vw,24px)] leading-[1.35] font-bold text-white min-[400px]:block sm:mt-0 sm:text-[28px] sm:leading-[1.4] md:text-[34px] lg:text-[38px]"
+			class="mt-[1px] hidden font-['Iosevka_Charon_Mono',monospace] text-[clamp(19px,5.2vw,24px)] leading-[1.35] font-bold text-white min-[400px]:max-md:block"
 			data-node-id="145:74"
 		>
 			<span class="mb-[3px] block w-fit bg-[#142334] px-1 sm:mb-0 sm:inline">
@@ -139,8 +139,26 @@ const WHATSAPP_URL =
 			</span>
 		</h1>
 
+		<!-- Desktop (md+) Verified Google developer badge at left edge, matching Specere demo video width -->
+		<div class="@container hidden shrink-0 flex-col items-center justify-center gap-2 text-center md:flex md:w-[calc(clamp(480px,68dvh,640px)*576/1328)] lg:w-[calc(clamp(540px,72dvh,680px)*576/1328)]" data-name="desktop-verified-developer">
+			<svg preserveAspectRatio="xMidYMid" viewBox="0 0 256 150" class="h-auto w-[24cqi] shrink-0" aria-hidden="true">
+				<path fill="#34A853" d="M255.285 143.47c-.084-.524-.164-1.042-.251-1.56a128.119 128.119 0 0 0-12.794-38.288 128.778 128.778 0 0 0-23.45-31.86 129.166 129.166 0 0 0-22.713-18.005c.049-.08.09-.168.14-.25 2.582-4.461 5.172-8.917 7.755-13.38l7.576-13.068c1.818-3.126 3.632-6.26 5.438-9.386a11.776 11.776 0 0 0 .662-10.484 11.668 11.668 0 0 0-4.823-5.536 11.85 11.85 0 0 0-5.004-1.61 11.963 11.963 0 0 0-2.218.018 11.738 11.738 0 0 0-8.968 5.798c-1.814 3.127-3.628 6.26-5.438 9.386l-7.576 13.069c-2.583 4.462-5.173 8.918-7.755 13.38-.282.487-.567.973-.848 1.467-.392-.157-.78-.313-1.172-.462-14.24-5.43-29.688-8.4-45.836-8.4-.442 0-.879 0-1.324.006-14.357.143-28.152 2.64-41.022 7.12a119.434 119.434 0 0 0-4.42 1.642c-.262-.455-.532-.911-.79-1.367-2.583-4.462-5.173-8.918-7.755-13.38L65.123 15.25c-1.818-3.126-3.632-6.259-5.439-9.386A11.736 11.736 0 0 0 48.5.048 11.71 11.71 0 0 0 43.49 1.66a11.716 11.716 0 0 0-4.077 4.063c-.281.474-.532.967-.742 1.473a11.808 11.808 0 0 0-.365 8.188c.259.786.594 1.554 1.023 2.296a3973.32 3973.32 0 0 1 5.439 9.386c2.53 4.357 5.054 8.713 7.58 13.069 2.582 4.462 5.168 8.918 7.75 13.38.02.038.046.075.065.112A129.184 129.184 0 0 0 45.32 64.38a129.693 129.693 0 0 0-22.2 24.015 127.737 127.737 0 0 0-9.34 15.24 128.238 128.238 0 0 0-10.843 28.764 130.743 130.743 0 0 0-1.951 9.524c-.087.518-.167 1.042-.247 1.56A124.978 124.978 0 0 0 0 149.118h256c-.205-1.891-.449-3.77-.734-5.636l.019-.012Z" />
+				<path fill="#202124" d="M194.59 113.712c5.122-3.41 5.867-11.3 1.661-17.62-4.203-6.323-11.763-8.682-16.883-5.273-5.122 3.41-5.868 11.3-1.662 17.621 4.203 6.322 11.764 8.682 16.883 5.272ZM78.518 108.462c4.206-6.321 3.46-14.21-1.662-17.62-5.123-3.41-12.68-1.05-16.886 5.27-4.203 6.323-3.458 14.212 1.662 17.622 5.122 3.41 12.683 1.05 16.886-5.272Z" />
+			</svg>
+			<div class="flex w-full items-center justify-center gap-[2cqi]">
+				<span class="font-['Iosevka_Charon_Mono',monospace] text-[5.8cqi] leading-none font-bold whitespace-nowrap text-[#142334]">
+					Verified Google developer
+				</span>
+				<span class="inline-flex size-[8cqi] shrink-0 items-center justify-center rounded-full bg-[#16A34A] text-white" aria-hidden="true">
+					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="size-[4.6cqi]">
+						<path d="M20 6 9 17l-5-5" />
+					</svg>
+				</span>
+			</div>
+		</div>
+
 		<p
-			class="w-full font-['Inter',sans-serif] text-[14px] leading-[1.45] font-normal tracking-[0.01em] text-black sm:text-[16px] sm:leading-normal md:text-[17px]"
+			class="w-full font-['Inter',sans-serif] text-base leading-normal font-normal tracking-[0.01em] text-black md:flex-1 md:text-lg lg:text-xl lg:leading-relaxed"
 			data-node-id="145:88"
 		>
 			Full-stack developer &amp; designer crafting reliable financial systems, brand identities, and user-centered digital products.
