@@ -1,0 +1,93 @@
+---
+---
+
+<section
+	id="projects"
+	class="mx-auto flex w-full max-w-5xl flex-1 flex-col px-[18px] pt-1 pb-4 sm:px-6 sm:pt-3 sm:pb-6"
+	data-node-id="219:101"
+	data-name="last-projects"
+>
+	<!-- Horizontal card centered vertically above Last project area -->
+	<article
+		class="my-auto flex w-full items-center justify-center py-2 sm:py-3"
+		data-name="horizontal-card"
+	>
+		<p class="w-full text-center font-['Iosevka_Charon_Mono',monospace] text-[12px] leading-[1.35] font-medium text-black italic sm:text-[15px]">
+			¿Te haz dado cuenta que ya no hay carritos del super con asiento para bebé?
+		</p>
+	</article>
+
+	<div class="pt-2 sm:pt-3">
+		<div class="flex w-full items-stretch gap-[14px] sm:gap-5">
+		<!-- Featured project video card matching video aspect ratio, capped to viewport -->
+		<article
+			class="relative flex w-fit max-w-full shrink-0 flex-col overflow-hidden rounded-[14px] bg-[#F68417]"
+			data-node-id="154:5"
+			data-name="featured-project"
+		>
+			<div
+				class="relative w-fit max-w-full overflow-hidden rounded-[14px] bg-[#F68417]"
+				data-node-id="154:25"
+				data-name="card"
+			>
+				<video
+					id="specere-demo-video"
+					src="/assets/specere_demo_video.mp4"
+					autoplay
+					loop
+					muted
+					playsinline
+					class="block max-h-[calc(100dvh-485px)] min-h-[140px] w-auto max-w-full"
+				></video>
+
+				<!-- Slider dots -->
+				<div
+					class="pointer-events-none absolute inset-x-0 bottom-[11px] z-10 mx-auto flex items-center justify-center gap-[4.3px]"
+					data-node-id="154:27"
+					data-name="slider_btns"
+					aria-label="Project slides"
+				>
+					<span class="block h-[7px] w-[7px] rounded-full bg-[#d9d9d9] opacity-[0.18]"></span>
+					<span class="block h-[7px] w-[7px] rounded-full bg-[#d9d9d9] opacity-[0.63]"></span>
+					<span class="block h-[7px] w-[7px] rounded-full bg-[#d9d9d9] opacity-[0.18]"></span>
+				</div>
+			</div>
+		</article>
+
+		<!-- Right column: Specere info card + blueprints image below -->
+		<div class="flex min-w-0 flex-1 flex-col gap-[14px] sm:gap-5">
+			<article
+				class="relative flex shrink-0 flex-col gap-2 sm:gap-3"
+				data-name="project-card"
+			>
+				<h3 class="font-['Iosevka_Charon_Mono',monospace] text-[18px] leading-tight font-bold text-black sm:text-[22px]">
+					Specere
+				</h3>
+				<p class="font-['Inter',sans-serif] text-[11px] leading-[1.4] font-normal tracking-[0.02em] text-black sm:text-[13px]">
+					Para crear specere, se necesitó prestar atención a un problema recurrente <em class="italic">"¿Por qué todo está tan caro?"</em> Ahora, todos los habitantes de mi ciudad pueden elegir el precio más barato antes de hacer sus compras.
+				</p>
+			</article>
+
+			<div class="relative min-h-0 flex-1 overflow-hidden rounded-[14px]" data-name="project-blueprints">
+				<img
+					src="/assets/blueprints_handrawing.webp"
+					alt="Specere hand-drawn blueprints"
+					class="size-full object-cover"
+				/>
+			</div>
+		</div>
+	</div>
+	</div>
+</section>
+
+<script>
+	const demoVideo = document.getElementById('specere-demo-video');
+	if (demoVideo instanceof HTMLVideoElement) {
+		const applySpeed = () => {
+			demoVideo.playbackRate = 1.5;
+		};
+		applySpeed();
+		demoVideo.addEventListener('loadedmetadata', applySpeed);
+		demoVideo.addEventListener('play', applySpeed);
+	}
+</script>

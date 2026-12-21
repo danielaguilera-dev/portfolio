@@ -1,0 +1,110 @@
+---
+interface NavItem {
+	label: string;
+	href: string;
+}
+
+const navItems: NavItem[] = [
+	{ label: 'Projects', href: '#projects' },
+	{ label: 'Experience', href: '#experience' },
+	{ label: 'Who am I?', href: '#who-am-i' },
+];
+---
+
+<header class="w-full pt-[15px]" data-node-id="218:38" data-name="nav-bar">
+	<div class="mx-auto flex max-w-5xl items-center justify-between px-[18px] pb-3 sm:px-6">
+		<a
+			href="/"
+			class="font-['Iosevka_Charon_Mono',monospace] text-[24px] leading-[31px] font-normal text-black transition-opacity hover:opacity-70"
+			data-node-id="145:78"
+		>
+			danielaguilera.dev
+		</a>
+
+		<!-- Desktop links -->
+		<nav aria-label="Primary navigation" class="hidden items-center gap-8 md:flex">
+			{
+				navItems.map((item) => (
+					<a
+						href={item.href}
+						class="font-['Iosevka_Charon_Mono',monospace] text-[18px] leading-normal font-normal whitespace-nowrap text-black transition-opacity hover:opacity-60"
+					>
+						{item.label}
+					</a>
+				))
+			}
+		</nav>
+
+		<!-- Mobile hamburger button -->
+		<button
+			id="mobile-menu-btn"
+			type="button"
+			aria-label="Toggle navigation menu"
+			aria-expanded="false"
+			aria-controls="mobile-menu"
+			class="flex size-8 cursor-pointer items-center justify-center rounded transition-opacity hover:opacity-70 md:hidden"
+			data-node-id="145:84"
+			data-name="menu"
+		>
+			<img
+				src="/assets/menu.svg"
+				alt=""
+				width="21"
+				height="14"
+				class="block h-[14px] w-[21px]"
+			/>
+		</button>
+	</div>
+
+	<!-- Mobile dropdown menu -->
+	<nav
+		id="mobile-menu"
+		aria-label="Mobile navigation"
+		class="hidden flex-col gap-3 border-t border-black/10 px-[18px] py-4 md:hidden"
+	>
+		{
+			navItems.map((item) => (
+				<a
+					href={item.href}
+					data-mobile-nav-link
+					class="font-['Iosevka_Charon_Mono',monospace] text-[20px] leading-normal font-normal text-black transition-opacity hover:opacity-60"
+				>
+					{item.label}
+				</a>
+			))
+		}
+	</nav>
+
+	<div class="w-full overflow-hidden" data-node-id="145:76">
+		<img
+			src="/assets/nav-line.svg"
+			alt=""
+			width="1296"
+			height="4"
+			class="block h-1 w-full"
+		/>
+	</div>
+</header>
+
+<script>
+	const menuBtn = document.getElementById('mobile-menu-btn');
+	const mobileMenu = document.getElementById('mobile-menu');
+	const mobileLinks = document.querySelectorAll('[data-mobile-nav-link]');
+
+	if (menuBtn && mobileMenu) {
+		menuBtn.addEventListener('click', () => {
+			const isOpen = menuBtn.getAttribute('aria-expanded') === 'true';
+			menuBtn.setAttribute('aria-expanded', String(!isOpen));
+			mobileMenu.classList.toggle('hidden', isOpen);
+			mobileMenu.classList.toggle('flex', !isOpen);
+		});
+
+		mobileLinks.forEach((link) => {
+			link.addEventListener('click', () => {
+				menuBtn.setAttribute('aria-expanded', 'false');
+				mobileMenu.classList.add('hidden');
+				mobileMenu.classList.remove('flex');
+			});
+		});
+	}
+</script>
