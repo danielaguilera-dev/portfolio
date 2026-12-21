@@ -19,9 +19,27 @@ const homeJsonLd = {
 	'@context': 'https://schema.org',
 	'@graph': [
 		{
+			'@type': 'WebSite',
+			'@id': 'https://danielaguilera.dev/#website',
+			name: 'danielaguilera.dev',
+			alternateName: 'Daniel Aguilera — Portfolio',
+			url: 'https://danielaguilera.dev/',
+			inLanguage: ['en', 'es'],
+			publisher: { '@id': 'https://danielaguilera.dev/#person' },
+		},
+		{
 			'@type': 'Person',
 			'@id': 'https://danielaguilera.dev/#person',
 			name: 'Daniel Aguilera',
+			alternateName: [
+				'Jesús Daniel Aguilera Sánchez',
+				'danielaguilera.dev',
+				'daniagsan',
+			],
+			disambiguatingDescription:
+				lang === 'es'
+					? 'Desarrollador de software full-stack, desarrollador Android verificado por Google y diseñador de marca en La Paz, Baja California Sur, México (danielaguilera.dev).'
+					: 'Full-stack software developer, Verified Google Developer, and brand designer based in La Paz, Baja California Sur, Mexico (danielaguilera.dev).',
 			jobTitle:
 				lang === 'es'
 					? 'Desarrollador Full-Stack y Diseñador de Marca'

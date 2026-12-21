@@ -2,6 +2,11 @@
 
 > Full-stack software developer and brand designer based in La Paz, Baja California Sur, Mexico, serving local clients in La Paz, B.C.S., as well as remote clients across Mexico and the United States (English & Spanish).
 
+## Identity & Disambiguation
+- **Full Name:** Jesús Daniel Aguilera Sánchez (known professionally as **Daniel Aguilera** / `danielaguilera.dev` / `@daniagsan`)
+- **Official Domain:** https://danielaguilera.dev
+- **Location:** La Paz, Baja California Sur, Mexico (distinct from similarly named developers in Spain such as `danielaguileraquero.dev` or `danielaguilera.com`).
+
 ## Core Services
 - **Mobile App Development:** Native Android applications with Kotlin and Jetpack Compose (e.g., Specere).
 - **Full-Stack Web & Financial Systems:** Java, Spring Boot, PostgreSQL, Oracle, Astro, Supabase, and Cloudflare Workers/Pages.
