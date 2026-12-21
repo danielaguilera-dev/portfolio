@@ -1,29 +1,43 @@
 ---
+import { translations, type Locale } from '../i18n/translations';
+
+interface Props {
+	lang?: Locale;
+}
+
 interface NavItem {
 	label: string;
 	href: string;
 }
 
+const { lang = 'en' } = Astro.props;
+const t = translations[lang].nav;
+const base = lang === 'es' ? '/es' : '';
+const homeHref = base || '/';
+const isProjectsPage = Astro.url.pathname.includes('/projects');
+const enHref = isProjectsPage ? '/projects/' : '/';
+const esHref = isProjectsPage ? '/es/projects/' : '/es/';
+
 const navItems: NavItem[] = [
-	{ label: 'Who am I?', href: '/#who-am-i' },
-	{ label: 'Last project', href: '/#projects' },
-	{ label: 'Experience', href: '/#experience' },
-	{ label: 'Education', href: '/#education' },
+	{ label: t.about, href: `${base}/#who-am-i` },
+	{ label: t.projects, href: `${base}/projects` },
+	{ label: t.experience, href: `${base}/#experience` },
+	{ label: t.education, href: `${base}/#education` },
 ];
 
 const mobileNavItems: NavItem[] = [
-	{ label: 'Who am I?', href: '/#who-am-i' },
-	{ label: 'Last project', href: '/#projects' },
-	{ label: 'Experience', href: '/#experience' },
-	{ label: 'Education', href: '/#education' },
+	{ label: t.about, href: `${base}/#who-am-i` },
+	{ label: t.projects, href: `${base}/projects` },
+	{ label: t.experience, href: `${base}/#experience` },
+	{ label: t.education, href: `${base}/#education` },
 ];
 ---
 
 <header class="sticky top-0 z-30 w-full bg-[#142334] transform-gpu will-change-transform" data-node-id="218:38" data-name="nav-bar">
 	<div class="mx-auto flex max-w-5xl items-center justify-between px-[18px] py-3 sm:px-6">
 		<a
-			href="/"
-			class="font-['Iosevka_Charon_Mono',monospace] text-xl leading-[1.3] font-normal text-white transition-opacity hover:opacity-80 min-[400px]:text-2xl lg:text-[1.75rem]"
+			href={homeHref}
+			class="font-['Iosevka_Charon_Mono',monospace] text-[24px] leading-[31px] font-normal text-white transition-opacity hover:opacity-80 md:text-[1.375rem] md:leading-[1.3] lg:text-2xl"
 			data-node-id="145:78"
 		>
 			danielaguilera.dev
@@ -35,19 +49,51 @@ const mobileNavItems: NavItem[] = [
 				navItems.map((item) => (
 					<a
 						href={item.href}
-						class="font-['Iosevka_Charon_Mono',monospace] text-lg leading-normal font-normal whitespace-nowrap text-white transition-opacity hover:opacity-60 lg:text-xl"
+						class="font-['Iosevka_Charon_Mono',monospace] text-[1.0625rem] leading-normal font-normal whitespace-nowrap text-white transition-opacity hover:opacity-60 lg:text-lg"
 					>
 						{item.label}
 					</a>
 				))
 			}
+			<div
+				role="group"
+				aria-label="Language"
+				class="inline-flex items-center rounded-full border border-white/25 bg-white/10 p-0.5 font-['Iosevka_Charon_Mono',monospace] text-[12px] font-bold"
+			>
+				<a
+					href={enHref}
+					aria-label="English"
+					aria-current={lang === 'en' ? 'page' : undefined}
+					data-astro-prefetch="load"
+					data-lang-toggle
+					class:list={[
+						'rounded-full px-2.5 py-0.5 transition-colors duration-100',
+						lang === 'en' ? 'bg-[#FDF0D5] text-[#142334]' : 'text-white/80 hover:text-white',
+					]}
+				>
+					EN
+				</a>
+				<a
+					href={esHref}
+					aria-label="Español"
+					aria-current={lang === 'es' ? 'page' : undefined}
+					data-astro-prefetch="load"
+					data-lang-toggle
+					class:list={[
+						'rounded-full px-2.5 py-0.5 transition-colors duration-100',
+						lang === 'es' ? 'bg-[#FDF0D5] text-[#142334]' : 'text-white/80 hover:text-white',
+					]}
+				>
+					ES
+				</a>
+			</div>
 		</nav>
 
 		<!-- Mobile hamburger button -->
 		<button
 			id="mobile-menu-btn"
 			type="button"
-			aria-label="Toggle navigation menu"
+			aria-label={t.openMenu}
 			aria-expanded="false"
 			aria-controls="mobile-menu"
 			class="flex size-8 cursor-pointer items-center justify-center rounded transition-opacity hover:opacity-70 md:hidden"
@@ -93,7 +139,7 @@ const mobileNavItems: NavItem[] = [
 		<button
 			id="mobile-menu-close"
 			type="button"
-			aria-label="Close navigation menu"
+			aria-label={t.closeMenu}
 			class="flex size-8 cursor-pointer items-center justify-center rounded font-['Iosevka_Charon_Mono',monospace] text-[22px] leading-none text-white transition-opacity hover:opacity-70"
 		>
 			×
@@ -106,25 +152,77 @@ const mobileNavItems: NavItem[] = [
 				<a
 					href={item.href}
 					data-mobile-nav-link
-					class="font-['Iosevka_Charon_Mono',monospace] text-xl leading-normal font-normal text-white transition-opacity hover:opacity-60"
+					class="font-['Iosevka_Charon_Mono',monospace] text-[20px] leading-normal font-normal text-white transition-opacity hover:opacity-60"
 				>
 					{item.label}
 				</a>
 			))
 		}
+		<div
+			role="group"
+			aria-label="Language"
+			class="mt-1 inline-flex w-fit items-center rounded-full border border-white/25 bg-white/10 p-0.5 font-['Iosevka_Charon_Mono',monospace] text-[13px] font-bold"
+		>
+			<a
+				href={enHref}
+				aria-label="English"
+				aria-current={lang === 'en' ? 'page' : undefined}
+				data-astro-prefetch="load"
+				data-lang-toggle
+				data-mobile-nav-link
+				class:list={[
+					'rounded-full px-3 py-1 transition-colors duration-100',
+					lang === 'en' ? 'bg-[#FDF0D5] text-[#142334]' : 'text-white/80 hover:text-white',
+				]}
+			>
+				EN
+			</a>
+			<a
+				href={esHref}
+				aria-label="Español"
+				aria-current={lang === 'es' ? 'page' : undefined}
+				data-astro-prefetch="load"
+				data-lang-toggle
+				data-mobile-nav-link
+				class:list={[
+					'rounded-full px-3 py-1 transition-colors duration-100',
+					lang === 'es' ? 'bg-[#FDF0D5] text-[#142334]' : 'text-white/80 hover:text-white',
+				]}
+			>
+				ES
+			</a>
+		</div>
 	</div>
 
-	<div class="mt-auto flex items-center gap-2 border-t border-white/10 pt-4" data-name="mobile-location">
-		<img
-			src="/assets/location-pin.svg"
-			alt=""
-			width="14"
-			height="20"
-			class="block h-[14px] w-[10px] shrink-0 brightness-0 invert"
-		/>
-		<span class="font-['Iosevka_Charon_Mono',monospace] text-[13px] leading-normal font-normal text-white/85">
-			La Paz, B.C.S, México
-		</span>
+	<div class="mt-auto flex flex-col gap-3">
+		<a
+			href="/assets/CV_JesusDanielAguileraSanchez.pdf"
+			download="CV_JesusDanielAguileraSanchez.pdf"
+			data-astro-prefetch="false"
+			data-mobile-nav-link
+			class="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-[8px] bg-[#FDF0D5] px-4 py-2.5 font-['Iosevka_Charon_Mono',monospace] text-[14px] font-bold text-[#142334] transition-opacity hover:opacity-90"
+			data-name="mobile-download-cv"
+		>
+			<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="size-4 shrink-0" aria-hidden="true">
+				<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+				<polyline points="7 10 12 15 17 10" />
+				<line x1="12" x2="12" y1="15" y2="3" />
+			</svg>
+			<span>{t.downloadCv}</span>
+		</a>
+
+		<div class="flex items-center gap-2 border-t border-white/10 pt-4" data-name="mobile-location">
+			<img
+				src="/assets/location-pin.svg"
+				alt=""
+				width="14"
+				height="20"
+				class="block h-[14px] w-[10px] shrink-0 brightness-0 invert"
+			/>
+			<span class="font-['Iosevka_Charon_Mono',monospace] text-[13px] leading-normal font-normal text-white/85">
+				La Paz, B.C.S, México
+			</span>
+		</div>
 	</div>
 </nav>
 
@@ -167,4 +265,105 @@ const mobileNavItems: NavItem[] = [
 
 		document.addEventListener('astro:before-swap', () => setMenuOpen(false));
 	}
+
+	let activeScrollRaf = 0;
+
+	function easeInOutCubic(t: number) {
+		return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+	}
+
+	function cancelActiveScroll() {
+		if (activeScrollRaf) {
+			cancelAnimationFrame(activeScrollRaf);
+			activeScrollRaf = 0;
+		}
+	}
+
+	window.addEventListener('wheel', cancelActiveScroll, { passive: true });
+	window.addEventListener('touchstart', cancelActiveScroll, { passive: true });
+
+	function smoothScrollToY(targetY: number) {
+		cancelActiveScroll();
+		const startY = window.scrollY;
+		const distance = targetY - startY;
+		if (Math.abs(distance) < 2) return;
+
+		const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		if (prefersReducedMotion) {
+			window.scrollTo(0, targetY);
+			return;
+		}
+
+		// Longer distances get more time so the motion stays readable
+		const duration = Math.min(1200, Math.max(600, Math.abs(distance) * 0.6));
+
+		const startTime = performance.now();
+		function step(now: number) {
+			const elapsed = now - startTime;
+			const progress = Math.min(elapsed / duration, 1);
+			const eased = easeInOutCubic(progress);
+			window.scrollTo(0, startY + distance * eased);
+			if (progress < 1) {
+				activeScrollRaf = requestAnimationFrame(step);
+			} else {
+				activeScrollRaf = 0;
+			}
+		}
+		activeScrollRaf = requestAnimationFrame(step);
+	}
+
+	function scrollToSectionHash(hash: string) {
+		if (!hash || !hash.startsWith('#')) return false;
+		const target = document.getElementById(hash.slice(1));
+		if (!target) return false;
+		const header = document.querySelector<HTMLElement>('header[data-name="nav-bar"]');
+		const offset = (header?.offsetHeight ?? 56) + 8;
+		const targetY = Math.max(0, target.getBoundingClientRect().top + window.scrollY - offset);
+		smoothScrollToY(targetY);
+		return true;
+	}
+
+	// Capture phase so this runs before Astro's ClientRouter, which would otherwise do an instant hash jump
+	document.addEventListener(
+		'click',
+		(e) => {
+			const link = (e.target as HTMLElement | null)?.closest<HTMLAnchorElement>(
+				'a[href^="/#"], a[href^="/es/#"]',
+			);
+			if (!link) return;
+
+			const url = new URL(link.href, window.location.origin);
+			const currentPath = window.location.pathname.replace(/\/+$/, '') || '/';
+			const targetPath = url.pathname.replace(/\/+$/, '') || '/';
+			if (currentPath === targetPath && url.hash) {
+				e.preventDefault();
+				e.stopPropagation();
+				setMenuOpen(false);
+				if (scrollToSectionHash(url.hash)) {
+					history.pushState(null, '', url.hash);
+				}
+			}
+		},
+		true,
+	);
+
+	document.addEventListener('click', (e) => {
+		const toggle = (e.target as HTMLElement | null)?.closest<HTMLAnchorElement>('[data-lang-toggle]');
+		if (!toggle) return;
+		const group = toggle.closest('[role="group"]');
+		if (!group) return;
+		group.querySelectorAll<HTMLAnchorElement>('[data-lang-toggle]').forEach((item) => {
+			const isTarget = item === toggle;
+			item.classList.toggle('bg-[#FDF0D5]', isTarget);
+			item.classList.toggle('text-[#142334]', isTarget);
+			item.classList.toggle('text-white/80', !isTarget);
+		});
+	});
+
+	document.addEventListener('astro:page-load', () => {
+		const path = window.location.pathname.replace(/\/+$/, '') || '/';
+		if ((path === '/' || path === '/es') && window.location.hash) {
+			requestAnimationFrame(() => scrollToSectionHash(window.location.hash));
+		}
+	});
 </script>

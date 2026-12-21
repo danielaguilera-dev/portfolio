@@ -1,0 +1,375 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { translations, type Locale } from '../i18n/translations';
+
+interface Props {
+	lang?: Locale;
+}
+
+const { lang = 'en' } = Astro.props;
+const t = translations[lang].projectsPage;
+const seo = translations[lang].seo;
+const projects = t.items;
+const homeHref = lang === 'es' ? '/es/' : '/';
+const pageUrl = lang === 'es' ? 'https://danielaguilera.dev/es/projects/' : 'https://danielaguilera.dev/projects/';
+
+const projectsJsonLd = {
+	'@context': 'https://schema.org',
+	'@type': 'CollectionPage',
+	name: seo.projectsTitle,
+	url: pageUrl,
+	inLanguage: lang,
+	description: seo.projectsDescription,
+	mainEntity: {
+		'@type': 'ItemList',
+		itemListElement: projects.map((project, index) => ({
+			'@type': 'ListItem',
+			position: index + 1,
+			name: project.title,
+			description: project.description,
+			...(project.repoUrl ? { url: project.repoUrl } : {}),
+		})),
+	},
+};
+---
+
+<Layout
+	lang={lang}
+	title={seo.projectsTitle}
+	description={seo.projectsDescription}
+	jsonLd={projectsJsonLd}
+>
+	<main class="mx-auto w-full max-w-5xl flex-1 px-[18px] pt-8 pb-28 sm:px-6 sm:pt-12 sm:pb-44">
+		<div class="mb-6 flex items-center justify-between gap-4 sm:mb-8">
+			<h1 class="font-['Iosevka_Charon_Mono',monospace] text-[24px] leading-tight font-bold text-black sm:text-[30px]">
+				{t.heading}
+			</h1>
+			<a
+				href={homeHref}
+				class="font-['Iosevka_Charon_Mono',monospace] text-[13px] font-bold text-[#142334] underline decoration-[#142334]/40 underline-offset-4 transition-opacity hover:opacity-70 sm:text-[14px]"
+			>
+				{t.back}
+			</a>
+		</div>
+
+		<div class="grid grid-cols-1 items-stretch gap-4 sm:auto-rows-fr sm:grid-cols-2 sm:gap-5">
+			{
+				projects.map((project, index) => {
+					const isSelected = index === 0;
+					return (
+					<div class="relative h-full sm:min-h-[340px]">
+					<article
+						data-project-card
+						data-selected={isSelected ? 'true' : 'false'}
+						tabindex={0}
+						aria-expanded={project.previewImg ? (isSelected ? 'true' : 'false') : undefined}
+						class:list={[
+							'flex min-h-full cursor-pointer flex-col justify-between gap-3 rounded-[14px] p-4 transition-[background-color,border-color,color,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] sm:absolute sm:inset-x-0 sm:top-0 sm:p-5',
+							isSelected
+								? 'z-20 bg-[#142334] text-white shadow-2xl'
+								: 'z-0 border-2 border-[#142334] bg-[#F9F6EE] text-black hover:bg-[#142334]/5',
+						]}
+					>
+						<div class="flex flex-col gap-2">
+							<div class="flex items-start justify-between gap-2">
+								<span
+									data-card-category
+									class:list={[
+										"font-['Iosevka_Charon_Mono',monospace] text-[11px] font-bold tracking-[0.04em] uppercase",
+										isSelected ? 'text-white/75' : 'text-[#46494c]',
+									]}
+								>
+									{project.category}
+								</span>
+								{project.previewImg && (
+									<button
+										type="button"
+										data-close-preview
+										aria-label={`${t.closeProjectPrefix} ${project.title}`}
+										class:list={[
+											"size-7 shrink-0 cursor-pointer items-center justify-center rounded-full bg-white/15 font-['Iosevka_Charon_Mono',monospace] text-[16px] leading-none text-white transition-colors hover:bg-white/25",
+											isSelected ? 'flex' : 'hidden',
+										]}
+									>
+										×
+									</button>
+								)}
+							</div>
+							<h2 class="font-['Iosevka_Charon_Mono',monospace] text-[17px] leading-tight font-bold sm:text-[19px]">
+								{project.title}
+							</h2>
+							<p
+								data-card-desc
+								class:list={[
+									"font-['Inter',sans-serif] text-[12px] leading-[1.45] sm:text-[13px]",
+									isSelected ? 'text-white/90' : 'text-[#46494c]',
+								]}
+							>
+								{project.description}
+							</p>
+						</div>
+
+						{project.previewImg && (
+							<div
+								data-inline-preview
+								data-skeleton-box
+								class="h-[130px] overflow-hidden rounded-[10px] transition-[height] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+							>
+								<img
+									src={project.previewImg}
+									alt={project.title}
+									data-expand-lightbox
+									data-lightbox-title={project.title}
+									loading="lazy"
+									decoding="async"
+									class="block h-full w-full cursor-zoom-in rounded-[10px] object-cover"
+								/>
+							</div>
+						)}
+
+						<div class="flex flex-wrap items-center justify-between gap-2">
+								<div class="flex flex-wrap gap-1.5">
+									{project.stack.map((tech) => (
+										<span
+											data-card-chip
+											class:list={[
+												"rounded-[5px] px-2 py-0.5 font-['Iosevka_Charon_Mono',monospace] text-[11px] font-bold",
+												isSelected
+													? 'bg-white/15 text-white'
+													: 'bg-[#d9d9d9] text-[#46494c]',
+											]}
+										>
+											{tech}
+										</span>
+									))}
+								</div>
+								{project.repoUrl && (
+									<a
+										href={project.repoUrl}
+										target="_blank"
+										rel="noopener noreferrer"
+										data-stop-preview
+										data-card-repo
+										class:list={[
+											"inline-flex items-center gap-1 font-['Iosevka_Charon_Mono',monospace] text-[12px] font-bold underline underline-offset-4 transition-opacity hover:opacity-70",
+											isSelected
+												? 'text-white decoration-white/40'
+												: 'text-[#142334] decoration-[#142334]/40',
+										]}
+									>
+										<img
+											src="/assets/github.svg"
+											alt=""
+											width="15"
+											height="15"
+											data-card-repo-icon
+											class:list={['block size-[15px]', isSelected && 'brightness-0 invert']}
+										/>
+										<span>GitHub</span>
+									</a>
+								)}
+							</div>
+					</article>
+					</div>
+					);
+				})
+			}
+		</div>
+	</main>
+
+	<!-- Lightbox modal when tapping expanded image -->
+	<div
+		id="project-preview-modal"
+		role="dialog"
+		aria-modal="true"
+		aria-labelledby="project-preview-title"
+		class="pointer-events-none fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 opacity-0 transition-opacity duration-200"
+	>
+		<div class="relative w-full max-w-4xl overflow-hidden rounded-[14px] bg-[#F9F6EE] p-3 shadow-2xl sm:p-4">
+			<div class="mb-2 flex items-center justify-between gap-3">
+				<h2
+					id="project-preview-title"
+					class="font-['Iosevka_Charon_Mono',monospace] text-[15px] font-bold text-[#142334] sm:text-[17px]"
+				></h2>
+				<button
+					id="project-preview-close"
+					type="button"
+					aria-label={t.closePreview}
+					class="flex size-8 cursor-pointer items-center justify-center rounded font-['Iosevka_Charon_Mono',monospace] text-[20px] leading-none text-[#142334] transition-opacity hover:opacity-70"
+				>
+					×
+				</button>
+			</div>
+			<img
+				id="project-preview-img"
+				src=""
+				alt=""
+				class="block max-h-[80dvh] w-full rounded-[10px] object-contain"
+			/>
+		</div>
+	</div>
+</Layout>
+
+<script>
+	function initProjectsPage() {
+		const modal = document.getElementById('project-preview-modal');
+		if (!modal || modal.dataset.initialized === 'true') return;
+		modal.dataset.initialized = 'true';
+
+		const modalImg = document.getElementById('project-preview-img') as HTMLImageElement | null;
+	const modalTitle = document.getElementById('project-preview-title');
+	const closeBtn = document.getElementById('project-preview-close');
+
+	function openLightbox(src: string, title: string) {
+		if (!modal || !modalImg || !modalTitle) return;
+		modalImg.src = src;
+		modalImg.alt = title;
+		modalTitle.textContent = title;
+		modal.classList.remove('pointer-events-none', 'opacity-0');
+		modal.classList.add('opacity-100');
+	}
+
+	function closeLightbox() {
+		if (!modal) return;
+		modal.classList.add('pointer-events-none', 'opacity-0');
+		modal.classList.remove('opacity-100');
+	}
+
+	const projectCards = Array.from(document.querySelectorAll<HTMLElement>('[data-project-card]'));
+
+	function setCardSelected(card: HTMLElement, selected: boolean) {
+		card.setAttribute('data-selected', String(selected));
+		card.classList.toggle('z-20', selected);
+		card.classList.toggle('shadow-2xl', selected);
+		card.classList.toggle('z-0', !selected);
+		card.classList.toggle('bg-[#142334]', selected);
+		card.classList.toggle('text-white', selected);
+		card.classList.toggle('border-2', !selected);
+		card.classList.toggle('border-[#142334]', !selected);
+		card.classList.toggle('bg-[#F9F6EE]', !selected);
+		card.classList.toggle('text-black', !selected);
+		card.classList.toggle('hover:bg-[#142334]/5', !selected);
+
+		const category = card.querySelector<HTMLElement>('[data-card-category]');
+		category?.classList.toggle('text-white/75', selected);
+		category?.classList.toggle('text-[#46494c]', !selected);
+
+		const desc = card.querySelector<HTMLElement>('[data-card-desc]');
+		desc?.classList.toggle('text-white/90', selected);
+		desc?.classList.toggle('text-[#46494c]', !selected);
+
+		card.querySelectorAll<HTMLElement>('[data-card-chip]').forEach((chip) => {
+			chip.classList.toggle('bg-white/15', selected);
+			chip.classList.toggle('text-white', selected);
+			chip.classList.toggle('bg-[#d9d9d9]', !selected);
+			chip.classList.toggle('text-[#46494c]', !selected);
+		});
+
+		const repo = card.querySelector<HTMLElement>('[data-card-repo]');
+		if (repo) {
+			repo.classList.toggle('text-white', selected);
+			repo.classList.toggle('decoration-white/40', selected);
+			repo.classList.toggle('text-[#142334]', !selected);
+			repo.classList.toggle('decoration-[#142334]/40', !selected);
+		}
+		const repoIcon = card.querySelector<HTMLElement>('[data-card-repo-icon]');
+		repoIcon?.classList.toggle('brightness-0', selected);
+		repoIcon?.classList.toggle('invert', selected);
+
+		const closePreviewBtn = card.querySelector<HTMLElement>('[data-close-preview]');
+		if (closePreviewBtn) {
+			closePreviewBtn.classList.toggle('flex', selected);
+			closePreviewBtn.classList.toggle('hidden', !selected);
+		}
+
+		const preview = card.querySelector<HTMLElement>('[data-inline-preview]');
+		const previewImg = card.querySelector<HTMLImageElement>('[data-expand-lightbox]');
+		if (preview && previewImg) {
+			card.setAttribute('aria-expanded', String(selected));
+			if (selected) {
+				const applyExpandedHeight = () => {
+					const width = preview.clientWidth || previewImg.clientWidth;
+					if (width && previewImg.naturalWidth && previewImg.naturalHeight) {
+						const targetHeight = Math.round((width * previewImg.naturalHeight) / previewImg.naturalWidth);
+						previewImg.classList.remove('h-full', 'object-cover');
+						previewImg.classList.add('h-auto');
+						preview.style.height = `${preview.getBoundingClientRect().height || 130}px`;
+						requestAnimationFrame(() => {
+							preview.style.height = `${targetHeight}px`;
+						});
+					} else {
+						previewImg.classList.remove('h-full', 'object-cover');
+						previewImg.classList.add('h-auto');
+						preview.style.height = 'auto';
+					}
+				};
+				if (previewImg.complete && previewImg.naturalWidth) {
+					applyExpandedHeight();
+				} else {
+					previewImg.addEventListener('load', applyExpandedHeight, { once: true });
+				}
+			} else {
+				const currentHeight = preview.getBoundingClientRect().height;
+				preview.style.height = `${currentHeight}px`;
+				requestAnimationFrame(() => {
+					preview.style.height = '130px';
+				});
+				const onTransitionEnd = (ev: TransitionEvent) => {
+					if (ev.propertyName !== 'height') return;
+					if (card.getAttribute('data-selected') !== 'true') {
+						previewImg.classList.remove('h-auto');
+						previewImg.classList.add('h-full', 'object-cover');
+					}
+					preview.removeEventListener('transitionend', onTransitionEnd);
+				};
+				preview.addEventListener('transitionend', onTransitionEnd);
+			}
+		}
+	}
+
+	function selectCard(targetCard: HTMLElement) {
+		const isAlreadySelected = targetCard.getAttribute('data-selected') === 'true';
+		projectCards.forEach((card) => {
+			setCardSelected(card, !isAlreadySelected && card === targetCard);
+		});
+	}
+
+	projectCards.forEach((card) => {
+		card.addEventListener('click', (e) => {
+			const target = e.target as HTMLElement;
+			if (target.closest('[data-close-preview]')) {
+				e.stopPropagation();
+				setCardSelected(card, false);
+				return;
+			}
+			if (target.closest('[data-stop-preview]') || target.closest('[data-expand-lightbox]')) return;
+			selectCard(card);
+		});
+
+		card.addEventListener('keydown', (e) => {
+			if (e.key === 'Enter' || e.key === ' ') {
+				e.preventDefault();
+				selectCard(card);
+			}
+		});
+	});
+
+	document.querySelectorAll<HTMLImageElement>('[data-expand-lightbox]').forEach((img) => {
+		img.addEventListener('click', (e) => {
+			e.stopPropagation();
+			openLightbox(img.src, img.getAttribute('data-lightbox-title') ?? img.alt);
+		});
+	});
+
+	closeBtn?.addEventListener('click', closeLightbox);
+	modal?.addEventListener('click', (e) => {
+		if (e.target === modal) closeLightbox();
+	});
+	document.addEventListener('keydown', (e) => {
+		if (e.key === 'Escape') closeLightbox();
+	});
+	document.addEventListener('astro:before-swap', closeLightbox);
+	}
+
+	document.addEventListener('astro:page-load', initProjectsPage);
+</script>

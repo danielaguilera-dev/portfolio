@@ -1,24 +1,31 @@
 ---
+import { translations, type Locale } from '../i18n/translations';
+
+interface Props {
+	lang?: Locale;
+}
+
+const { lang = 'en' } = Astro.props;
+const t = translations[lang].hero;
 const CONTACT_EMAIL = 'jesusdanielaguilerasanchez@gmail.com';
-const WHATSAPP_URL =
-	'https://wa.me/526123484594?text=Hi%20Daniel%2C%20I%20saw%20your%20portfolio%20and%20wanted%20to%20connect.';
+const WHATSAPP_URL = t.whatsappUrl;
 ---
 
 <section
 	id="who-am-i"
-	class="mx-auto flex w-full max-w-5xl flex-col items-start gap-4 px-[18px] pt-14 pb-1 min-[400px]:max-md:flex-row min-[400px]:max-md:gap-[6px] min-[400px]:max-md:pt-10 md:gap-8 md:px-6 md:pt-16 md:pb-4 lg:pt-[68px]"
+	class="mx-auto flex w-full max-w-5xl flex-col items-start gap-4 px-[18px] pt-14 pb-1 md:gap-8 md:px-6 md:pt-16 md:pb-4 lg:pt-[68px]"
 	data-node-id="218:39"
 	data-name="profile-area"
 >
 	<!-- Left / Banner column: Profile card -->
-	<div class="flex w-full shrink-0 flex-col min-[400px]:max-md:w-auto">
+	<div class="flex w-full shrink-0 flex-col">
 		<div
-			class="relative aspect-[229/227] w-full rounded-[10px] bg-[#145484] min-[400px]:max-md:aspect-auto min-[400px]:max-md:h-[227px] min-[400px]:max-md:w-[229px] md:aspect-auto md:h-[330px] md:w-full lg:h-[380px]"
+			class="relative aspect-[229/227] w-full rounded-[10px] bg-[#145484] md:aspect-auto md:h-[330px] md:w-full lg:h-[380px]"
 			data-node-id="145:61"
 			data-name="pic-area"
 		>
 			<div
-				class="pointer-events-none absolute bottom-0 left-0 h-[115.42%] w-[68.12%] overflow-hidden rounded-[10px] min-[400px]:max-md:h-[262px] min-[400px]:max-md:w-[156px] md:h-[381px] md:w-[227px] lg:h-[439px] lg:w-[261px]"
+				class="pointer-events-none absolute bottom-0 left-0 h-[115.42%] w-[68.12%] overflow-hidden rounded-[10px] md:h-[381px] md:w-[227px] lg:h-[439px] lg:w-[261px]"
 				data-node-id="216:4"
 				data-name="profilepic"
 			>
@@ -35,36 +42,37 @@ const WHATSAPP_URL =
 				/>
 			</div>
 
-			<!-- Mobile (<400px) & Desktop (md+) Role title inside pic-area at right side of picture -->
+			<!-- Role title inside pic-area at right side of picture -->
 			<h1
-				class="absolute top-3 right-[10px] z-10 flex flex-col items-end text-right font-['Iosevka_Charon_Mono',monospace] text-[clamp(18px,5.4vw,22px)] leading-[1.35] font-bold text-white min-[400px]:max-md:hidden md:top-6 md:right-6 md:text-[38px] lg:text-[48px]"
+				class="absolute top-3 right-[10px] z-10 flex flex-col items-end text-right font-['Iosevka_Charon_Mono',monospace] text-[clamp(22px,6.2vw,28px)] leading-[1.35] font-bold text-white md:top-6 md:right-6 md:text-[38px] lg:text-[48px]"
 			>
+				<span class="sr-only">{t.srPrefix}</span>
 				<span class="mb-[3px] block w-fit bg-[#142334] px-1 md:mb-1 md:px-2">
-					SOFTWARE
+					{t.roleLine1}
 				</span>
 				<span class="mb-[3px] block w-fit bg-[#142334] px-1 md:mb-1 md:px-2">
-					DEVELOPER
+					{t.roleLine2}
 				</span>
 				<span class="block w-fit">
-					<span class="text-white">AND </span><span class="bg-[#142334] px-1 md:px-2">DESIGNER</span>
+					<span class="text-white">{t.roleAnd}</span><span class="bg-[#142334] px-1 md:px-2">{t.roleLine3}</span>
 				</span>
 			</h1>
 
 			<div
-				class="absolute right-[10px] bottom-[10px] z-10 flex flex-col items-stretch gap-2.5 min-[400px]:max-md:items-center min-[400px]:max-md:gap-[8px] md:right-6 md:bottom-5 md:flex-row-reverse md:items-center md:gap-6"
+				class="absolute right-[10px] bottom-[10px] z-10 flex flex-col items-stretch gap-2.5 md:right-6 md:bottom-5 md:flex-row-reverse md:items-center md:gap-6"
 			>
 				<a
 					href={WHATSAPP_URL}
 					target="_blank"
 					rel="noopener noreferrer"
-					class="inline-flex w-full items-center justify-center rounded-[8px] bg-[#FDF0D5] px-2 py-2 font-['Iosevka_Charon_Mono',monospace] text-[0.875rem] font-semibold whitespace-nowrap text-[#142334] transition-opacity hover:opacity-90 min-[400px]:max-md:hidden md:min-h-[44px] md:w-auto md:rounded-[10px] md:px-6 md:py-2.5 md:text-lg lg:text-xl"
+					class="inline-flex w-full items-center justify-center rounded-[8px] bg-[#FDF0D5] px-2 py-2 font-['Iosevka_Charon_Mono',monospace] text-[12px] font-bold whitespace-nowrap text-[#142334] transition-opacity hover:opacity-90 md:min-h-[44px] md:w-auto md:rounded-[10px] md:px-6 md:py-2.5 md:text-lg md:font-semibold lg:text-xl"
 					data-name="mobile-contact-me-cta"
 				>
-					Contact me
+					{t.contactMe}
 				</a>
 
 				<div
-					class="flex flex-row items-center gap-[10px] min-[400px]:max-md:flex-col min-[400px]:max-md:gap-[8px] md:gap-5 lg:gap-6"
+					class="flex flex-row items-center gap-[11px] min-[400px]:gap-[12px] md:gap-5 lg:gap-6"
 					data-node-id="218:40"
 					data-name="social"
 				>
@@ -74,7 +82,7 @@ const WHATSAPP_URL =
 					rel="noopener noreferrer"
 					aria-label="GitHub"
 					title="GitHub"
-					class="block size-[20px] transition-opacity hover:opacity-70 md:size-[38px] lg:size-[44px]"
+					class="block size-[23px] transition-opacity hover:opacity-70 min-[400px]:size-[26px] md:size-[38px] lg:size-[44px]"
 					data-node-id="161:138"
 					data-name="github"
 				>
@@ -86,7 +94,7 @@ const WHATSAPP_URL =
 					rel="noopener noreferrer"
 					aria-label="LinkedIn"
 					title="LinkedIn"
-					class="block size-[20px] transition-opacity hover:opacity-70 md:size-[38px] lg:size-[44px]"
+					class="block size-[23px] transition-opacity hover:opacity-70 min-[400px]:size-[26px] md:size-[38px] lg:size-[44px]"
 					data-node-id="161:140"
 					data-name="linked-n"
 				>
@@ -98,7 +106,7 @@ const WHATSAPP_URL =
 					rel="noopener noreferrer"
 					aria-label="WhatsApp"
 					title="WhatsApp"
-					class="block size-[20px] text-white transition-opacity hover:opacity-70 md:size-[38px] lg:size-[44px]"
+					class="block size-[23px] text-white transition-opacity hover:opacity-70 min-[400px]:size-[26px] md:size-[38px] lg:size-[44px]"
 					data-name="whatsapp"
 				>
 					<svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" class="block size-full">
@@ -106,10 +114,10 @@ const WHATSAPP_URL =
 					</svg>
 				</a>
 				<a
-					href={`mailto:${CONTACT_EMAIL}?subject=Project%20inquiry%20%E2%80%94%20danielaguilera.dev`}
+					href={`mailto:${CONTACT_EMAIL}?subject=${t.emailSubject}`}
 					aria-label="Email"
 					title="Email"
-					class="block size-[20px] text-white transition-opacity hover:opacity-70 md:size-[38px] lg:size-[44px]"
+					class="block size-[23px] text-white transition-opacity hover:opacity-70 min-[400px]:size-[26px] md:size-[38px] lg:size-[44px]"
 					data-name="email"
 				>
 					<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="block size-full">
@@ -122,22 +130,8 @@ const WHATSAPP_URL =
 		</div>
 	</div>
 
-	<!-- Right / Bottom column: Role (400px–767px) & Bio (+ Verified Google developer on md+) -->
-	<div class="flex w-full min-w-0 flex-1 flex-col justify-between gap-3 min-[400px]:max-md:min-h-[227px] min-[400px]:max-md:w-auto min-[400px]:max-md:gap-2 md:flex-row md:items-center md:gap-5">
-		<h1
-			class="mt-[1px] hidden font-['Iosevka_Charon_Mono',monospace] text-[clamp(19px,5.2vw,24px)] leading-[1.35] font-bold text-white min-[400px]:max-md:block"
-			data-node-id="145:74"
-		>
-			<span class="mb-[3px] block w-fit bg-[#142334] px-1 sm:mb-0 sm:inline">
-				SOFTWARE
-			</span>
-			<span class="mb-[3px] block w-fit sm:mb-0 sm:inline">
-				<span class="bg-[#142334] px-1">DEVELOPER</span><span class="text-[#142334]"> AND</span>
-			</span>
-			<span class="block w-fit bg-[#142334] px-1">
-				DESIGNER
-			</span>
-		</h1>
+	<!-- Bottom column: Bio (+ Verified Google developer on md+) -->
+	<div class="flex w-full min-w-0 flex-1 flex-col justify-between gap-3 md:flex-row md:items-center md:gap-5">
 
 		<!-- Desktop (md+) Verified Google developer badge at left edge, matching Specere demo video width -->
 		<div class="@container hidden shrink-0 flex-col items-center justify-center gap-2 text-center md:flex md:w-[calc(clamp(480px,68dvh,640px)*576/1328)] lg:w-[calc(clamp(540px,72dvh,680px)*576/1328)]" data-name="desktop-verified-developer">
@@ -147,7 +141,7 @@ const WHATSAPP_URL =
 			</svg>
 			<div class="flex w-full items-center justify-center gap-[2cqi]">
 				<span class="font-['Iosevka_Charon_Mono',monospace] text-[5.8cqi] leading-none font-bold whitespace-nowrap text-[#142334]">
-					Verified Google developer
+					{t.verified}
 				</span>
 				<span class="inline-flex size-[8cqi] shrink-0 items-center justify-center rounded-full bg-[#16A34A] text-white" aria-hidden="true">
 					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="size-[4.6cqi]">
@@ -158,10 +152,10 @@ const WHATSAPP_URL =
 		</div>
 
 		<p
-			class="w-full font-['Inter',sans-serif] text-base leading-normal font-normal tracking-[0.01em] text-black md:flex-1 md:text-lg lg:text-xl lg:leading-relaxed"
+			class="w-full font-['Inter',sans-serif] text-[14px] leading-[1.45] font-normal tracking-[0.01em] text-black min-[400px]:text-[17px] min-[400px]:leading-normal md:flex-1 md:text-lg lg:text-xl lg:leading-relaxed"
 			data-node-id="145:88"
 		>
-			Full-stack developer &amp; designer crafting reliable financial systems, brand identities, and user-centered digital products.
+			{t.bio}
 		</p>
 	</div>
 </section>

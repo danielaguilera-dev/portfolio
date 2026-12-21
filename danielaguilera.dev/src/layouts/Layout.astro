@@ -5,32 +5,79 @@ import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 import MediaLightbox from '../components/MediaLightbox.astro';
 
+import type { Locale } from '../i18n/translations';
+
 interface Props {
 	title?: string;
 	description?: string;
-	lang?: string;
+	lang?: Locale;
+	image?: string;
+	noindex?: boolean;
+	jsonLd?: Record<string, unknown>;
 }
 
 const {
-	title = 'Daniel Aguilera — Portafolio',
-	description = 'Portafolio personal de Daniel Aguilera.',
-	lang = 'es',
+	title = 'Daniel Aguilera — Portfolio',
+	description = 'Full-stack developer & designer crafting reliable financial systems, brand identities, and user-centered digital products.',
+	lang = 'en',
+	image = '/assets/og-image.png',
+	noindex = false,
+	jsonLd,
 } = Astro.props;
+
+const rawPath = Astro.url.pathname;
+const normalizedPath = rawPath.replace(/^\/es(?=\/|$)/, '') || '/';
+const enPath = normalizedPath;
+const esPath = normalizedPath === '/' ? '/es/' : `/es${normalizedPath}`;
+
+const canonicalURL = Astro.site ? new URL(rawPath, Astro.site) : Astro.url;
+const enURL = Astro.site ? new URL(enPath, Astro.site) : enPath;
+const esURL = Astro.site ? new URL(esPath, Astro.site) : esPath;
+const ogImageURL = Astro.site ? new URL(image, Astro.site) : image;
+const ogLocale = lang === 'es' ? 'es_MX' : 'en_US';
+const ogLocaleAlternate = lang === 'es' ? 'en_US' : 'es_MX';
 ---
 
 <!doctype html>
-<html lang={lang} class="scroll-pt-16">
+<html lang={lang} translate="yes" class="scroll-pt-16">
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<meta name="description" content={description} />
 		<meta name="generator" content={Astro.generator} />
+		{noindex && <meta name="robots" content="noindex, nofollow" />}
+		<link rel="canonical" href={canonicalURL} />
+		{!noindex && (
+			<>
+				<link rel="alternate" hreflang="en" href={enURL} />
+				<link rel="alternate" hreflang="es" href={esURL} />
+				<link rel="alternate" hreflang="x-default" href={enURL} />
+			</>
+		)}
+
+		<!-- Open Graph -->
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content={canonicalURL} />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:image" content={ogImageURL} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:locale" content={ogLocale} />
+		<meta property="og:locale:alternate" content={ogLocaleAlternate} />
+
+		<!-- Twitter Card -->
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={ogImageURL} />
+		{jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link
-			href="https://fonts.googleapis.com/css2?family=Inter:wght@400&family=Iosevka+Charon+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@800&display=swap"
+			href="https://fonts.googleapis.com/css2?family=Inter:wght@400&family=Iosevka+Charon+Mono:wght@400;500;700&display=swap"
 			rel="stylesheet"
 		/>
 		<title>{title}</title>
@@ -42,9 +89,9 @@ const {
 			aria-hidden="true"
 			class="pointer-events-none fixed top-0 left-0 z-50 h-[3px] w-0 bg-[#F68516] opacity-0 transition-[width,opacity] duration-200 ease-out"
 		></div>
-		<Navbar transition:persist />
+		<Navbar lang={lang} transition:persist={`navbar-${lang}`} />
 		<slot />
-		<Footer transition:persist />
+		<Footer lang={lang} transition:persist={`footer-${lang}`} />
 		<MediaLightbox transition:persist />
 
 		<script>
@@ -70,16 +117,26 @@ const {
 
 			function initSkeletonMedia() {
 				const allBoxes = Array.from(document.querySelectorAll<HTMLElement>('[data-skeleton-box]'));
-				const visibleBoxes = allBoxes.filter((box) => !box.closest('[hidden]'));
+				const visibleImgBoxes = allBoxes.filter(
+					(box) => !box.closest('[hidden]') && Boolean(box.querySelector('img')),
+				);
+				const visibleVideoBoxes = allBoxes.filter(
+					(box) => !box.closest('[hidden]') && Boolean(box.querySelector('video')),
+				);
 				const hiddenBoxes = allBoxes.filter((box) => Boolean(box.closest('[hidden]')));
 
-				// Reveal all visible skeleton boxes together once all visible media is ready (or after 2.5s max)
+				// Reveal all visible image boxes together without waiting on video buffering
 				const timeout = new Promise<void>((resolve) => setTimeout(resolve, 2500));
 				Promise.race([
-					Promise.all(visibleBoxes.map(waitForBoxMedia)),
+					Promise.all(visibleImgBoxes.map(waitForBoxMedia)),
 					timeout,
 				]).then(() => {
-					visibleBoxes.forEach((box) => box.setAttribute('data-loaded', 'true'));
+					visibleImgBoxes.forEach((box) => box.setAttribute('data-loaded', 'true'));
+				});
+
+				// Reveal video independently as soon as first frame / poster is ready
+				visibleVideoBoxes.forEach((box) => {
+					waitForBoxMedia(box).then(() => box.setAttribute('data-loaded', 'true'));
 				});
 
 				// Keep hidden tab boxes synchronized per-panel when loaded

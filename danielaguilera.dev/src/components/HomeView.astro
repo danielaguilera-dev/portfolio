@@ -1,0 +1,111 @@
+---
+import Layout from '../layouts/Layout.astro';
+import HeroSection from './HeroSection.astro';
+import LastProjects from './LastProjects.astro';
+import ExperienceSection from './ExperienceSection.astro';
+import EducationSection from './EducationSection.astro';
+import TechStackSection from './TechStackSection.astro';
+import { translations, type Locale } from '../i18n/translations';
+
+interface Props {
+	lang?: Locale;
+}
+
+const { lang = 'en' } = Astro.props;
+const seo = translations[lang].seo;
+const pageUrl = lang === 'es' ? 'https://danielaguilera.dev/es/' : 'https://danielaguilera.dev/';
+
+const homeJsonLd = {
+	'@context': 'https://schema.org',
+	'@graph': [
+		{
+			'@type': 'Person',
+			'@id': 'https://danielaguilera.dev/#person',
+			name: 'Daniel Aguilera',
+			jobTitle:
+				lang === 'es'
+					? 'Desarrollador Full-Stack y Diseñador de Marca'
+					: 'Full-Stack Software Developer & Brand Designer',
+			url: pageUrl,
+			image: 'https://danielaguilera.dev/assets/profilepic.webp',
+			email: 'mailto:jesusdanielaguilerasanchez@gmail.com',
+			telephone: '+52-612-348-4594',
+			address: {
+				'@type': 'PostalAddress',
+				addressLocality: 'La Paz',
+				addressRegion: 'B.C.S.',
+				addressCountry: 'MX',
+			},
+			alumniOf: {
+				'@type': 'CollegeOrUniversity',
+				name: 'Universidad Autónoma de Baja California Sur',
+			},
+			knowsAbout: [
+				'Kotlin',
+				'Android Development',
+				'Java',
+				'Spring Boot',
+				'Astro',
+				'PostgreSQL',
+				'Supabase',
+				'Cloudflare',
+				'Brand Identity Design',
+			],
+			sameAs: [
+				'https://github.com/daniagsan',
+				'https://www.linkedin.com/in/daniagsan/',
+				'https://www.instagram.com/danielaguilera.dev/',
+				'https://www.tiktok.com/@danielaguilera.dev',
+			],
+		},
+		{
+			'@type': 'ProfessionalService',
+			'@id': 'https://danielaguilera.dev/#service',
+			name:
+				lang === 'es'
+					? 'Daniel Aguilera — Desarrollo de Software y Diseño de Marca'
+					: 'Daniel Aguilera — Software Development & Brand Design',
+			url: pageUrl,
+			inLanguage: lang,
+			image: 'https://danielaguilera.dev/assets/og-image.png',
+			telephone: '+52-612-348-4594',
+			email: 'mailto:jesusdanielaguilerasanchez@gmail.com',
+			address: {
+				'@type': 'PostalAddress',
+				addressLocality: 'La Paz',
+				addressRegion: 'B.C.S.',
+				addressCountry: 'MX',
+			},
+			areaServed: [
+				{ '@type': 'City', name: 'La Paz' },
+				{ '@type': 'State', name: 'Baja California Sur' },
+				{ '@type': 'Country', name: 'Mexico' },
+				{ '@type': 'Country', name: 'United States' },
+			],
+			availableLanguage: ['English', 'Spanish'],
+			provider: { '@id': 'https://danielaguilera.dev/#person' },
+		},
+		{
+			'@type': 'VideoObject',
+			name: lang === 'es' ? 'Specere — Demo de App Android' : 'Specere Android App Demo',
+			description:
+				lang === 'es'
+					? 'Demostración de Specere, aplicación móvil nativa en Android para comparar precios de supermercados y farmacias en tiempo real.'
+					: 'Demo of Specere, a native Android app built to compare local supermarket and pharmacy prices in real time.',
+			thumbnailUrl: 'https://danielaguilera.dev/assets/specere-poster.webp',
+			contentUrl: 'https://danielaguilera.dev/assets/specere_demo_video.mp4',
+			uploadDate: '2026-12-01T00:00:00-07:00',
+		},
+	],
+};
+---
+
+<Layout lang={lang} title={seo.homeTitle} description={seo.homeDescription} jsonLd={homeJsonLd}>
+	<main class="flex flex-1 flex-col justify-start">
+		<HeroSection lang={lang} />
+		<LastProjects lang={lang} />
+		<ExperienceSection lang={lang} />
+		<EducationSection lang={lang} />
+		<TechStackSection />
+	</main>
+</Layout>

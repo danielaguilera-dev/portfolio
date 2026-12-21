@@ -1,22 +1,13 @@
 ---
-interface EducationItem {
-	school: string;
-	degree: string;
-	period: string;
+import { translations, type Locale } from '../i18n/translations';
+
+interface Props {
+	lang?: Locale;
 }
 
-const educationItems: EducationItem[] = [
-	{
-		school: 'Universidad Autónoma de Baja California Sur',
-		degree: 'Licenciatura, Ciencias de la Comunicación',
-		period: 'ago. de 2019 – ago. de 2023',
-	},
-	{
-		school: 'Universidad Autónoma de Baja California Sur',
-		degree: 'Licenciatura, Ingeniería en Desarrollo de Software',
-		period: 'ago. de 2021 – ago. de 2026',
-	},
-];
+const { lang = 'en' } = Astro.props;
+const t = translations[lang].education;
+const educationItems = t.items;
 ---
 
 <section
@@ -25,7 +16,7 @@ const educationItems: EducationItem[] = [
 	data-name="education-area"
 >
 	<h2 class="mb-2 font-['Iosevka_Charon_Mono',monospace] text-[20px] leading-[26px] font-normal text-black sm:mb-3 sm:text-[22px]">
-		Education
+		{t.heading}
 	</h2>
 
 	<div class="grid grid-cols-1 items-stretch gap-3 min-[400px]:grid-cols-2 min-[400px]:gap-[14px] sm:gap-5">
@@ -33,14 +24,14 @@ const educationItems: EducationItem[] = [
 			educationItems.map((item) => (
 				<article class="flex flex-col justify-between gap-2.5 rounded-[14px] border-2 border-[#142334] p-3 sm:gap-3.5 sm:p-4">
 					<div class="flex flex-col gap-1.5">
-						<h3 class="font-['Iosevka_Charon_Mono',monospace] text-base leading-[1.35] font-bold text-black sm:text-lg md:text-xl">
+						<h3 class="font-['Iosevka_Charon_Mono',monospace] text-[14px] leading-[1.35] font-bold text-black sm:text-[16px] md:text-xl">
 							{item.degree}
 						</h3>
-						<p class="font-['Inter',sans-serif] text-[0.875rem] leading-normal font-normal text-[#46494c] sm:text-base">
+						<p class="font-['Inter',sans-serif] text-[12px] leading-[1.4] font-normal text-[#46494c] sm:text-[13px] md:text-base md:leading-normal">
 							{item.school}
 						</p>
 					</div>
-					<span class="font-['Iosevka_Charon_Mono',monospace] text-[0.8125rem] leading-snug font-normal text-[#46494c] min-[400px]:text-xs sm:text-sm md:text-[0.9375rem]">
+					<span class="font-['Iosevka_Charon_Mono',monospace] text-[11px] leading-snug font-normal text-[#46494c] min-[400px]:text-[12px] sm:text-[13px] md:text-[0.9375rem]">
 						{item.period}
 					</span>
 				</article>

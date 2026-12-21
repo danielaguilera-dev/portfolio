@@ -1,122 +1,13 @@
 ---
-interface GalleryPhoto {
-	src: string;
-	alt: string;
-	pages?: string[];
+import { translations, type Locale } from '../i18n/translations';
+
+interface Props {
+	lang?: Locale;
 }
 
-interface ExperienceItem {
-	id: string;
-	year: string;
-	title: string;
-	role: string;
-	period: string;
-	description: string;
-	highlightLabel: string;
-	highlights: string[];
-	stack: string[];
-	gallery?: {
-		row1?: GalleryPhoto;
-		row2?: GalleryPhoto[];
-	};
-}
-
-const ceadPages = Array.from(
-	{ length: 14 },
-	(_, i) => `/assets/CEaD_ManualdeIdentidad/CEaD_ManualdeIdentidad_page-${String(i + 1).padStart(4, '0')}.webp`,
-);
-
-const ddiePages = Array.from(
-	{ length: 20 },
-	(_, i) => `/assets/DDIE_ManualdeIDentidad/DDIE_ManualdeIDentidad_page-${String(i + 1).padStart(4, '0')}.webp`,
-);
-
-const experiences: ExperienceItem[] = [
-	{
-		id: 'exp-1',
-		year: '2022',
-		title: 'Diseñador de marca — Universidad Autónoma de Baja California Sur',
-		role: 'Diseñador de Marca',
-		period: '2022 · UABCS',
-		description:
-			'Diseño de identidad visual y manuales de marca institucionales para dependencias de la Universidad Autónoma de Baja California Sur.',
-		highlightLabel: 'Activities',
-		highlights: [
-			'Diseño de identidad visual y manual de identidad para CEaD (UABCS).',
-			'Desarrollo de sistema gráfico y manual de identidad para DDIE (UABCS).',
-		],
-		stack: ['Brand Design', 'Identity Manual', 'Illustrator', 'UABCS'],
-		gallery: {
-			row2: [
-				{
-					src: ceadPages[0],
-					alt: 'Manual de Identidad CEaD UABCS',
-					pages: ceadPages,
-				},
-				{
-					src: ddiePages[0],
-					alt: 'Manual de Identidad DDIE UABCS',
-					pages: ddiePages,
-				},
-			],
-		},
-	},
-	{
-		id: 'exp-2',
-		year: '2023',
-		title: 'Asistente y traductor personal — Programa de intercambio UABCS × Tottori',
-		role: 'Asistente y Traductor Personal',
-		period: 'Ago 2023 – Sept 2023 · 2 meses',
-		description:
-			'Brindar a los y las estudiantes de UABCS y la Universidad de Tottori herramientas para forjar la colaboración y trabajo en equipo.',
-		highlightLabel: 'Activities',
-		highlights: [
-			'Asistencia y traducción personal para estudiantes de UABCS y la Universidad de Tottori.',
-			'Herramientas para fortalecer la colaboración y el trabajo en equipo intercultural.',
-		],
-		stack: ['Translation', 'Collaboration', 'Teamwork', 'UABCS × Tottori'],
-		gallery: {
-			row1: { src: '/assets/lapaz.webp', alt: 'La Paz, BCS' },
-			row2: [
-				{ src: '/assets/certified.webp', alt: 'Program certificate' },
-				{ src: '/assets/final.webp', alt: 'Program closing group photo' },
-			],
-		},
-	},
-	{
-		id: 'exp-3',
-		year: '2024',
-		title: 'Supervisor de operaciones y calidad — Instituto Estatal Electoral, La Paz, B.C.S',
-		role: 'System Operations & QA Supervisor',
-		period: 'May 2024 – June 2024',
-		description:
-			'Supervisión operativa y verificación del sistema de votación electrónica durante el proceso electoral.',
-		highlightLabel: 'Activities',
-		highlights: [
-			'Supervisión completa de pruebas y simulacros para el sistema de votación electrónica, asegurando funcionamiento continuo del 100% y datos exactos durante jornadas de alta demanda.',
-			'Capacitación y acompañamiento a más de 30 personas del equipo operativo, estableciendo pasos claros que eliminaron errores de captura bajo tiempos límite estrictos.',
-		],
-		stack: ['QA Testing', 'Stress Testing', 'Operations', 'Training'],
-	},
-	{
-		id: 'exp-4',
-		year: '2025 - present',
-		title: 'Desarrollador full stack en sistemas financieros - Dirección General de Informática de B.C.S',
-		role: 'Java Microservices/Web Developer – JSP-Servlet Architecture',
-		period: 'February 2025 – Present',
-		description:
-			'Modernización de sistemas financieros y de recaudación para el Gobierno de Baja California Sur.',
-		highlightLabel: 'Activities',
-		highlights: [
-			'Participación en la migración y modernización del sistema financiero en Baja California Sur.',
-			'Desarrollo integral de nuevos módulos, conectando la operación interna con una experiencia clara para el usuario.',
-			'Creación de tableros de control y mapas interactivos en tiempo real para agilizar reportes y decisiones entre departamentos.',
-			'Definición de reglas de validación y resguardo de datos para evitar errores en miles de trámites y movimientos diarios.',
-		],
-		stack: ['Java', 'Maven', 'PostgreSQL', 'Spring Boot', 'Oracle', 'Bootstrap', 'JavaScript'],
-	},
-];
-
+const { lang = 'en' } = Astro.props;
+const t = translations[lang].experience;
+const experiences = t.items;
 const defaultIndex = experiences.length - 1;
 ---
 
@@ -130,14 +21,14 @@ const defaultIndex = experiences.length - 1;
 		class="mb-2 font-['Iosevka_Charon_Mono',monospace] text-[20px] leading-[26px] font-normal text-black sm:mb-3 sm:text-[22px]"
 		data-node-id="216:21"
 	>
-		Experience
+		{t.heading}
 	</h2>
 
 	<!-- Horizontal interactive timeline with year labels and progress track -->
 	<div
 		role="tablist"
 		aria-label="Experience timeline"
-		class="relative mb-3 pt-8 sm:mb-4 sm:pt-10 md:pt-11"
+		class="relative mb-3 pt-5 sm:mb-4 sm:pt-6 md:pt-11"
 	>
 		<!-- Track container -->
 		<div class="relative flex w-full items-center justify-between">
@@ -174,9 +65,9 @@ const defaultIndex = experiences.length - 1;
 							<span
 								data-exp-year
 								class:list={[
-									"pointer-events-none absolute -top-6 origin-bottom whitespace-nowrap font-['Iosevka_Charon_Mono',monospace] text-xs leading-none transition-all duration-150 min-[400px]:text-sm sm:-top-7 md:-top-8 md:text-base",
-									index === 0 ? 'left-0 origin-bottom-left' : index === experiences.length - 1 ? 'right-0 origin-bottom-right' : '',
-									isSelected ? 'scale-[1.35] font-bold text-[#142334]' : 'font-normal text-[#142334]/80 group-hover:text-[#142334]',
+									"pointer-events-none absolute -top-6 origin-bottom whitespace-nowrap font-['Iosevka_Charon_Mono',monospace] text-[12px] leading-none transition-all duration-150 sm:-top-7 sm:text-[13px] md:-top-8 md:text-base",
+									index === 0 ? 'left-0 md:origin-bottom-left' : index === experiences.length - 1 ? 'right-0 md:origin-bottom-right' : '',
+									isSelected ? 'font-bold text-[#142334] md:scale-[1.35]' : 'font-normal text-[#142334]/65 group-hover:text-[#142334] md:text-[#142334]/80',
 								]}
 							>
 								{item.year}
@@ -231,10 +122,10 @@ const defaultIndex = experiences.length - 1;
 							data-node-id="216:9"
 							data-name="card"
 						>
-							<span class="font-['Iosevka_Charon_Mono',monospace] text-xs font-bold tracking-[0.04em] text-white/85 uppercase sm:text-sm md:text-base">
+							<span class="font-['Iosevka_Charon_Mono',monospace] text-[12px] font-bold tracking-[0.04em] text-white/80 uppercase md:text-base md:text-white/85">
 								{item.highlightLabel}
 							</span>
-							<ul class="list-disc space-y-1.5 pl-4 font-['Iosevka_Charon_Mono',monospace] text-[0.875rem] leading-normal font-normal text-white sm:text-base md:text-[1.0625rem] md:leading-relaxed">
+							<ul class="list-disc space-y-1.5 pl-4 font-['Iosevka_Charon_Mono',monospace] text-[12px] leading-[1.45] font-normal text-white sm:text-[14px] md:text-[1.0625rem] md:leading-relaxed">
 								{item.highlights.map((point) => (
 									<li>{point}</li>
 								))}
@@ -283,26 +174,26 @@ const defaultIndex = experiences.length - 1;
 														]}
 													/>
 													{hasPages && photo.pages && (
-														<div class="absolute bottom-2 left-1/2 z-10 flex w-fit -translate-x-1/2 items-center gap-2.5 rounded-full bg-black/75 px-2.5 py-1 text-white backdrop-blur-sm sm:gap-3.5">
+														<div class="absolute inset-x-2 bottom-2 z-10 flex items-center justify-between rounded-full bg-black/70 px-2 py-1 text-white backdrop-blur-sm md:inset-x-auto md:left-1/2 md:w-fit md:-translate-x-1/2 md:justify-normal md:gap-3.5 md:bg-black/75 md:px-2.5">
 															<button
 																type="button"
 																data-page-prev
-																aria-label="Previous page"
-																class="flex size-6 cursor-pointer items-center justify-center rounded-full font-['Iosevka_Charon_Mono',monospace] text-sm leading-none transition-colors hover:bg-white/20 sm:size-7 sm:text-base md:size-8 md:text-lg"
+																aria-label={t.prevPage}
+																class="flex size-5 cursor-pointer items-center justify-center rounded-full font-['Iosevka_Charon_Mono',monospace] text-[13px] leading-none transition-colors hover:bg-white/20 md:size-8 md:text-lg"
 															>
 																‹
 															</button>
 															<span
 																data-page-counter
-																class="font-['Iosevka_Charon_Mono',monospace] text-xs font-bold sm:text-sm md:text-base"
+																class="font-['Iosevka_Charon_Mono',monospace] text-[12px] font-bold md:text-base"
 															>
 																1 / {photo.pages.length}
 															</span>
 															<button
 																type="button"
 																data-page-next
-																aria-label="Next page"
-																class="flex size-6 cursor-pointer items-center justify-center rounded-full font-['Iosevka_Charon_Mono',monospace] text-sm leading-none transition-colors hover:bg-white/20 sm:size-7 sm:text-base md:size-8 md:text-lg"
+																aria-label={t.nextPage}
+																class="flex size-5 cursor-pointer items-center justify-center rounded-full font-['Iosevka_Charon_Mono',monospace] text-[13px] leading-none transition-colors hover:bg-white/20 md:size-8 md:text-lg"
 															>
 																›
 															</button>
@@ -369,11 +260,12 @@ const defaultIndex = experiences.length - 1;
 			}
 
 			if (year) {
-				year.classList.toggle('scale-[1.35]', isActive);
+				year.classList.toggle('md:scale-[1.35]', isActive);
 				year.classList.toggle('font-bold', isActive);
 				year.classList.toggle('text-[#142334]', isActive);
 				year.classList.toggle('font-normal', !isActive);
-				year.classList.toggle('text-[#142334]/80', !isActive);
+				year.classList.toggle('text-[#142334]/65', !isActive);
+				year.classList.toggle('md:text-[#142334]/80', !isActive);
 			}
 		});
 

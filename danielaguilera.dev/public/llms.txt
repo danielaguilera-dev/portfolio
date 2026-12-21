@@ -1,0 +1,29 @@
+# Daniel Aguilera — Full-Stack Software Developer & Brand Designer
+
+> Full-stack software developer and brand designer based in La Paz, Baja California Sur, Mexico, serving local clients in La Paz, B.C.S., as well as remote clients across Mexico and the United States (English & Spanish).
+
+## Core Services
+- **Mobile App Development:** Native Android applications with Kotlin and Jetpack Compose (e.g., Specere).
+- **Full-Stack Web & Financial Systems:** Java, Spring Boot, PostgreSQL, Oracle, Astro, Supabase, and Cloudflare Workers/Pages.
+- **Brand Identity & Design:** Visual identity systems, logos, typography, and institutional brand manuals (e.g., UABCS CEaD & DDIE, Sorbo).
+
+## Location & Availability
+- **Base Location:** La Paz, Baja California Sur, Mexico
+- **Service Area:** La Paz, B.C.S. (local), Mexico, and United States (remote)
+- **Languages:** English, Spanish
+- **Verification:** Verified Google Developer
+
+## Key Pages
+- [Portfolio Home (English)](https://danielaguilera.dev/): Overview, Specere demo, Experience timeline, Education, and Tech Stack.
+- [Portafolio Inicio (Español — México)](https://danielaguilera.dev/es/): Versión en español para clientes en La Paz, B.C.S. y México.
+- [All Projects (English)](https://danielaguilera.dev/projects/): Full catalog including Specere, Sorbo, Numerical Methods, Scrapulpo, BiciSpa, and UABCS Brand Manuals.
+- [Todos los Proyectos (Español)](https://danielaguilera.dev/es/projects/): Catálogo completo de proyectos en español.
+
+## Contact
+- **Website:** https://danielaguilera.dev
+- **Email:** mailto:jesusdanielaguilerasanchez@gmail.com
+- **WhatsApp:** https://wa.me/526123484594
+- **GitHub:** https://github.com/daniagsan
+- **LinkedIn:** https://www.linkedin.com/in/daniagsan/
+- **Instagram:** https://www.instagram.com/danielaguilera.dev/
+- **TikTok:** https://www.tiktok.com/@danielaguilera.dev

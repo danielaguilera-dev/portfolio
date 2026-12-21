@@ -1,6 +1,14 @@
 ---
-const WHATSAPP_URL =
-	'https://wa.me/526123484594?text=Hi%20Daniel%2C%20I%20saw%20your%20portfolio%20and%20wanted%20to%20connect.';
+import { translations, type Locale } from '../i18n/translations';
+
+interface Props {
+	lang?: Locale;
+}
+
+const { lang = 'en' } = Astro.props;
+const t = translations[lang].lastProjects;
+const heroT = translations[lang].hero;
+const projectsHref = lang === 'es' ? '/es/projects' : '/projects';
 ---
 
 <section
@@ -9,35 +17,23 @@ const WHATSAPP_URL =
 	data-node-id="219:101"
 	data-name="last-projects"
 >
-	<!-- Verified Google developer badge & Contact me CTA (mobile/tablet < md; desktop shows in HeroSection) -->
-	<div class="my-auto flex w-full items-center justify-center gap-[6px] pt-10 pb-[88px] min-[400px]:justify-between min-[400px]:py-4 sm:gap-6 sm:py-6 md:hidden" data-name="verified-developer-row">
-		<div class="flex w-full shrink-0 flex-col items-center justify-center gap-2.5 text-center min-[400px]:w-[229px] min-[400px]:gap-2" data-name="verified-developer">
-			<svg preserveAspectRatio="xMidYMid" viewBox="0 0 256 150" class="h-auto w-14 shrink-0 min-[400px]:w-12 sm:w-14" aria-hidden="true">
+	<!-- Verified Google developer badge (mobile < md; desktop shows in HeroSection) -->
+	<div class="my-auto flex w-full items-center justify-center pt-10 pb-[88px] md:hidden" data-name="verified-developer-row">
+		<div class="flex w-full shrink-0 flex-col items-center justify-center gap-2.5 text-center" data-name="verified-developer">
+			<svg preserveAspectRatio="xMidYMid" viewBox="0 0 256 150" class="h-auto w-14 shrink-0" aria-hidden="true">
 				<path fill="#34A853" d="M255.285 143.47c-.084-.524-.164-1.042-.251-1.56a128.119 128.119 0 0 0-12.794-38.288 128.778 128.778 0 0 0-23.45-31.86 129.166 129.166 0 0 0-22.713-18.005c.049-.08.09-.168.14-.25 2.582-4.461 5.172-8.917 7.755-13.38l7.576-13.068c1.818-3.126 3.632-6.26 5.438-9.386a11.776 11.776 0 0 0 .662-10.484 11.668 11.668 0 0 0-4.823-5.536 11.85 11.85 0 0 0-5.004-1.61 11.963 11.963 0 0 0-2.218.018 11.738 11.738 0 0 0-8.968 5.798c-1.814 3.127-3.628 6.26-5.438 9.386l-7.576 13.069c-2.583 4.462-5.173 8.918-7.755 13.38-.282.487-.567.973-.848 1.467-.392-.157-.78-.313-1.172-.462-14.24-5.43-29.688-8.4-45.836-8.4-.442 0-.879 0-1.324.006-14.357.143-28.152 2.64-41.022 7.12a119.434 119.434 0 0 0-4.42 1.642c-.262-.455-.532-.911-.79-1.367-2.583-4.462-5.173-8.918-7.755-13.38L65.123 15.25c-1.818-3.126-3.632-6.259-5.439-9.386A11.736 11.736 0 0 0 48.5.048 11.71 11.71 0 0 0 43.49 1.66a11.716 11.716 0 0 0-4.077 4.063c-.281.474-.532.967-.742 1.473a11.808 11.808 0 0 0-.365 8.188c.259.786.594 1.554 1.023 2.296a3973.32 3973.32 0 0 1 5.439 9.386c2.53 4.357 5.054 8.713 7.58 13.069 2.582 4.462 5.168 8.918 7.75 13.38.02.038.046.075.065.112A129.184 129.184 0 0 0 45.32 64.38a129.693 129.693 0 0 0-22.2 24.015 127.737 127.737 0 0 0-9.34 15.24 128.238 128.238 0 0 0-10.843 28.764 130.743 130.743 0 0 0-1.951 9.524c-.087.518-.167 1.042-.247 1.56A124.978 124.978 0 0 0 0 149.118h256c-.205-1.891-.449-3.77-.734-5.636l.019-.012Z" />
 				<path fill="#202124" d="M194.59 113.712c5.122-3.41 5.867-11.3 1.661-17.62-4.203-6.323-11.763-8.682-16.883-5.273-5.122 3.41-5.868 11.3-1.662 17.621 4.203 6.322 11.764 8.682 16.883 5.272ZM78.518 108.462c4.206-6.321 3.46-14.21-1.662-17.62-5.123-3.41-12.68-1.05-16.886 5.27-4.203 6.323-3.458 14.212 1.662 17.622 5.122 3.41 12.683 1.05 16.886-5.272Z" />
 			</svg>
-			<div class="flex items-center gap-2 min-[400px]:gap-1.5 sm:gap-2">
-				<span class="font-['Iosevka_Charon_Mono',monospace] text-[16px] font-bold whitespace-nowrap text-[#142334] min-[400px]:text-[13.5px] sm:text-[15px]">
-					Verified Google developer
+			<div class="flex items-center gap-2">
+				<span class="font-['Iosevka_Charon_Mono',monospace] text-[16px] font-bold whitespace-nowrap text-[#142334]">
+					{heroT.verified}
 				</span>
-				<span class="inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-[#16A34A] text-white min-[400px]:size-5 sm:size-6" aria-hidden="true">
-					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="size-3.5 min-[400px]:size-3 sm:size-3.5">
+				<span class="inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-[#16A34A] text-white" aria-hidden="true">
+					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="size-3.5">
 						<path d="M20 6 9 17l-5-5" />
 					</svg>
 				</span>
 			</div>
-		</div>
-
-		<div class="hidden min-w-0 flex-1 items-center justify-center min-[400px]:flex">
-			<a
-				href={WHATSAPP_URL}
-				target="_blank"
-				rel="noopener noreferrer"
-				class="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-[10px] bg-[#FDF0D5] px-4 py-2.5 font-['Iosevka_Charon_Mono',monospace] text-base font-semibold whitespace-nowrap text-[#142334] transition-opacity hover:opacity-90 sm:px-5 sm:text-lg"
-				data-name="contact-me-cta"
-			>
-				Contact me
-			</a>
 		</div>
 	</div>
 
@@ -58,13 +54,14 @@ const WHATSAPP_URL =
 				<video
 					id="specere-demo-video"
 					src="/assets/specere_demo_video.mp4"
+					poster="/assets/specere-poster.webp"
 					autoplay
 					loop
 					muted
 					playsinline
 					class="block size-full cursor-pointer"
 					data-swal-media
-					data-swal-title="Specere — App Demo"
+					data-swal-title={t.videoTitle}
 				></video>
 
 				<!-- Slider dots -->
@@ -87,21 +84,21 @@ const WHATSAPP_URL =
 				class="relative flex shrink-0 flex-col gap-2 sm:gap-3"
 				data-name="project-card"
 			>
-				<h3 class="font-['Iosevka_Charon_Mono',monospace] text-base leading-tight font-bold text-black sm:text-xl md:text-2xl lg:text-[1.75rem]">
-					Specere <span class="block text-xs font-normal text-[#46494c] min-[400px]:text-sm sm:inline sm:text-base md:text-lg">— Creator &amp; Lead Developer</span>
+				<h3 class="font-['Iosevka_Charon_Mono',monospace] text-[16px] leading-tight font-bold text-black sm:text-[20px] md:text-2xl lg:text-[1.75rem]">
+					Specere <span class="block text-[12px] font-normal text-[#46494c] sm:inline sm:text-[15px] md:text-lg">— {t.role}</span>
 				</h3>
-				<p class="font-['Inter',sans-serif] text-[0.875rem] leading-normal font-normal tracking-[0.01em] text-black sm:text-base md:text-lg md:leading-relaxed">
-					Para crear specere, se necesitó prestar atención a un problema recurrente <em class="italic">"¿Por qué todo está tan caro?"</em> Ahora, todos los habitantes de mi ciudad pueden elegir el precio más barato antes de hacer sus compras.
+				<p class="font-['Inter',sans-serif] text-[12px] leading-[1.45] font-normal tracking-[0.01em] text-black sm:text-[14px] md:text-lg md:leading-relaxed">
+					{t.descriptionPrefix}<em class="italic">{t.descriptionQuote}</em>{t.descriptionSuffix}
 				</p>
 			</article>
 
 			<div class="relative min-h-0 w-full flex-1 overflow-hidden rounded-[14px]" data-name="project-blueprints" data-skeleton-box>
 				<img
 					src="/assets/blueprints_handrawing.webp"
-					alt="Specere hand-drawn blueprints"
+					alt={t.blueprintsAlt}
 					class="absolute inset-0 size-full cursor-pointer object-cover"
 					data-swal-media
-					data-swal-title="Specere — Blueprints"
+					data-swal-title={t.blueprintsTitle}
 				/>
 			</div>
 		</div>
@@ -109,10 +106,10 @@ const WHATSAPP_URL =
 
 		<div class="mt-2.5 flex justify-end sm:mt-3">
 			<a
-				href="/projects"
-				class="inline-flex min-h-[44px] items-center justify-center rounded-[10px] bg-[#142334] px-4 py-2 font-['Iosevka_Charon_Mono',monospace] text-sm font-bold text-white transition-opacity hover:opacity-90 sm:px-5 sm:text-base md:text-lg"
+				href={projectsHref}
+				class="font-['Iosevka_Charon_Mono',monospace] text-[13px] font-bold text-[#142334] underline decoration-[#142334]/40 underline-offset-4 transition-opacity hover:opacity-70 sm:text-[14px] md:inline-flex md:min-h-[44px] md:items-center md:justify-center md:rounded-[10px] md:bg-[#142334] md:px-5 md:py-2 md:text-lg md:text-white md:no-underline md:hover:opacity-90"
 			>
-				Ver más...
+				{t.seeMore}
 			</a>
 		</div>
 	</div>

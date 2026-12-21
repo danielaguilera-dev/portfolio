@@ -1,0 +1,27 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout
+	title="Page Not Found — Daniel Aguilera"
+	description="The page you are looking for could not be found."
+	noindex={true}
+>
+	<main class="mx-auto flex w-full max-w-5xl flex-1 flex-col items-center justify-center px-[18px] py-16 text-center sm:px-6 sm:py-24">
+		<span class="rounded-[10px] bg-[#142334] px-3 py-1 font-['Iosevka_Charon_Mono',monospace] text-[14px] font-bold tracking-wider text-[#FDF0D5] sm:text-[16px]">
+			404
+		</span>
+		<h1 class="mt-4 font-['Iosevka_Charon_Mono',monospace] text-[26px] leading-tight font-bold text-[#142334] sm:text-[36px]">
+			Page not found
+		</h1>
+		<p class="mt-3 max-w-md font-['Inter',sans-serif] text-[15px] leading-relaxed text-[#46494c] sm:text-[17px]">
+			The page you’re looking for doesn’t exist or may have been moved.
+		</p>
+		<a
+			href="/"
+			class="mt-7 inline-flex min-h-[44px] items-center justify-center rounded-[10px] bg-[#FDF0D5] px-6 py-2.5 font-['Iosevka_Charon_Mono',monospace] text-[15px] font-semibold text-[#142334] ring-2 ring-[#142334] transition-opacity hover:opacity-85 sm:text-[17px]"
+		>
+			← Back to Home
+		</a>
+	</main>
+</Layout>
