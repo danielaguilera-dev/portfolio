@@ -28,7 +28,7 @@ const educationItems: EducationItem[] = [
 		Education
 	</h2>
 
-	<div class="grid grid-cols-2 items-stretch gap-[14px] sm:gap-5">
+	<div class="grid grid-cols-1 items-stretch gap-3 min-[400px]:grid-cols-2 min-[400px]:gap-[14px] sm:gap-5">
 		{
 			educationItems.map((item) => (
 				<article class="flex flex-col justify-between gap-2.5 rounded-[14px] border-2 border-[#142334] p-3 sm:gap-3.5 sm:p-4">
@@ -40,7 +40,7 @@ const educationItems: EducationItem[] = [
 							{item.school}
 						</p>
 					</div>
-					<span class="font-['Iosevka_Charon_Mono',monospace] text-[12px] leading-none font-normal text-[#46494c] sm:text-[13px]">
+					<span class="font-['Iosevka_Charon_Mono',monospace] text-[11px] leading-snug font-normal text-[#46494c] min-[400px]:text-[12px] sm:text-[13px]">
 						{item.period}
 					</span>
 				</article>

@@ -6,19 +6,19 @@ const WHATSAPP_URL =
 
 <section
 	id="who-am-i"
-	class="mx-auto flex w-full max-w-5xl items-start gap-[6px] px-[18px] pt-10 pb-1 sm:gap-6 sm:px-6 sm:pt-12 sm:pb-2"
+	class="mx-auto flex w-full max-w-5xl flex-col items-start gap-4 px-[18px] pt-14 pb-1 min-[400px]:flex-row min-[400px]:gap-[6px] min-[400px]:pt-10 sm:gap-6 sm:px-6 sm:pt-12 sm:pb-2"
 	data-node-id="218:39"
 	data-name="profile-area"
 >
 	<!-- Left column: Profile card + Location -->
-	<div class="flex shrink-0 flex-col">
+	<div class="flex w-full shrink-0 flex-col min-[400px]:w-auto">
 		<div
-			class="relative h-[227px] w-[229px] rounded-[10px] bg-[#145484]"
+			class="relative aspect-[229/227] w-full rounded-[10px] bg-[#145484] min-[400px]:aspect-auto min-[400px]:h-[227px] min-[400px]:w-[229px]"
 			data-node-id="145:61"
 			data-name="pic-area"
 		>
 			<div
-				class="pointer-events-none absolute bottom-0 left-0 h-[262px] w-[156px] overflow-hidden rounded-[10px]"
+				class="pointer-events-none absolute bottom-0 left-0 h-[115.42%] w-[68.12%] overflow-hidden rounded-[10px] min-[400px]:h-[262px] min-[400px]:w-[156px]"
 				data-node-id="216:4"
 				data-name="profilepic"
 			>
@@ -35,11 +35,39 @@ const WHATSAPP_URL =
 				/>
 			</div>
 
-			<div
-				class="absolute right-[10px] bottom-[10px] z-10 flex flex-col items-center gap-[8px]"
-				data-node-id="218:40"
-				data-name="social"
+			<!-- Mobile (<400px) Role title inside pic-area at right side of picture -->
+			<h1
+				class="absolute top-3 right-[10px] z-10 flex flex-col items-end text-right font-['Iosevka_Charon_Mono',monospace] text-[clamp(18px,5.4vw,22px)] leading-[1.35] font-bold text-white min-[400px]:hidden"
 			>
+				<span class="mb-[3px] block w-fit bg-[#142334] px-1">
+					SOFTWARE
+				</span>
+				<span class="mb-[3px] block w-fit bg-[#142334] px-1">
+					DEVELOPER
+				</span>
+				<span class="block w-fit">
+					<span class="text-white">AND </span><span class="bg-[#142334] px-1">DESIGNER</span>
+				</span>
+			</h1>
+
+			<div
+				class="absolute right-[10px] bottom-[10px] z-10 flex flex-col items-stretch gap-2.5 min-[400px]:items-center min-[400px]:gap-[8px]"
+			>
+				<a
+					href={WHATSAPP_URL}
+					target="_blank"
+					rel="noopener noreferrer"
+					class="inline-flex w-full items-center justify-center rounded-[8px] bg-[#142334] px-2 py-2 font-['Iosevka_Charon_Mono',monospace] text-[12px] font-bold whitespace-nowrap text-white transition-opacity hover:opacity-90 min-[400px]:hidden"
+					data-name="mobile-contact-me-cta"
+				>
+					Contact me
+				</a>
+
+				<div
+					class="flex flex-row items-center gap-[10px] min-[400px]:flex-col min-[400px]:gap-[8px]"
+					data-node-id="218:40"
+					data-name="social"
+				>
 				<a
 					href="https://github.com/daniagsan"
 					target="_blank"
@@ -89,14 +117,15 @@ const WHATSAPP_URL =
 						<path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
 					</svg>
 				</a>
+				</div>
 			</div>
 		</div>
 	</div>
 
 	<!-- Right column: Role & Bio aligned with profile card -->
-	<div class="flex min-h-[227px] min-w-0 flex-1 flex-col justify-between gap-2 sm:gap-3">
+	<div class="flex w-full min-w-0 flex-1 flex-col justify-between gap-3 min-[400px]:min-h-[227px] min-[400px]:w-auto min-[400px]:gap-2 sm:gap-3">
 		<h1
-			class="mt-[1px] font-['Iosevka_Charon_Mono',monospace] text-[clamp(19px,5.2vw,24px)] leading-[1.35] font-bold text-white sm:mt-0 sm:text-[28px] sm:leading-[1.4] md:text-[34px] lg:text-[38px]"
+			class="mt-[1px] hidden font-['Iosevka_Charon_Mono',monospace] text-[clamp(19px,5.2vw,24px)] leading-[1.35] font-bold text-white min-[400px]:block sm:mt-0 sm:text-[28px] sm:leading-[1.4] md:text-[34px] lg:text-[38px]"
 			data-node-id="145:74"
 		>
 			<span class="mb-[3px] block w-fit bg-[#142334] px-1 sm:mb-0 sm:inline">
