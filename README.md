@@ -1,43 +1,28 @@
-# Astro Starter Kit: Minimal
+# danielaguilera.dev — Portfolio
+
+Personal portfolio of **Daniel Aguilera** (Jesús Daniel Aguilera Sánchez), **Full-Stack Software Developer & Brand Designer** based in **La Paz, Baja California Sur, Mexico** (Verified Google Developer).
+
+- **Live Site (EN):** [https://danielaguilera.dev/](https://danielaguilera.dev/)
+- **Sitio en Español (ES):** [https://danielaguilera.dev/es/](https://danielaguilera.dev/es/)
+- **Projects (EN):** [https://danielaguilera.dev/projects/](https://danielaguilera.dev/projects/)
+- **Proyectos (ES):** [https://danielaguilera.dev/es/projects/](https://danielaguilera.dev/es/projects/)
+
+## Stack
+- **Framework:** Astro + Tailwind CSS v4
+- **Hosting & Security:** Cloudflare Pages (`_headers` CSP/HSTS, SSL Full strict, DNS)
+- **SEO & i18n:** Bilingual routes (`/`, `/es/`), `hreflang`, JSON-LD (`WebSite`, `Person`, `ProfessionalService`, `VideoObject`), `@astrojs/sitemap`, `robots.txt`, `llms.txt`
+
+## Local Development
 
 ```sh
-npm create astro@latest -- --template minimal
+npm install
+npm run dev
+npm run build
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
-
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
-
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+## Contact
+- **GitHub:** [github.com/daniagsan](https://github.com/daniagsan)
+- **LinkedIn:** [linkedin.com/in/daniagsan](https://www.linkedin.com/in/daniagsan/)
+- **Instagram:** [@danielaguilera.dev](https://www.instagram.com/danielaguilera.dev/)
+- **TikTok:** [@danielaguilera.dev](https://www.tiktok.com/@danielaguilera.dev)
+- **Email:** jesusdanielaguilerasanchez@gmail.com
