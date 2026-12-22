@@ -227,13 +227,18 @@ const mobileNavItems: NavItem[] = [
 </nav>
 
 <script>
-	const menuBtn = document.getElementById('mobile-menu-btn');
-	const closeBtn = document.getElementById('mobile-menu-close');
-	const mobileMenu = document.getElementById('mobile-menu');
-	const backdrop = document.getElementById('mobile-menu-backdrop');
-	const mobileLinks = document.querySelectorAll('[data-mobile-nav-link]');
+	function getMobileMenuElements() {
+		return {
+			menuBtn: document.getElementById('mobile-menu-btn'),
+			closeBtn: document.getElementById('mobile-menu-close'),
+			mobileMenu: document.getElementById('mobile-menu'),
+			backdrop: document.getElementById('mobile-menu-backdrop'),
+			mobileLinks: document.querySelectorAll('[data-mobile-nav-link]'),
+		};
+	}
 
 	function setMenuOpen(open: boolean) {
+		const { menuBtn, mobileMenu, backdrop } = getMobileMenuElements();
 		if (!menuBtn || !mobileMenu || !backdrop) return;
 		menuBtn.setAttribute('aria-expanded', String(open));
 		mobileMenu.setAttribute('aria-hidden', String(!open));
@@ -244,7 +249,11 @@ const mobileNavItems: NavItem[] = [
 		backdrop.classList.toggle('pointer-events-none', !open);
 	}
 
-	if (menuBtn && mobileMenu && backdrop) {
+	function initMobileMenu() {
+		const { menuBtn, closeBtn, mobileMenu, backdrop, mobileLinks } = getMobileMenuElements();
+		if (!menuBtn || !mobileMenu || !backdrop || menuBtn.dataset.initialized === 'true') return;
+		menuBtn.dataset.initialized = 'true';
+
 		menuBtn.addEventListener('click', () => {
 			const isOpen = menuBtn.getAttribute('aria-expanded') === 'true';
 			setMenuOpen(!isOpen);
@@ -256,15 +265,16 @@ const mobileNavItems: NavItem[] = [
 		mobileLinks.forEach((link) => {
 			link.addEventListener('click', () => setMenuOpen(false));
 		});
-
-		document.addEventListener('keydown', (e) => {
-			if (e.key === 'Escape' && menuBtn.getAttribute('aria-expanded') === 'true') {
-				setMenuOpen(false);
-			}
-		});
-
-		document.addEventListener('astro:before-swap', () => setMenuOpen(false));
 	}
+
+	document.addEventListener('keydown', (e) => {
+		const { menuBtn } = getMobileMenuElements();
+		if (e.key === 'Escape' && menuBtn?.getAttribute('aria-expanded') === 'true') {
+			setMenuOpen(false);
+		}
+	});
+
+	document.addEventListener('astro:before-swap', () => setMenuOpen(false));
 
 	let activeScrollRaf = 0;
 
@@ -361,6 +371,7 @@ const mobileNavItems: NavItem[] = [
 	});
 
 	document.addEventListener('astro:page-load', () => {
+		initMobileMenu();
 		const path = window.location.pathname.replace(/\/+$/, '') || '/';
 		if ((path === '/' || path === '/es') && window.location.hash) {
 			requestAnimationFrame(() => scrollToSectionHash(window.location.hash));

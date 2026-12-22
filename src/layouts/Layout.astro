@@ -160,9 +160,12 @@ const ogLocaleAlternate = lang === 'es' ? 'en_US' : 'es_MX';
 				});
 			}
 
-			const progressBar = document.getElementById('route-progress');
+			function getProgressBar() {
+				return document.getElementById('route-progress');
+			}
 
 			document.addEventListener('astro:before-preparation', () => {
+				const progressBar = getProgressBar();
 				if (!progressBar) return;
 				progressBar.style.width = '35%';
 				progressBar.classList.remove('opacity-0');
@@ -170,19 +173,24 @@ const ogLocaleAlternate = lang === 'es' ? 'en_US' : 'es_MX';
 			});
 
 			document.addEventListener('astro:after-preparation', () => {
+				const progressBar = getProgressBar();
 				if (!progressBar) return;
 				progressBar.style.width = '85%';
 			});
 
 			document.addEventListener('astro:page-load', () => {
 				initSkeletonMedia();
+				const progressBar = getProgressBar();
 				if (!progressBar) return;
 				progressBar.style.width = '100%';
 				setTimeout(() => {
-					progressBar.classList.remove('opacity-100');
-					progressBar.classList.add('opacity-0');
+					const bar = getProgressBar();
+					if (!bar) return;
+					bar.classList.remove('opacity-100');
+					bar.classList.add('opacity-0');
 					setTimeout(() => {
-						progressBar.style.width = '0%';
+						const currentBar = getProgressBar();
+						if (currentBar) currentBar.style.width = '0%';
 					}, 200);
 				}, 120);
 			});
