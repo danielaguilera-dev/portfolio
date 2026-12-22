@@ -81,6 +81,22 @@ const ogLocaleAlternate = lang === 'es' ? 'en_US' : 'es_MX';
 		/>
 		<title>{title}</title>
 		<ClientRouter />
+		<!-- BEGIN PLERDY CODE -->
+		<script is:inline data-plerdy_code="1">
+			(function(w,d){
+				if(w.__plerdyCode)return;
+				w.__plerdyCode=1;
+				w._protocol=w.location.protocol=="https:"?"https://":"http://";
+				w._site_hash_code="70b5d558674a863c4131269bbeaa0e9b";
+				w._suid=85201;
+				var s=d.createElement("script");
+				s.async=true;
+				s.referrerPolicy="strict-origin-when-cross-origin";
+				s.src="https://a.plerdy.com/public/js/click/main.js?v="+Math.floor(Date.now()/300000);
+				d.head.appendChild(s);
+			})(window,document);
+		</script>
+		<!-- END PLERDY CODE -->
 	</head>
 	<body class="flex min-h-dvh flex-col bg-[#F9F6EE] text-black antialiased selection:bg-neutral-200 selection:text-black">
 		<div
